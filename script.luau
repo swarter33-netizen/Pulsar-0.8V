@@ -1387,6 +1387,7 @@ end
 return {
 	State = k,
 	Refresh = n,
+	NpcEnabled = l,
 }
 end a.x=function()local c=a.cache.x if not c then c={c=b()}a.cache.x=c end return c.c end end do local function b()a.b()
 
@@ -22653,224 +22654,198 @@ const aj = a.bm().Pathfind
 const ak = a.i()
 const b = a.bC().Farm
 
-local c
-local d
+const c = a.x()
 
-const function e()
-if c and d then
-		return true
+local d = 0
+local e = ""
+const f= {}
+
+const function g(h)
+	if h == e then
+		return
 	end
+	e = h
 
-const f = pcall(function()
-		c = require(af.ReplicatedStorage.Quests)
-		d = require(af.ReplicatedStorage.NPCs)
-	end)
-
-return f
-end
-
-const f = {
-	{ name = "Bee Bear", toggles = { "quest_beebear" } },
-	{ name = "Gummy Bear", toggles = { "quest_gummybear" } },
-	{ name = "Black Bear", toggles = { "quest_blackbear", "quest_blackbear2" } },
-	{ name = "Mother Bear", toggles = { "quest_motherbear" } },
-	{ name = "Panda Bear", toggles = { "quest_pandabear" } },
-	{ name = "Science Bear", toggles = { "quest_sciencebear" } },
-	{ name = "Dapper Bear", toggles = { "quest_dapperbear" } },
-	{ name = "Onett", toggles = { "quest_onett" } },
-	{ name = "Spirit Bear", toggles = { "quest_spiritbear" } },
-	{ name = "Brown Bear", toggles = { "quest_brownbear" } },
-	{ name = "Bucko Bee", toggles = { "quest_buckobee" } },
-	{ name = "Riley Bee", toggles = { "quest_rileybee" } },
-	{ name = "Honey Bee", toggles = { "quest_honeybee" } },
-	{ name = "Polar Bear", toggles = { "quest_polarbear" } },
-}
-
-const g= {}
-const h= {}
-
-const function i(...)
-	const j = ac.Console
-	if j then
-		j.Log(...)
+const i = ac.Console
+	if i then
+		i.Log("Quests:", h)
 	end
 end
 
-const function j(k)
-for l, m in k do
-		if (ae )[m] then
+const function h(i, j)
+return ae.quest_claim[i] or c.NpcEnabled(i, j) and true or false
+end
+
+const function i(j)
+const k = workspace:FindFirstChild"NPCs"
+const l = if k then k:FindFirstChild(j) else nil
+	const m = if l then l:FindFirstChild"Platform"else nil
+
+if not m then
+		return nil
+	end
+
+if m:IsA"BasePart"then
+		return m.Position + Vector3.new(0, 3, 0)
+	elseif m:IsA"Model"then
+		return m:GetPivot().Position + Vector3.new(0, 3, 0)
+	end
+
+return nil
+end
+
+const function j(k, l, m)
+const n = (ah.QuestProgress(l.Tasks, m, k.StartValues, k.Name) )
+if not n or not next(n) then
+		return false
+	end
+
+for o, p in n do
+		if p[1] < 1 then
+			return false
+		end
+	end
+	return true
+end
+
+const function k(l, m, n)
+f[l] = os.clock() + 60
+
+const o = i(l)
+	if not o then
+		g(`NPC not found: {l}`)
+		return false
+	end
+
+const p = ac.Console
+	if p then
+		p.Status(nil, m, l)
+	end
+
+if not ai.GummyLeave() or not aj(o, l) then
+		g(`could not walk to {l}`)
+		return false
+	end
+
+if ad.Cancelled or (ac.Root.Position - o).Magnitude > 15 then
+		g(`did not reach {l}`)
+		return false
+	end
+
+task.wait(0.5)
+	n()
+	task.wait(1.5)
+	return true
+end
+
+const function l(m)
+for n, o in m.Quests.Active do
+		const p = (ah.QuestData )[o.Name]
+		const q = if p then p.NPC else nil
+
+if
+			q
+			and not p.Hidden
+			and h(q, p.Repeatable)
+			and i(q)
+			and os.clock() >= (f[q] or 0)
+			and j(o, p, m)
+		then
+			k(q, "Turning in quest to", function()
+				if p.Pool then
+					ah.Event.CompleteQuestFromPool(p.Pool)
+				else
+					ah.Event.CompleteQuest(o.Name)
+				end
+			end)
+			return true
+		end
+	end
+
+return false
+end
+
+const function m(n, o)
+for p, q in n.Quests.Active do
+		const r = (ah.QuestData )[q.Name]
+		if r and r.NPC == o then
 			return true
 		end
 	end
 	return false
 end
 
-const function k(l, m)
-local n, o
-
-const p, q = pcall(function()
-		const p = d.Get(l)
-		if not p then
-			return
-		end
-
-const q, r = d.GetNextEventPhase(l, m)
-		const s, t = d.GetEventPhase(l, m)
-
-if q ~= s or r ~= t then
-			d.SetEventPhase(l, m, q, r)
-			ah.Event.UpdatePlayerNPCState(l, q, r)
-		end
-
-n = p.Events[q]
-		o = r
-	end)
-
-if not p and not h[l] then
-		h[l] = true
-		i("Quest check failed for", l, tostring(q))
-	end
-
-return n, o
-end
-
-const function l(m)
-const n = workspace:FindFirstChild"NPCs"
-const o = if n then n:FindFirstChild(m) else nil
-	const p = if o then o:FindFirstChild"Platform"else nil
-
-if not p then
-		return nil
-	end
-
-if p:IsA"BasePart"then
-		return p.Position + Vector3.new(0, 3, 0)
-	elseif p:IsA"Model"then
-		return p:GetPivot().Position + Vector3.new(0, 3, 0)
-	end
-
-return nil
-end
-
-const function m(n, o, p)
-g[n] = os.clock() + 30
-
-const q = l(n)
-	if not q then
-		i("NPC not found:", n)
-		return false
-	end
-
-const r = ac.Console
-	if r then
-		r.Status(nil, if p == "Start" then "Taking quest from" else "Turning in quest to", n)
-	end
-
-if not ai.GummyLeave() or not aj(q, n) then
-		return false
-	end
-
-if ad.Cancelled or (ac.Root.Position - q).Magnitude > 15 then
-		return false
-	end
-
-task.wait(0.5)
-
-if p == "Start" then
-		if o.Quest then
-			ah.Event.GiveQuest(o.Quest)
-		elseif o.QuestPool then
-			ah.Event.GiveQuestFromPool(o.QuestPool)
-		end
-	elseif o.QuestPool then
-		ah.Event.CompleteQuestFromPool(o.QuestPool)
-	elseif o.Quest then
-		ah.Event.CompleteQuest(o.Quest)
-	end
-
-task.wait(1)
-	g[n] = os.clock() + 10
-	return true
-end
-
 const function n(o)
-local p, q
+for p, q in ah.NPCData do
+		if os.clock() < (f[p] or 0) or not i(p) or m(o, p) then
+			continue
+		end
 
-if o == "Blue" then
-		p, q = ae.quest_best_blue_field, ak.ListBlue()
-	elseif o == "Red" then
-		p, q = ae.quest_best_red_field, ak.ListRed()
-	else
-		p, q = ae.quest_best_white_field, ak.ListWhite()
+const r = o.NPCs[p]
+		local s = if r then r.Event else 1
+		local t = q.Events[s]
+
+while t and t.Quest and table.find(o.Quests.Completed, t.Quest) do
+			s += 1
+			t = q.Events[s]
+		end
+
+if not t or not (t.Quest or t.QuestPool) or not h(p, t.QuestPool ~= nil) then
+			continue
+		end
+
+const u = k(p, "Taking quest from", function()
+			if t.QuestPool then
+				ah.Event.GiveQuestFromPool(t.QuestPool)
+			else
+				ah.Event.GiveQuest(t.Quest)
+			end
+		end)
+
+if u and not m((ah.Cache() ), p) then
+			f[p] = os.clock() + 600
+			g(`{p} gave no quest, retry in 10 minutes`)
+		end
+		return true
 	end
 
-if p and p ~= "Auto" then
-		return p
-	end
-
-return q[#q]
+return false
 end
 
 const function o(p)
-const q = p.Type
+local q, r
 
-if q == "Collect Pollen" and ae.quest_pollen then
-		if p.Zone then
-			return if ak.FieldNames[p.Zone] then p.Zone else nil
-		end
-
-return if p.Color then n(p.Color) else ae.field
-	elseif q == "Collect Tokens" then
-		return ae.field
+if p == "Blue" then
+		q, r = ae.quest_best_blue_field, ak.ListBlue()
+	elseif p == "Red" then
+		q, r = ae.quest_best_red_field, ak.ListRed()
+	else
+		q, r = ae.quest_best_white_field, ak.ListWhite()
 	end
 
-return nil
+if q and q ~= "Auto" then
+		return q
+	end
+
+return r[#r]
 end
 
-const function p(q, r)
-local s, t
+const function p()
+if os.clock() - d > 2 then
+		d = os.clock()
+		c.Refresh()
+	end
 
-pcall(function()
-		local u = q.Quest
-		if not u and q.QuestPool then
-			const v = c:GetActiveRepeatable(q.QuestPool, r)
-			u = if v then v.Name else nil
-		end
-
-if not u then
-			return
-		end
-
-const v = c:Get(u)
-		const w = c:Progress(u, r)
-		if not v or not w then
-			return
-		end
-
-local x = v.Tasks
-		if type(x) == "function" then
-			x = x(r)
-		end
-
-for y, z in x do
-			if w[y] and w[y][1] < 1 then
-				const A = o(z)
-
-if A then
-					s, t = A, u
-					return
-				end
-
-const B = `{u}:{y}`
-				if not h[B] then
-					h[B] = true
-					i("Do manually:", u, "-", z.Type)
-				end
+for q, r in c.State.List do
+		if r.Type == "Farm" then
+			const s = r.Field or if r.Color then o(r.Color) else nil
+			if s then
+				return s, r.Title
 			end
 		end
-	end)
+	end
 
-return s, t
+return nil, nil
 end
 
 const function q(r)
@@ -22890,47 +22865,29 @@ while
 end
 
 ab.Add("quests", function()
-	if not ae.quest_enabled or not e() then
+	if not ae.quest_enabled then
 		return true
 	end
 
 const r = (ah.Cache() )
-const s = ae.quest_claim
-	local t, u
-
-for v, w in f do
-		const x = w.name
-		const y = j(w.toggles)
-
-if not y and not s[x] then
-			continue
-		end
-
-const z, A = k(x, r)
-		if not z then
-			continue
-		end
-
-if (A == "Start" or A == "Finish") and (z.Quest or z.QuestPool) then
-			if os.clock() >= (g[x] or 0) then
-				m(x, z, A)
-				return false
-			end
-		elseif A == "Ongoing" and y and not t then
-			t, u = p(z, r)
-		end
+if l(r) or n(r) then
+		return false
 	end
 
-if not t then
+const s, t = p()
+	if not s then
+		g(`no pollen objective to farm, active quests: {#r.Quests.Active}`)
 		return true
 	end
 
-const v = ac.Console
-	if v then
-		v.Status(nil, "Quest", u, "in", t)
+g(`farming {t} in {s}`)
+
+const u = ac.Console
+	if u then
+		u.Status(nil, "Quest", t, "in", s)
 	end
 
-q(t)
+q(s)
 	return false
 end)
 
