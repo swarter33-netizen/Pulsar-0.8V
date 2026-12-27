@@ -30905,6 +30905,541 @@ const an = a.bs().Pathfind
 const ao = a.bt().FarmParticle
 const ap = a.w().Items
 
+const Manager, Config, StateConfig, State, Context = ab, ac, ad, ae, af
+const TweenService, Player, Remotes, Listeners, Field, Pathfind, Items = ai, aj, ak, al, am, an, ap
+const GetPath = a.bs().GetPath
+
+const Storage = game:GetService("ReplicatedStorage")
+const function load_module(name)
+	const module = Storage:FindFirstChild(name)
+	if not module then
+		return nil
+	end
+	const ok, result = pcall(require, module)
+	return if ok then result else nil
+end
+const Runes = load_module("Runes")
+const HiveCombos = load_module("HiveCombos")
+
+const MAX_ANOMALY = 420
+const SHARD_PAUSE = 600
+const RUNE_PAUSE = 60
+const FOLDERS = {
+	["Sunflower Field"] = "SunflowerBeamsAnomaly",
+	["Rose Field"] = "BrambleAnomaly",
+	["Bamboo Field"] = "BambooMinigame",
+}
+
+local active = nil
+local started = 0
+local appear_at = nil
+local good = 1
+local loot_field = nil
+local loot_until = nil
+local token_id = nil
+local token_stop = 0
+local tween = nil
+local tween_stop = 0
+local rune_target = nil
+local shard_next = 0
+local shard_hold = 0
+local confirm_until = 0
+const rune_next = {}
+const ignored = {}
+local travel_fails = 0
+
+const function status(text)
+	const update = Config.GetUpdateEvent("anomaly_status")
+	if update then
+		update(text)
+	end
+end
+
+const function happening(field)
+	const root = workspace:FindFirstChild("Happenings")
+	return if root then root:FindFirstChild(FOLDERS[field]) else nil
+end
+
+const function stop_moving()
+	State.Humanoid:Move(Vector3.zero, false)
+end
+
+const function stop_tween()
+	if tween then
+		tween:Cancel()
+		tween = nil
+	end
+end
+
+const function begin(field)
+	if not StateConfig.auto_anomaly or active == field then
+		return
+	end
+	stop_tween()
+	active = field
+	appear_at = nil
+	travel_fails = 0
+	started = os.clock()
+	rune_target = nil
+	shard_hold = 0
+	Context.Cancelled = true
+	Context.Cancelled2 = true
+end
+
+const function finish(field)
+	if active == field then
+		stop_tween()
+		stop_moving()
+		active = nil
+		ignored[field] = true
+		loot_field = field
+		loot_until = nil
+	end
+end
+
+const function listen(remote_name, fn)
+	const remote = Remotes.Events:FindFirstChild(remote_name)
+	if remote and remote:IsA("RemoteEvent") then
+		Listeners.Add("anomaly_" .. remote_name, remote.OnClientEvent:Connect(fn))
+	end
+end
+
+for field, event in
+	{
+		["Sunflower Field"] = "SunflowerBeamsAnomalyEvent",
+		["Rose Field"] = "BrambleAnomalyEvent",
+		["Bamboo Field"] = "BambooMinigameEvent",
+	}
+do
+	listen(event, function(message)
+		if type(message) ~= "table" then
+			return
+		end
+		if message.Action == "Start" then
+			ignored[field] = nil
+			begin(field)
+		elseif message.Action == "End" then
+			finish(field)
+		elseif field == "Sunflower Field" and type(message.Good) == "number" then
+			good = message.Good
+		end
+	end)
+end
+
+listen("RuneShardsEvent", function(action, id)
+	if action == "Ask" and type(id) == "string" and os.clock() < confirm_until then
+		confirm_until = 0
+		task.spawn(function()
+			Remotes.Event.RuneShardsEvent("Confirm", id)
+		end)
+	end
+end)
+
+const function steer(target)
+	const offset = target - State.Root.Position
+	const flat = Vector3.new(offset.X, 0, offset.Z)
+	State.Humanoid:Move(if flat.Magnitude > 1.5 then flat.Unit else Vector3.zero, false)
+end
+
+const function go_to_field(field)
+	if Field.Find(State.Root.Position) == field then
+		return true
+	end
+	Field.Set(field)
+	return Pathfind(State.FieldPosition, field) and Field.Find(State.Root.Position) == field
+end
+
+const function collect_step(field)
+	const bucket = Items.Field[field]
+	if not bucket then
+		return false
+	end
+	local best_list, best_id, best_pos, best = nil, nil, nil, math.huge
+	for _, name in { "Token", "BuffToken", "PriorityToken", "PriorityTokenLoot", "TreatToken", "TokenLink" } do
+		const list = bucket[name]
+		if not list then
+			continue
+		end
+		for id, data in list do
+			const pos = if typeof(data) == "Vector3" then data else data.Pos
+			if not pos then
+				continue
+			end
+			const distance = (pos - State.Root.Position).Magnitude
+			if distance < best then
+				best_list, best_id, best_pos, best = list, id, pos, distance
+			end
+		end
+	end
+	if not best_pos then
+		return false
+	end
+	if best_id ~= token_id then
+		token_id = best_id
+		token_stop = os.clock() + 3
+	end
+	if best < 4 or os.clock() > token_stop then
+		best_list[best_id] = nil
+	else
+		steer(best_pos)
+	end
+	return true
+end
+
+const function circle(center, radius)
+	const angle = os.clock() * 3
+	steer(center + Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius))
+end
+
+const function beam_position(node)
+	const pos = node:GetAttribute("Pos")
+	if not pos then
+		return nil
+	end
+	const velocity = node:GetAttribute("Vel")
+	const at = node:GetAttribute("At")
+	if velocity and at then
+		return pos + velocity * math.clamp(workspace:GetServerTimeNow() - at, 0, 0.3)
+	end
+	return pos
+end
+
+const function sunflower_step(folder)
+	const index = folder:GetAttribute("Good") or good
+	local safe = nil
+	local push = Vector3.zero
+	const me = State.Root.Position
+	for _, node in folder:GetChildren() do
+		const number = tonumber(string.match(node.Name, "^Beam(%d+)$"))
+		const pos = if number then beam_position(node) else nil
+		if not pos then
+			continue
+		end
+		if number == index then
+			safe = pos
+		else
+			const radius = (node:GetAttribute("Radius") or 8) + 4
+			const away = Vector3.new(me.X - pos.X, 0, me.Z - pos.Z)
+			if away.Magnitude < radius and away.Magnitude > 0.1 then
+				push += away.Unit * (radius - away.Magnitude) * 2
+			end
+		end
+	end
+	if safe then
+		steer(safe + push)
+	elseif push.Magnitude > 0 then
+		steer(me + push)
+	end
+end
+
+const function bramble_step(folder, field)
+	local nearest = nil
+	local best = math.huge
+	for _, child in folder:GetChildren() do
+		const top = child:FindFirstChild("Top")
+		if child:IsA("Model") and child:GetAttribute("State") == "Up" and top and top:IsA("BasePart") then
+			const distance = (top.Position - State.Root.Position).Magnitude
+			if distance < best then
+				nearest, best = top.Position, distance
+			end
+		end
+	end
+	if nearest then
+		circle(nearest, 5)
+	else
+		collect_step(field)
+	end
+end
+
+const function bamboo_step(folder)
+	if tween then
+		if tween.PlaybackState == Enum.PlaybackState.Playing and os.clock() < tween_stop then
+			return
+		end
+		stop_tween()
+		return
+	end
+	local nearest = nil
+	local best = math.huge
+	for _, child in folder:GetChildren() do
+		if not (child:IsA("Model") or child:IsA("BasePart")) then
+			continue
+		end
+		local cf, size
+		if child:IsA("Model") then
+			cf, size = child:GetBoundingBox()
+		else
+			cf, size = child.CFrame, child.Size
+		end
+		if string.find(string.lower(child.Name), "final") or child:GetAttribute("Final") == true then
+			const top = cf.Position + Vector3.new(0, size.Y / 2 + 4, 0)
+			const root = State.Root
+			const time = math.max(0.5, (top - root.Position).Magnitude / 40)
+			const created = TweenService:Create(root, TweenInfo.new(time, Enum.EasingStyle.Linear), {
+				CFrame = CFrame.new(top),
+			})
+			tween = created
+			tween_stop = os.clock() + time + 1
+			created:Play()
+			return
+		end
+		const distance = (cf.Position - State.Root.Position).Magnitude
+		if distance < best then
+			nearest, best = cf.Position, distance
+		end
+	end
+	if nearest then
+		circle(nearest, 6)
+	end
+end
+
+const function play(field)
+	status(`Anomaly: {field}`)
+	if os.clock() - started > MAX_ANOMALY then
+		finish(field)
+		return true
+	end
+	if not go_to_field(field) then
+		travel_fails += 1
+		if travel_fails >= 3 then
+			active = nil
+			ignored[field] = true
+		end
+		return true
+	end
+	travel_fails = 0
+	if active ~= field then
+		return true
+	end
+	appear_at = appear_at or os.clock() + 8
+	const folder = happening(field)
+	if not folder or #folder:GetChildren() == 0 then
+		if os.clock() > appear_at then
+			finish(field)
+			return true
+		end
+	elseif field == "Sunflower Field" then
+		sunflower_step(folder)
+	elseif field == "Rose Field" then
+		bramble_step(folder, field)
+	else
+		bamboo_step(folder)
+	end
+	return false
+end
+
+const function open_combos()
+	if not Runes or not HiveCombos then
+		return {}
+	end
+	const ok, combos = pcall(function()
+		const hive = Runes.GetHive(Player)
+		if not hive then
+			return {}
+		end
+		const owner, list = HiveCombos.DecodeShown(hive:GetAttribute("HiveCombos"))
+		return if owner == Player.UserId then list else {}
+	end)
+	return if ok then combos else {}
+end
+
+const function sealed(rune)
+	const folder = rune:FindFirstChild("Seal")
+	if not folder then
+		return false
+	end
+	for _, part in folder:GetChildren() do
+		if part:IsA("BasePart") and part.Transparency < 0.5 then
+			return true
+		end
+	end
+	return false
+end
+
+const function find_rune()
+	const folder = workspace:FindFirstChild("PlayerRunes")
+	if not folder or not Runes then
+		return nil, false
+	end
+	const timers = workspace:FindFirstChild("PlayerRuneTimers")
+	const combos = open_combos()
+	local has_combo = false
+	for _, rune in folder:GetChildren() do
+		const ok, match = pcall(Runes.FindCombo, combos, rune:GetAttribute("Shape"))
+		if not ok or not match then
+			continue
+		end
+		has_combo = true
+		if
+			not (timers and timers:FindFirstChild(rune.Name))
+			and not sealed(rune)
+			and os.clock() >= (rune_next[rune.Name] or 0)
+		then
+			return rune, true
+		end
+	end
+	return nil, has_combo
+end
+
+const function start_rune(rune)
+	rune_next[rune.Name] = os.clock() + RUNE_PAUSE
+	const name = rune.Name
+	const id = rune:GetAttribute("ID")
+	const pos = rune:GetPivot().Position
+	status(`Going to {name}`)
+	const path = GetPath(State.Root.Position, pos, StateConfig.cannon)
+	if not path or not Pathfind(pos, name, path) then
+		status(`Could not reach {name}`)
+		return true
+	end
+	rune_target = { name = name, id = id, pos = pos, stop = os.clock() + 6 }
+	return false
+end
+
+const function rune_step()
+	const target = rune_target
+	if target.done_at then
+		if os.clock() < target.done_at then
+			return false
+		end
+		rune_target = nil
+		return true
+	end
+	if Runes.IsInReach(State.Root.Position, target.pos) then
+		stop_moving()
+		const press_at = target.press_at or os.clock() + 0.5
+		target.press_at = press_at
+		if os.clock() >= press_at then
+			target.done_at = os.clock() + 3
+			status(`Pressed {target.name}`)
+			task.spawn(function()
+				Remotes.Event.RuneEvent("Press", target.id)
+			end)
+		end
+		return false
+	end
+	if os.clock() > target.stop then
+		stop_moving()
+		status(`Could not reach {target.name}`)
+		rune_target = nil
+		return true
+	end
+	steer(target.pos)
+	return false
+end
+
+const function use_shard()
+	const field = StateConfig.rune_shard_field or "Sunflower Field"
+	const eggs = Remotes.Cache().Eggs
+	if not eggs or (eggs.RuneShards or 0) < 1 then
+		status("No Rune Shards in inventory")
+		shard_next = os.clock() + 60
+		return true
+	end
+	if not go_to_field(field) then
+		shard_next = os.clock() + 15
+		return true
+	end
+	shard_next = os.clock() + SHARD_PAUSE
+	shard_hold = os.clock() + 10
+	confirm_until = shard_hold
+	status(`Using Rune Shard: {field}`)
+	task.spawn(function()
+		Remotes.Event.PlayerActivesCommand({ Name = "Rune Shards" })
+	end)
+	return false
+end
+
+const function step()
+	if StateConfig.auto_anomaly then
+		if not active then
+			for field in FOLDERS do
+				const folder = happening(field)
+				if not folder or #folder:GetChildren() == 0 then
+					ignored[field] = nil
+				elseif not ignored[field] then
+					begin(field)
+					Context.Cancelled = nil
+					Context.Cancelled2 = nil
+					break
+				end
+			end
+		end
+		if active then
+			return play(active)
+		end
+		if loot_field then
+			const field = loot_field
+			if not loot_until then
+				status("Collecting loot")
+				if not go_to_field(field) then
+					loot_field = nil
+					return true
+				end
+				loot_until = os.clock() + 15
+			end
+			if os.clock() < loot_until and collect_step(field) then
+				return false
+			end
+			stop_moving()
+			loot_field = nil
+			loot_until = nil
+		end
+	else
+		stop_tween()
+		active = nil
+		loot_field = nil
+		loot_until = nil
+	end
+	if not StateConfig.auto_runes then
+		rune_target = nil
+		shard_hold = 0
+		return true
+	end
+	if os.clock() < shard_hold then
+		return false
+	end
+	if rune_target then
+		return rune_step()
+	end
+	const rune, has_combo = find_rune()
+	if rune then
+		return start_rune(rune)
+	end
+	if not has_combo and StateConfig.rune_shard and os.clock() >= shard_next then
+		return use_shard()
+	end
+	return true
+end
+
+local retry_at = 0
+Manager.Add("anomaly", function()
+	if os.clock() < retry_at then
+		return true
+	end
+	const ok, result = pcall(step)
+	if ok then
+		return result
+	end
+	retry_at = os.clock() + 10
+	stop_tween()
+	active = nil
+	loot_field = nil
+	loot_until = nil
+	rune_target = nil
+	shard_hold = 0
+	warn(`[Pulsar] anomaly: {result}`)
+	status("Anomaly error, retry in 10s")
+	return true
+end, nil, nil, 3)
+
+Manager.EnabledTasks.anomaly = true
+do return nil end
+end
+
+-- previous anomaly module body, never called; a darklua rebuild removes it
+local function anomaly_old_unused()
+
 const aq = (game:GetService"ReplicatedStorage")
 const function ar(as)	
 const at = aq:FindFirstChild(as)
