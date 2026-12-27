@@ -4562,38 +4562,41 @@ const function o()
 n = p
 
 p.BackgroundTransparency = 1
-		p.Size = UDim2.new(1, -20, 0, 20)
+		p.Size = UDim2.new(1, -12, 0, 32)
 
 const q = Instance.new"TextButton"
-q.AutoButtonColor = false
-		q.BackgroundTransparency = 0.75
-		q.BorderSizePixel = 0
-		q.Font = Enum.Font.SourceSans
-		q.TextColor3 = Color3.new(1, 1, 1)
-		q.TextSize = 18
-		q.Size = UDim2.fromOffset(34, 18)
-		q.Position = UDim2.fromOffset(0, 1)
-		l(q, 9)
+q.Name = "TextLabel"
+		q.AutoButtonColor = false
+		q.BackgroundTransparency = 1
+		q.Font = Enum.Font.GothamMedium
+		q.TextColor3 = Color3.fromRGB(220, 222, 235)
+		q.TextSize = 13
+		q.TextXAlignment = Enum.TextXAlignment.Left
+		q.TextTruncate = Enum.TextTruncate.AtEnd
+		q.Size = UDim2.new(1, -52, 1, 0)
 		q.Parent = p
 
-const r = Instance.new"Frame"
-r.Name = "Knob"
-		r.BackgroundColor3 = Color3.new(1, 1, 1)
+const r = Instance.new"TextButton"
+r.AutoButtonColor = false
+		r.BackgroundTransparency = 0.75
 		r.BorderSizePixel = 0
-		r.Size = UDim2.fromOffset(14, 14)
-		r.Position = UDim2.fromOffset(2, 2)
-		l(r, 7)
-		r.Parent = q
+		r.Font = Enum.Font.SourceSans
+		r.TextColor3 = Color3.new(1, 1, 1)
+		r.TextSize = 18
+		r.AnchorPoint = Vector2.new(1, 0.5)
+		r.Position = UDim2.new(1, 0, 0.5, 0)
+		r.Size = UDim2.fromOffset(44, 24)
+		l(r, 12)
+		r.Parent = p
 
-const s = Instance.new"TextLabel"
-s.BackgroundTransparency = 1
-		s.Font = Enum.Font.GothamMedium
-		s.TextColor3 = Color3.fromRGB(200, 200, 200)
-		s.TextSize = 13
-		s.TextXAlignment = Enum.TextXAlignment.Left
-		s.Position = UDim2.fromOffset(42, -1)
-		s.Size = UDim2.fromOffset(0, 20)
-		s.Parent = q
+const s = Instance.new"Frame"
+s.Name = "Knob"
+		s.BackgroundColor3 = Color3.new(1, 1, 1)
+		s.BorderSizePixel = 0
+		s.Size = UDim2.fromOffset(18, 18)
+		s.Position = UDim2.fromOffset(3, 3)
+		l(s, 9)
+		s.Parent = r
 	end
 
 return (n
@@ -4620,7 +4623,7 @@ const A = v.TextButton
 	k.BindMainColor(A)
 	const B = k.AddStroke(A, 0)
 
-const C = A.TextLabel
+const C = v.TextLabel
 	C.Text = q
 
 const D = if u then u.Indent else nil
@@ -4631,10 +4634,11 @@ if D then
 		const G = Instance.new"ImageLabel"
 G.BackgroundTransparency = 1
 		G.Image = k.IndentIcon
-		G.Position = UDim2.fromOffset(5, 4)
+		G.Position = UDim2.fromOffset(2, 10)
 		G.Size = UDim2.fromOffset(12, 12)
 		G.Parent = v
-		A.Position = UDim2.fromOffset(22, 1)
+		C.Position = UDim2.fromOffset(20, 0)
+		C.Size = UDim2.new(1, -72, 1, 0)
 	end
 
 if E then
@@ -4643,7 +4647,7 @@ G.AutoButtonColor = false
 		G.BackgroundTransparency = 1
 		G.Image = "rbxassetid://10723415903"
 		G.ImageTransparency = 0.5
-		G.Position = UDim2.new(1, if F then -39 else -15, 0, 2.5)
+		G.Position = UDim2.new(1, if F then -92 else -66, 0.5, -8)
 		G.Size = UDim2.fromOffset(15, 15)
 		G.Parent = v
 
@@ -4654,11 +4658,10 @@ H(q, E)
 	end
 
 if F then
-		const G = if D then 64 else 42
-		const H = if E then 43 else 24
+		const G = if D then 20 else 0
+		const H = if E then 98 else 80
 		C.Position = UDim2.fromOffset(G, 0)
-		C.Size = UDim2.new(1, -G - H, 0, 20)
-		C.Parent = v
+		C.Size = UDim2.new(1, -G - H, 1, 0)
 
 const I = Instance.new"TextButton"
 I.AutoButtonColor = false
@@ -4666,8 +4669,8 @@ I.AutoButtonColor = false
 		I.BackgroundTransparency = 0.35
 		I.BorderSizePixel = 0
 		I.Text = ""
-		I.Position = UDim2.new(1, -13, 0, 0)
-		I.Size = UDim2.fromOffset(20, 20)
+		I.Position = UDim2.new(1, -72, 0.5, -11)
+		I.Size = UDim2.fromOffset(22, 22)
 		l(I, 6)
 		I.Parent = v
 
@@ -4703,7 +4706,7 @@ A.Text = ""
 
 const function H()
 		f:Create(G, k.Tween16, {
-			Position = UDim2.fromOffset(if w then 18 else 2, 2),
+			Position = UDim2.fromOffset(if w then 23 else 3, 3),
 			BackgroundColor3 = if w then Color3.new(1, 1, 1) else Color3.fromRGB(140, 145, 170),
 		}):Play()
 		f:Create(A, k.Tween16, { BackgroundTransparency = if w then 0 else 0.82 }):Play()
@@ -4759,16 +4762,18 @@ if L and t then
 		end
 	end
 
-A.Activated:Connect(function()
-		const K = not w
-		if not z or z(K) then
-			J(K, true)
+const function K()
+		const L = not w
+		if not z or z(L) then
+			J(L, true)
 		end
-	end)
+	end
+	A.Activated:Connect(K)
+	C.Activated:Connect(K)
 
-g.BindUpdate(v, r, function(K)
-		if type(K) == "boolean" then
-			J(K)
+g.BindUpdate(v, r, function(L)
+		if type(L) == "boolean" then
+			J(L)
 		end
 	end)
 
@@ -4891,7 +4896,7 @@ n.BackgroundColor3 = h.TabsBackColor
 		n.BackgroundTransparency = 1
 		n.BorderSizePixel = 0
 		n.ClipsDescendants = true
-		n.Size = UDim2.new(1, 0, 0, 23)
+		n.Size = UDim2.new(1, 0, 0, 34)
 		i(n, 12)
 		h.AddStroke(n, 0.35)
 
@@ -4900,7 +4905,7 @@ o.AutoButtonColor = false
 		o.BackgroundColor3 = h.FolderColor
 		o.BorderSizePixel = 0
 		o.ClipsDescendants = true
-		o.Size = UDim2.new(1, 0, 0, 23)
+		o.Size = UDim2.new(1, 0, 0, 34)
 		i(o, 12)
 		o.Parent = n
 
@@ -4908,7 +4913,7 @@ const p = Instance.new"TextLabel"
 p.BackgroundTransparency = 1
 		p.Font = Enum.Font.GothamBold
 		p.TextColor3 = Color3.fromRGB(200, 200, 200)
-		p.TextSize = 13
+		p.TextSize = 14
 		p.TextXAlignment = Enum.TextXAlignment.Left
 		p.Position = UDim2.fromOffset(17, 0)
 		p.Size = UDim2.new(1, -46, 1, 0)
@@ -4918,7 +4923,7 @@ const q = Instance.new"ImageLabel"
 q.BackgroundTransparency = 1
 		q.Image = h.Indicator
 		q.Rotation = 180
-		q.Position = UDim2.new(1, -25, 0, 1)
+		q.Position = UDim2.new(1, -28, 0, 7)
 		q.Size = UDim2.fromOffset(20, 20)
 		q.Parent = o
 
@@ -4926,11 +4931,11 @@ const r = Instance.new"Frame"
 r.Name = "Box"
 		r.BackgroundTransparency = 1
 		r.ClipsDescendants = true
-		r.Position = UDim2.fromOffset(0, 21)
-		r.Size = UDim2.new(1, 0, 1, -21)
+		r.Position = UDim2.fromOffset(0, 32)
+		r.Size = UDim2.new(1, 0, 1, -32)
 		r.Visible = false
 		i(r, 8)
-		k(r, 4)
+		k(r, 6)
 		j(r, { Top = 12, Left = 12 })
 		r.Parent = n
 	end
@@ -4964,14 +4969,14 @@ if y then
 	const z = Instance.new"Frame"
 z.BackgroundColor3 = Color3.new(1, 1, 1)
 	z.BorderSizePixel = 0
-	z.Position = UDim2.fromOffset(7, 6)
-	z.Size = UDim2.fromOffset(3, 11)
+	z.Position = UDim2.fromOffset(7, 10)
+	z.Size = UDim2.fromOffset(3, 14)
 	i(z, 2)
 	h.AddGradient(z, 90)
 	z.Parent = w
 	const A = w.ImageLabel
-
-const B = if r then r.Right else nil
+local _=
+if r then r.Right else nil
 	const C = if r then r.Enabled else nil
 	const D = if r then r.Enabled_D else nil
 
@@ -4982,7 +4987,7 @@ w.TextLabel.Text = o
 	w.MouseLeave:Connect(function()
 		f:Create(w, h.Tween16, { BackgroundColor3 = h.FolderColor }):Play()
 	end)
-	s.Parent = if d.Desktop and B then q else p
+	s.Parent = p
 
 local E = false
 	const F= {}
@@ -5014,7 +5019,7 @@ const I = g.Track(t, function()
 	end)
 
 const function J()
-local K = 31+ u.PaddingTop.Offset + u.PaddingBottom.Offset
+local K = 40+ u.PaddingTop.Offset + u.PaddingBottom.Offset
 		local L = 0
 
 for M, N in t:GetChildren() do
@@ -5061,7 +5066,7 @@ const function L(M, N)
 	end
 
 const function M(N)
-		s.Parent = if d.Desktop and B then q else p
+		s.Parent = p
 	end
 
 const function N(O)
@@ -5075,7 +5080,7 @@ if O then
 			x.BottomRightRadius = UDim.new(0, 0)
 		end
 
-G(if O then J() else 23, not O)
+G(if O then J() else 34, not O)
 
 f:Create(A, h.Tween08, {
 			Rotation = if O then 90 else 180,
@@ -5235,12 +5240,13 @@ if N then
 				const O = Instance.new"ImageLabel"
 O.BackgroundTransparency = 1
 				O.Image = N
-				O.Position = UDim2.fromOffset(25, 0)
+				O.Position = UDim2.fromOffset(0, 6)
 				O.Size = UDim2.fromOffset(20, 20)
 				O.Parent = J
 
-const P = J.TextButton.TextLabel
-				P.Position = UDim2.fromOffset(50, 0)
+const P = J.TextLabel
+				P.Position = UDim2.fromOffset(26, 0)
+				P.Size = UDim2.new(1, -78, 1, 0)
 			end
 
 u[J] = string.lower(F.Prize.Type) .. string.lower(x)
@@ -5903,12 +5909,13 @@ if I and I:IsA"Decal"then
 							const J = Instance.new"ImageLabel"
 J.BackgroundTransparency = 1
 							J.Image = I.Texture
-							J.Position = UDim2.fromOffset(25, 0)
+							J.Position = UDim2.fromOffset(0, 6)
 							J.Size = UDim2.fromOffset(20, 20)
 							J.Parent = G
 
-const K = G.TextButton.TextLabel
-							K.Position = UDim2.fromOffset(50, 0)
+const K = G.TextLabel
+							K.Position = UDim2.fromOffset(26, 0)
+							K.Size = UDim2.new(1, -78, 1, 0)
 						end
 					end
 				elseif C == "slider" then
@@ -5916,7 +5923,7 @@ const K = G.TextButton.TextLabel
 					F = i(z, B.Title, D, B.Min, B.Max, G, o, B.Options)
 				end
 
-F.Size = UDim2.new(1, 0, 0, 20)
+F.Size = UDim2.new(1, 0, 0, if C == "switch" then 32 else 20)
 			end
 		end
 	end
@@ -6856,7 +6863,7 @@ const r = if type(p) == "number" then p else m.Default or m.Min
 					q = af(k, m.Title, o, m.Min, m.Max, r, d, m.Options)
 				end
 
-q.Size = UDim2.new(1, 0, 0, 20)
+q.Size = UDim2.new(1, 0, 0, if n == "switch" then 32 else 20)
 			end
 		end
 
@@ -9298,9 +9305,9 @@ const af = ae.AddCorner
 const ag = ae.AddPadding
 const ah = ae.AddListLayout
 
-const ai = 95
-const aj = 30
-const ak = 23
+const ai = 8
+const aj = 82
+const ak = 30
 
 local b
 local c
@@ -9319,22 +9326,22 @@ g.AutoButtonColor = false
 	g.BackgroundTransparency = 0.96
 	g.BorderSizePixel = 0
 	g.Text = ""
-	g.Size = UDim2.new(1, 0, 0, 23)
-	af(g, 7)
+	g.Size = UDim2.fromOffset(104, 30)
+	af(g, 15)
 
 const h = Instance.new"Frame"
 h.Name = "Accent"
 	h.BorderSizePixel = 0
 	h.Position = UDim2.new(0, 0, 0.5, -8)
-	h.Size = UDim2.fromOffset(3, 16)
+	h.Size = UDim2.fromOffset(0, 0)
 	h.Visible = false
 	af(h, 2)
 	h.Parent = g
 
 const i = Instance.new"ImageLabel"
 i.BackgroundTransparency = 1
-	i.Position = UDim2.fromOffset(6, 6)
-	i.Size = UDim2.fromOffset(12, 12)
+	i.Position = UDim2.fromOffset(9, 8)
+	i.Size = UDim2.fromOffset(14, 14)
 	i.Parent = g
 
 const j = Instance.new"TextLabel"
@@ -9346,8 +9353,8 @@ j.BackgroundTransparency = 1
 k.MaxTextSize = 11
 	k.Parent = j
 	j.TextXAlignment = Enum.TextXAlignment.Left
-	j.Position = UDim2.fromOffset(22, 0)
-	j.Size = UDim2.new(1, -24, 1, 0)
+	j.Position = UDim2.fromOffset(28, 0)
+	j.Size = UDim2.new(1, -34, 1, 0)
 	j.Parent = g
 
 b = g
@@ -9447,6 +9454,7 @@ const r = ae.AddStroke(p, 1)
 	ae.AddGradient(r, 0)
 	r.Color = Color3.new(1, 1, 1)
 	q:GetPropertyChangedSignal"Visible":Connect(function()
+		p.BackgroundColor3 = if q.Visible then ae.MainColor() else Color3.new(1, 1, 1)
 		ad:Create(r, ae.Tween16, { Transparency = if q.Visible then 0.35 else 1 }):Play()
 	end)
 	p.Parent = k.TabButtons
@@ -9489,7 +9497,7 @@ p.MouseEnter:Connect(function()
 p.MouseLeave:Connect(function()
 		const C = ac.SelectedTab
 		if not C or C.Index ~= t then
-			j(p, 0.96)
+			j(p, 0.94)
 		end
 	end)
 
@@ -9618,7 +9626,7 @@ if B then
 		end
 
 A.Visible = I
-		j(p, if I then 0.85 else 0.96)
+		j(p, if I then 0.1 else 0.94)
 	end
 
 const function I()
@@ -10253,8 +10261,8 @@ g.AutoButtonColor = false
 		g.Font = Enum.Font.GothamBold
 		g.TextColor3 = Color3.new(1, 1, 1)
 		g.TextSize = 13
-		g.Size = UDim2.fromOffset(91, 20)
-		aj(g, 6)
+		g.Size = UDim2.fromOffset(91, 30)
+		aj(g, 10)
 	end
 
 const g = b:Clone()
@@ -10267,7 +10275,7 @@ const h = if f then f.Confirm else nil
 	const i = if h then ag(d, h) else nil
 
 const j = ae:GetTextSize(d, 13, Enum.Font.GothamBold, Vector2.new(300, 0)).X + 20
-	g.Size = UDim2.fromOffset(j, 20)
+	g.Size = UDim2.fromOffset(j + 16, 30)
 
 g.Activated:Connect(function()
 		const k = Instance.new"ImageLabel"
@@ -10545,8 +10553,8 @@ const ak = a.C()
 const b = a.R()
 const c = b.AddCorner
 
-const d = 30
-const e = 6
+const d = 40
+const e = 5
 const f = 18
 const g = Color3.fromRGB(32, 36, 50)
 const h = Color3.fromRGB(124, 92, 255)
@@ -10582,187 +10590,237 @@ local n= {}
 	local p = ""
 	local q
 
-const function r(s)
-return UDim2.fromOffset(2, (s - 1) * d + 2)
+local function r(s)
+return o[s]
 	end
 
 const function s(t)
-		for u, v in n do
-			const w = o[v.name]
-			w.Text = `  =  {u}. {v.title}  ({v.npc})`
-			if q and q.entry == v then
-				continue
-			end
-			if t then
-				ae:Create(w, i, { Position = r(u) }):Play()
-			else
-				w.Position = r(u)
-			end
-		end
+return UDim2.fromOffset(2, (t - 1) * d + 2)
 	end
 
-const function t()
-		const u = (#n - 1) * d
-		const v = math.clamp(
-			q.origin + q.pointer - q.start + m.CanvasPosition.Y - q.canvas,
-			0,
-			u
-		)
-		q.row.Position = UDim2.fromOffset(2, v + 2)
-
-const w = math.floor(v / d + 0.5) + 1
-		const x = (table.find(n, q.entry) )
-if w ~= x then
-			table.remove(n, x)
-			table.insert(n, w, q.entry)
-			s(true)
+const function t(u)
+		for v, w in n do
+			const x = r(w.name)
+			x.Grip.Text = `  =  {v}. {w.title}  ({w.npc})`
+			if q and q.entry == w then
+				continue
+			end
+			if u then
+				ae:Create(x, i, { Position = s(v) }):Play()
+			else
+				x.Position = s(v)
+			end
 		end
 	end
 
 const function u()
+		const v = (#n - 1) * d
+		const w = math.clamp(
+			q.origin + q.pointer - q.start + m.CanvasPosition.Y - q.canvas,
+			0,
+			v
+		)
+		q.row.Position = UDim2.fromOffset(2, w + 2)
+
+const x = math.floor(w / d + 0.5) + 1
+		const y = (table.find(n, q.entry) )
+if x ~= y then
+			table.remove(n, y)
+			table.insert(n, x, q.entry)
+			t(true)
+		end
+	end
+
+const function v()
 		if not q then
 			return
 		end
-		const v = q
+		const w = q
 		q = nil
 
-for w, x in v.scrolls do
-			w.ScrollingEnabled = x
+for x, y in w.scrolls do
+			x.ScrollingEnabled = y
 		end
-		v.row.ZIndex = 1
-		ae:Create(v.row, i, { BackgroundColor3 = g }):Play()
-		s(true)
+		w.row.ZIndex = 1
+		ae:Create(w.row, i, { BackgroundColor3 = g }):Play()
+		t(true)
 		ah.Save(n)
 	end
 
-const function v(w, x, y)
-		const z= {}
-		local A= m
-		while A do
-			if A:IsA"ScrollingFrame"then
-				z[A] = A.ScrollingEnabled
-				A.ScrollingEnabled = false
+const function w(x, y, z)
+		const A= {}
+		local B= m
+		while B do
+			if B:IsA"ScrollingFrame"then
+				A[B] = B.ScrollingEnabled
+				B.ScrollingEnabled = false
 			end
-			A = A.Parent
+			B = B.Parent
 		end
 
 q = {
-			entry = w,
-			row = x,
-			input = y,
-			start = y.Position.Y,
-			pointer = y.Position.Y,
-			origin = ((table.find(n, w) )- 1) * d,
+			entry = x,
+			row = y,
+			input = z,
+			start = z.Position.Y,
+			pointer = z.Position.Y,
+			origin = ((table.find(n, x) )- 1) * d,
 			canvas = m.CanvasPosition.Y,
-			scrolls = z,
+			scrolls = A,
 		}
-		x.ZIndex = 5
-		ae:Create(x, i, { BackgroundColor3 = h }):Play()
+		y.ZIndex = 5
+		ae:Create(y, i, { BackgroundColor3 = h }):Play()
 	end
 
-const function w(x)
-const y = Instance.new"TextButton"
-y.AutoButtonColor = false
-		y.BackgroundColor3 = g
-		y.BorderSizePixel = 0
+const function x(y, z)
+		if q then
+			return
+		end
+		const A = (table.find(n, y) )
+const B = math.clamp(A + z, 1, #n)
+		if B == A then
+			return
+		end
+		table.remove(n, A)
+		table.insert(n, B, y)
+		t(true)
+		ah.Save(n)
+	end
 
-y.Size = UDim2.new(1, -30, 0, d - 4)
-		y.Font = Enum.Font.GothamMedium
-		y.TextSize = 12
-		y.TextColor3 = Color3.fromRGB(232, 234, 245)
-		y.TextXAlignment = Enum.TextXAlignment.Left
-		y.TextTruncate = Enum.TextTruncate.AtEnd
-		c(y, 8)
-		b.AddStroke(y, 0.4)
-		y.InputBegan:Connect(function(z)
-			const A = z.UserInputType
-			if not q and (A == Enum.UserInputType.MouseButton1 or A == Enum.UserInputType.Touch) then
-				v(x, y, z)
+const function y(z, A, B, C, D)
+		const E = Instance.new"TextButton"
+E.BackgroundTransparency = 1
+		E.Position = UDim2.new(1, C, 0, 0)
+		E.Size = UDim2.new(0, 32, 1, 0)
+		E.Font = Enum.Font.GothamBold
+		E.TextSize = 14
+		E.TextColor3 = Color3.fromRGB(0, 216, 255)
+		E.Text = B
+		E.Activated:Connect(function()
+			x(A, D)
+		end)
+		E.Parent = z
+	end
+
+const function z(A)
+const B = Instance.new"Frame"
+B.BackgroundColor3 = g
+		B.BorderSizePixel = 0
+
+B.Size = UDim2.new(1, -22, 0, d - 4)
+		c(B, 10)
+		b.AddStroke(B, 0.4)
+
+const C = Instance.new"TextButton"
+C.Name = "Grip"
+		C.AutoButtonColor = false
+		C.BackgroundTransparency = 1
+		C.Size = UDim2.new(1, -66, 1, 0)
+		C.Font = Enum.Font.GothamMedium
+		C.TextSize = 12
+		C.TextColor3 = Color3.fromRGB(232, 234, 245)
+		C.TextXAlignment = Enum.TextXAlignment.Left
+		C.TextTruncate = Enum.TextTruncate.AtEnd
+		C.InputBegan:Connect(function(D)
+			const E = D.UserInputType
+			if E == Enum.UserInputType.MouseButton1 or E == Enum.UserInputType.Touch then
+
+v()
+				w(A, B, D)
 			end
 		end)
-		y.Parent = m
-		return y
+		C.Parent = B
+
+y(B, A, utf8.char(9650), -66, -1)
+		y(B, A, utf8.char(9660), -34, 1)
+		B.Parent = m
+		return B
 	end
 
-const function x()
-		const y = math.min(#n, e) * d
-		m.Size = UDim2.new(1, 0, 0, y)
+const function A()
+		const B = math.min(#n, e) * d
+		m.Size = UDim2.new(1, 0, 0, B)
 		m.CanvasSize = UDim2.fromOffset(0, #n * d + 2)
-		k.Size = UDim2.new(1, -12, 0, f + y)
-		j.SetChildHeight(k, f + y)
+		k.Size = UDim2.new(1, -12, 0, f + B)
+		j.SetChildHeight(k, f + B)
 	end
 
-const function y()
+const function B()
 		if q or not ah.IsCustom() then
 			return
 		end
 
-const z = ah.List(ag.Cache())
-		const A = {}
-		for B, C in z do
-			table.insert(A, `{C.name}:{C.title}`)
+const C = ah.List(ag.Cache())
+		const D = {}
+		for E, F in C do
+			table.insert(D, `{F.name}:{F.title}`)
 		end
-		const B = table.concat(A, "\n")
-		if B == p then
+		const E = table.concat(D, "\n")
+		if E == p then
 			return
 		end
-		p = B
+		p = E
 
-for C, D in o do
-			D:Destroy()
+for F, G in o do
+			G:Destroy()
 		end
 		table.clear(o)
 
-n = z
-		for C, D in n do
-			o[D.name] = w(D)
+n = C
+		for F, G in n do
+			o[G.name] = z(G)
 		end
 		l.Text = if #n > 0 then "Hold a quest and drag it. Top goes first" else "No active quests"
-		s(false)
-		x()
+		t(false)
+		A()
 	end
 
 aj.Add(
-		"quest_order",
-		ad.InputChanged:Connect(function(z)
+		"quest_order_move",
+		ad.InputChanged:Connect(function(C)
 			if not q then
 				return
 			end
-			const A = q.input.UserInputType == Enum.UserInputType.MouseButton1
-				and z.UserInputType == Enum.UserInputType.MouseMovement
-			if A or z == q.input then
-				q.pointer = z.Position.Y
-				t()
-			end
-		end)
-	)
-
-aj.Add(
-		"quest_order",
-		ad.InputEnded:Connect(function(z)
-			if
-				q
-				and (z == q.input or z.UserInputType == Enum.UserInputType.MouseButton1)
-			then
+			const D = q.input.UserInputType == Enum.UserInputType.MouseButton1
+				and C.UserInputType == Enum.UserInputType.MouseMovement
+			if D or C == q.input then
+				q.pointer = C.Position.Y
 				u()
 			end
 		end)
 	)
 
 aj.Add(
-		"quest_order",
-		af.RenderStepped:Connect(function(z)
+		"quest_order_release",
+		ad.InputEnded:Connect(function(C)
+			if
+				q
+				and (C == q.input or C.UserInputType == Enum.UserInputType.MouseButton1)
+			then
+				v()
+			end
+		end)
+	)
+
+aj.Add(
+		"quest_order_scroll",
+		af.RenderStepped:Connect(function(C)
 			if not q then
 				return
 			end
-			const A = m.AbsoluteSize.Y
-			const B = q.row.Position.Y.Offset - m.CanvasPosition.Y
-			const C = if B < 8 then -1 elseif B > A - d - 4 then 1 else 0
-			const D = math.max(0, #n * d + 2 - A)
-			const E = math.clamp(m.CanvasPosition.Y + C * 140 * z, 0, D)
-			if E ~= m.CanvasPosition.Y then
-				m.CanvasPosition = Vector2.new(0, E)
-				t()
+
+if q.input.UserInputState == Enum.UserInputState.End or m.AbsoluteSize.Y == 0 then
+				v()
+				return
+			end
+			const D = m.AbsoluteSize.Y
+			const E = q.row.Position.Y.Offset - m.CanvasPosition.Y
+			const F = if E < 8 then -1 elseif E > D - d - 4 then 1 else 0
+			const G = math.max(0, #n * d + 2 - D)
+			const H = math.clamp(m.CanvasPosition.Y + F * 140 * C, 0, G)
+			if H ~= m.CanvasPosition.Y then
+				m.CanvasPosition = Vector2.new(0, H)
+				u()
 			end
 		end)
 	)
@@ -10770,14 +10828,14 @@ aj.Add(
 k.Parent = j.Box
 	ai.Bind(k, { Id = "quest_order_mode", Value = ah.CustomMode })
 	ab.Subscribe("quest_order_mode", function()
-		task.defer(y)
+		task.defer(B)
 	end)
 
 ak.Add("quest_order", function()
 		while k.Parent do
-			const z, A = pcall(y)
-			if not z then
-				warn("Quest order:", A)
+			const C, D = pcall(B)
+			if not C then
+				warn("Quest order:", D)
 			end
 			task.wait(2)
 		end
@@ -10886,6 +10944,8 @@ for r, s in p do
 				break
 			end
 		end
+
+o = false
 
 const r = af(i, m.Title, m.Icon, o, n)
 
@@ -11032,7 +11092,7 @@ const ak = a.w().List
 
 const b = a.R()
 const c = b.AddCorner
-const d = b.AddPadding
+local _=b.AddPadding
 const e = b.AddListLayout
 
 const f = a.ac()
@@ -11061,7 +11121,7 @@ m.ScreenInsets = Enum.ScreenInsets.None
 const n = m.AbsoluteSize.X >= 850 and m.AbsoluteSize.Y >= 500
 	ac.Desktop = n
 
-const o = if n then Vector2.new(750, 407) else Vector2.new(450, 280)
+const o = Vector2.new(360, 460)
 	const p= {}
 
 const q = (Instance.new"Frame")
@@ -11085,24 +11145,22 @@ r.Rotation = 35
 
 const s = Instance.new"Frame"
 s.BackgroundColor3 = b.TabsBackColor
-	s.BackgroundTransparency = 0.45
+	s.BackgroundTransparency = 1
 	s.BorderSizePixel = 0
-	s.Position = UDim2.fromOffset(0, 25)
-	s.Size = UDim2.new(0, 90, 1, -25)
+	s.Position = UDim2.fromOffset(8, 44)
+	s.Size = UDim2.new(1, -16, 0, 32)
 	c(s, 10)
 	s.Parent = q
 
 const t = Instance.new"ScrollingFrame"
-t.AutomaticCanvasSize = Enum.AutomaticSize.Y
+t.AutomaticCanvasSize = Enum.AutomaticSize.X
 	t.BackgroundTransparency = 1
 	t.BorderSizePixel = 0
 	t.CanvasSize = UDim2.new()
 	t.ScrollBarThickness = 0
-	t.ScrollingDirection = Enum.ScrollingDirection.Y
-	t.Position = UDim2.fromOffset(5, 5)
-	t.Size = UDim2.new(1, -5, 1, -10)
-	d(t, { Right = 10, Bottom = 10 })
-	e(t, 4)
+	t.ScrollingDirection = Enum.ScrollingDirection.X
+	t.Size = UDim2.fromScale(1, 1)
+	e(t, 6).FillDirection = Enum.FillDirection.Horizontal
 	t.Parent = s
 
 const function u(v)
@@ -11120,7 +11178,7 @@ if y then
 		end
 	end
 
-const v = j(q, l, m, o, Vector2.new(450, 280), {
+const v = j(q, l, m, o, Vector2.new(300, 260), {
 		OnSizeChanged = u,
 		PreviewDrag = true,
 	})
@@ -11128,217 +11186,254 @@ const v = j(q, l, m, o, Vector2.new(450, 280), {
 const w = v.Bar
 	const x = w.TextLabel
 
-const function y(z)
+w.Size = UDim2.new(1, 0, 0, 40)
+	w.BackgroundTransparency = 1
+	w.ImageButton.Visible = false
+	((w:FindFirstChild"Accent")).Visible = false
+	x.Position = UDim2.fromOffset(46, 0)
+	x.Size = UDim2.new(1, -184, 1, 0)
 
-const A = if z and z:match"%S"then z else nil
-		x.Text = A or l
+const y = Instance.new"Frame"
+y.BackgroundColor3 = Color3.new(1, 1, 1)
+	y.BorderSizePixel = 0
+	y.Position = UDim2.fromOffset(10, 6)
+	y.Size = UDim2.fromOffset(28, 28)
+	c(y, 14)
+	b.AddGradient(y, 45)
+	y.Parent = w
+	const z = Instance.new"TextLabel"
+z.BackgroundTransparency = 1
+	z.Size = UDim2.fromScale(1, 1)
+	z.Font = Enum.Font.GothamBlack
+	z.TextSize = 16
+	z.TextColor3 = Color3.new(1, 1, 1)
+	z.Text = "P"
+	z.Parent = y
+
+const function A(B)
+
+const C = if B and B:match"%S"then B else nil
+		x.Text = C or l
 	end
 
 q.Position = b.CenteredPosition(m.AbsoluteSize, v.GetExpandedSize())
 
-const z = 28
-	const A = TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
-	const B = v.Bar:FindFirstChildOfClass"UIDragDetector"
+const B = 40
+	const C = TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+	const D = v.Bar:FindFirstChildOfClass"UIDragDetector"
 
-const C = Instance.new"TextButton"
-C.AnchorPoint = Vector2.new(0, 0.5)
-	C.Position = UDim2.new(0, 55, 0.35, 0)
-	C.Size = UDim2.fromOffset(z, 96)
-	C.BackgroundColor3 = b.BackgroundColor
-	C.BorderSizePixel = 0
-	C.AutoButtonColor = false
-	C.Text = ""
-	C.ZIndex = 10
-	c(C, 8)
-	b.AddStroke(C, 0)
+const E = Instance.new"TextButton"
+E.AnchorPoint = Vector2.new(0, 0.5)
+	E.Position = UDim2.new(0, 55, 0.35, 0)
+	E.Size = UDim2.fromOffset(B, 92)
+	E.BackgroundColor3 = Color3.new(1, 1, 1)
+	E.BorderSizePixel = 0
+	E.AutoButtonColor = false
+	E.Text = ""
+	E.ZIndex = 10
+	c(E, 20)
+	const F = b.AddGradient(E, 90)
+	F.Color = ColorSequence.new(Color3.fromRGB(124, 92, 255), Color3.fromRGB(0, 150, 200))
+	const G = b.AddStroke(E, 0.55)
+	G.Color = Color3.fromRGB(0, 216, 255)
+	G.Thickness = 3
 
-const function D(E, F, G)
-const H = Instance.new"TextLabel"
-H.BackgroundTransparency = 1
-		H.Position = UDim2.fromOffset(0, F)
-		H.Size = UDim2.fromOffset(z, 36)
-		H.Font = Enum.Font.GothamBlack
-		H.TextSize = 18
-		H.TextColor3 = G
-		H.Text = E
-		H.ZIndex = 11
-		H.Parent = C
-		return H
+const function H(I, J, K)
+const L = Instance.new"TextLabel"
+L.BackgroundTransparency = 1
+		L.Position = UDim2.fromOffset(0, J)
+		L.Size = UDim2.fromOffset(B, 28)
+		L.Font = Enum.Font.GothamBlack
+		L.TextSize = K
+		L.TextColor3 = Color3.new(1, 1, 1)
+		L.Text = I
+		L.ZIndex = 11
+		L.Parent = E
+		return L
 	end
 
-D("P", 10, Color3.fromRGB(124, 92, 255))
-	const E = D(">", 50, Color3.fromRGB(0, 216, 255))
-	C.Parent = m
+H("P", 8, 22)
+	const I = H(">", 36, 16)
 
-local F = false
-	local G
+H(utf8.char(8226, 8226, 8226), 62, 14).TextTransparency = 0.35
+	E.Parent = m
 
-local H = false
-	local I
+local J = false
+	local K
+
+local L = false
+	local M
 q.Visible = false
 
-if B then
-		B.DragStart:Connect(function()
-			if G then
-				G:Cancel()
+if D then
+		D.DragStart:Connect(function()
+			if K then
+				K:Cancel()
 			end
-			H = true
+			L = true
 		end)
 	end
 
-const function J(K)
-const L = m.AbsoluteSize
-		local M, N
-		if I then
-			M = I.X.Scale * L.X + I.X.Offset
-			N = I.Y.Scale * L.Y + I.Y.Offset
+const function N(O)
+const P = m.AbsoluteSize
+		local Q, R
+		if M then
+			Q = M.X.Scale * P.X + M.X.Offset
+			R = M.Y.Scale * P.Y + M.Y.Offset
 		else
-			M = C.AbsolutePosition.X + z + 4
-			if M + K.X > L.X then
-				M = C.AbsolutePosition.X - K.X - 4
+			Q = E.AbsolutePosition.X + B + 4
+			if Q + O.X > P.X then
+				Q = E.AbsolutePosition.X - O.X - 4
 			end
-			N = (L.Y - K.Y) / 2
+			R = (P.Y - O.Y) / 2
 		end
 		return UDim2.fromOffset(
-			math.clamp(M, 0, math.max(0, L.X - K.X)),
-			math.clamp(N, 0, math.max(0, L.Y - 30))
+			math.clamp(Q, 0, math.max(0, P.X - O.X)),
+			math.clamp(R, 0, math.max(0, P.Y - 30))
 		)
 	end
 
-const function K(L)
-		if F == L then
+const function O(P)
+		if J == P then
 			return
 		end
-		F = L
-		E.Text = if L then "<" else ">"
-		if G then
-			G:Cancel()
+		J = P
+		I.Text = if P then "<" else ">"
+		if K then
+			K:Cancel()
 		end
 
-if not L and H then
-			I = q.Position
+if not P and L then
+			M = q.Position
 		end
-		H = false
+		L = false
 
-const M = v.GetExpandedSize()
-		const N = J(M)
-		const O = UDim2.fromOffset(-M.X - 8, N.Y.Offset)
+const Q = v.GetExpandedSize()
+		const R = N(Q)
+		const S = UDim2.fromOffset(-Q.X - 8, R.Y.Offset)
 
-if L and not q.Visible then
-			q.Position = O
+if P and not q.Visible then
+			q.Position = S
 			q.Visible = true
 		end
 
-const P = ah:Create(q, A, { Position = if L then N else O })
-		G = P
-		P.Completed:Once(function(Q)
-			if Q ~= Enum.PlaybackState.Completed then
+const T = ah:Create(q, C, { Position = if P then R else S })
+		K = T
+		T.Completed:Once(function(U)
+			if U ~= Enum.PlaybackState.Completed then
 				return
 			end
-			if F then
-				H = true
+			if J then
+				L = true
 			else
 				q.Visible = false
 			end
 		end)
-		P:Play()
+		T:Play()
 	end
 
-const L = 8
-	local M
-local N = Vector3.zero
-	local O = C.Position
-	local P = false
+const P = 8
+	local Q
+local R = Vector3.zero
+	local S = E.Position
+	local T = false
 
-C.InputBegan:Connect(function(Q)
-		const R = Q.UserInputType
-		if R == Enum.UserInputType.MouseButton1 or R == Enum.UserInputType.Touch then
-			M = Q
-			N = Q.Position
-			O = C.Position
-			P = false
+E.InputBegan:Connect(function(U)
+		const V = U.UserInputType
+		if V == Enum.UserInputType.MouseButton1 or V == Enum.UserInputType.Touch then
+			Q = U
+			R = U.Position
+			S = E.Position
+			T = false
 		end
 	end)
 
 ai.Add(
-		"drawer",
-		af.InputChanged:Connect(function(Q)
-			if not M then
+		"drawer_move",
+		af.InputChanged:Connect(function(U)
+			if not Q then
 				return
 			end
-			const R = M.UserInputType == Enum.UserInputType.MouseButton1
-				and Q.UserInputType == Enum.UserInputType.MouseMovement
-			if not R and Q ~= M then
+			const V = Q.UserInputType == Enum.UserInputType.MouseButton1
+				and U.UserInputType == Enum.UserInputType.MouseMovement
+			if not V and U ~= Q then
 				return
 			end
 
-const S = Q.Position - N
-			if not P and Vector2.new(S.X, S.Y).Magnitude < L then
+const W = U.Position - R
+			if not T and Vector2.new(W.X, W.Y).Magnitude < P then
 				return
 			end
-			P = true
+			T = true
 
-const T = m.AbsoluteSize
-			const U = C.AbsoluteSize.Y / 2
-			const V = O.X.Scale * T.X + O.X.Offset + S.X
-			const W = O.Y.Scale * T.Y + O.Y.Offset + S.Y
-			C.Position = UDim2.fromOffset(
-				math.clamp(V, 0, math.max(0, T.X - z)),
-				math.clamp(W, U, math.max(U, T.Y - U))
+const X = m.AbsoluteSize
+			const Y = E.AbsoluteSize.Y / 2
+			const Z = S.X.Scale * X.X + S.X.Offset + W.X
+			const _ = S.Y.Scale * X.Y + S.Y.Offset + W.Y
+			E.Position = UDim2.fromOffset(
+				math.clamp(Z, 0, math.max(0, X.X - B)),
+				math.clamp(_, Y, math.max(Y, X.Y - Y))
 			)
 		end)
 	)
 
 ai.Add(
-		"drawer",
-		af.InputEnded:Connect(function(Q)
-			if not M then
+		"drawer_release",
+		af.InputEnded:Connect(function(U)
+			if not Q then
 				return
 			end
-			const R = M.UserInputType == Enum.UserInputType.MouseButton1
-				and Q.UserInputType == Enum.UserInputType.MouseButton1
-			if R or Q == M then
-				M = nil
-				if not P then
-					K(not F)
+			const V = Q.UserInputType == Enum.UserInputType.MouseButton1
+				and U.UserInputType == Enum.UserInputType.MouseButton1
+			if V or U == Q then
+				Q = nil
+				if not T then
+					O(not J)
 				end
 			end
 		end)
 	)
 
 ac.Notify = g(m)
-	local Q
+	local U
 
-const R = h(m, q)
-	const S = f(w, "Console", UDim2.new(1, -90, 0.1, 0))
-	S.Activated:Connect(R.Toggle)
-	ac.Console = R
+const V = h(m, q)
+	const W = f(w, "Console", UDim2.new(1, -100, 0, 7))
+	W.Size = UDim2.fromOffset(60, 26)
 
-ai.Add("keybinds", af.InputBegan:Connect(function(T)
-		if T.KeyCode == Enum.KeyCode.Semicolon then
+const X = f(w, utf8.char(10005), UDim2.new(1, -34, 0, 7))
+	X.Size = UDim2.fromOffset(26, 26)
+	X.Activated:Connect(function()
+		O(false)
+	end)
+	W.Activated:Connect(V.Toggle)
+	ac.Console = V
+
+ai.Add("keybinds", af.InputBegan:Connect(function(Y)
+		if Y.KeyCode == Enum.KeyCode.Semicolon then
 			if af:GetFocusedTextBox() then
 				return
 			end
 
-K(not F)
+O(not J)
 			return
 		end
 
-if Q then
-			if T.KeyCode == Enum.KeyCode.Escape and Q.IsOpen() then
-				Q.Close()
+if U then
+			if Y.KeyCode == Enum.KeyCode.Escape and U.IsOpen() then
+				U.Close()
 				return
 			end
 
-if T.KeyCode == Enum.KeyCode.F and (
+if Y.KeyCode == Enum.KeyCode.F and (
 				af:IsKeyDown(Enum.KeyCode.LeftControl)
 				or af:IsKeyDown(Enum.KeyCode.RightControl)
 			) then
-				const U = af:GetFocusedTextBox()
-				if not U or U == Q.TextBox then
-					K(true)
+				const Z = af:GetFocusedTextBox()
+				if not Z or Z == U.TextBox then
+					O(true)
 					v.SetCollapsed(false)
-					Q.Toggle()
+					U.Toggle()
 				end
 			end
 		end
@@ -11349,20 +11444,20 @@ m.Destroying:Connect(function()
 		ai.DisconnectAll()
 		aj.CancelAll()
 
-const T = ac.Gyro
-		const U = ac.Root
+const Y = ac.Gyro
+		const Z = ac.Root
 
-if T then
-			T:Destroy()
+if Y then
+			Y:Destroy()
 			ac.Gyro = nil
 		end
 
 ag(function()
-			return U.AssemblyLinearVelocity.Magnitude > 0.1
+			return Z.AssemblyLinearVelocity.Magnitude > 0.1
 		end, 2)
 
-for V in ak do
-			restorefunction(V)
+for _ in ak do
+			restorefunction(_)
 		end
 
 if _G.atlas == m then
@@ -11370,13 +11465,14 @@ if _G.atlas == m then
 		end
 	end)
 
-const T= function(T, U)
-		Q = i(T)
-		const V = f(w, "Search", UDim2.new(1, -155, 0.1, 0))
-		V.Activated:Connect(Q.Toggle)
+const al= function(Y, Z)
+		U = i(Y)
+		const _ = f(w, "Search", UDim2.new(1, -166, 0, 7))
+	_.Size = UDim2.fromOffset(60, 26)
+		_.Activated:Connect(U.Toggle)
 
-const W = k(T, U)
-		Q.SetItems(W)
+const al = k(Y, Z)
+		U.SetItems(al)
 	end
 
 return {
@@ -11385,8 +11481,8 @@ return {
 		TabButtons = t,
 		Tabs = p,
 
-SetTitle = y,
-		Load = T,
+SetTitle = A,
+		Load = al,
 	}
 end
 end a.a7=function()local ab=a.cache.a7 if not ab then ab={c=aa()}a.cache.a7=ab end return ab.c end end do local function aa()
@@ -11453,11 +11549,11 @@ while aj * 2 <= ai do
 				ak += 1
 			end
 
-const b = af[ak]
-			if not ac(b, ah) then break end
+const al = af[ak]
+			if not ac(al, ah) then break end
 
-af[aj] = b
-			b.Index = aj
+af[aj] = al
+			al.Index = aj
 			aj = ak
 		end
 
@@ -11475,36 +11571,36 @@ const function af(
 	aj
 )
 const ak= {}
-	local b = ai
-	local c = ag[b]
+	local al = ai
+	local b = ag[al]
 
-while c do
+while b do
 
-const d = c.Parent
-		if not d then break end
+const c = b.Parent
+		if not c then break end
 
-const e = {
-			Position = ah[b],
-			Label = c.Label,
+const d = {
+			Position = ah[al],
+			Label = b.Label,
 		}
 
-b = d
-		c = ag[b]
-		ak[#ak + 1] = e
+al = c
+		b = ag[al]
+		ak[#ak + 1] = d
 	end
 
-const d = #ak
-	for e = 1, math.floor(d / 2) do
-		const f = d - e + 1
-		ak[e], ak[f] = ak[f], ak[e]
+const c = #ak
+	for d = 1, math.floor(c / 2) do
+		const e = c - d + 1
+		ak[d], ak[e] = ak[e], ak[d]
 	end
 
-const e = {
+const d = {
 		Position = aj,
 		Label = "",
 	}
 
-ak[d + 1] = e
+ak[c + 1] = d
 	return ak
 end
 
@@ -11514,25 +11610,25 @@ return function(
 	ai,
 	aj,
 	ak,
+	al,
 	b,
-	c,
-	d
+	c
 )
-const e = if d then d.Edges else nil
-	const f = if d then d.Nodes else nil
+const d = if c then c.Edges else nil
+	const e = if c then c.Nodes else nil
 
-if f and (f[ai] or f[aj]) then
+if e and (e[ai] or e[aj]) then
 		return nil
 	end
 
-const g = ag[aj]
-	const h = if c
-			and next(c)
-			and (b - ak).Magnitude >= 300
-		then c
+const f = ag[aj]
+	const g = if b
+			and next(b)
+			and (al - ak).Magnitude >= 300
+		then b
 		else nil
 
-const i= {
+const h= {
 		Serial = ai,
 		Cost = 0,
 		Heuristic = 0,
@@ -11541,76 +11637,76 @@ const i= {
 		Label = "",
 	}
 
-const j = { i }
-	const k= { [ai] = i }
+const i = { h }
+	const j= { [ai] = h }
 
-while #j > 0 do
-		const l = ae(j)
-		const m = l.Serial
+while #i > 0 do
+		const k = ae(i)
+		const l = k.Serial
 
-if m == aj then
-			return af(k, ag, m, b)
+if l == aj then
+			return af(j, ag, l, al)
 		end
 
-l.Index = 0
-		const n = ah[m]
-		const o = if e then e[m] else nil
+k.Index = 0
+		const m = ah[l]
+		const n = if d then d[l] else nil
 
-if not n then
+if not m then
 			continue
 		end
 
-const p = ag[m]
-		const q = if h then h[m] else nil
-		local r
+const o = ag[l]
+		const p = if g then g[l] else nil
+		local q
 
-for s, t in n do
-			if (o and o[s]) or (f and f[s]) then
+for r, s in m do
+			if (n and n[r]) or (e and e[r]) then
 				continue
 			end
 
-const u = k[s]
-			const v = ag[s]
+const t = j[r]
+			const u = ag[r]
 
-if (u and u.Index == 0) or not v then
+if (t and t.Index == 0) or not u then
 				continue
 			end
 
-local w
-if q and q[s] == t then
-				w = r or (ak - p).Magnitude * 0.7
-				r = w
+local v
+if p and p[r] == s then
+				v = q or (ak - o).Magnitude * 0.7
+				q = v
 			else
-				w = (v - p).Magnitude
+				v = (u - o).Magnitude
 			end
 
-const x = l.Cost + w
+const w = k.Cost + v
 
-if u then
-				if x >= u.Cost then
+if t then
+				if w >= t.Cost then
 					continue
 				end
 
-u.Cost = x
-				u.Priority = x + u.Heuristic
-				u.Parent = m
-				u.Label = t
-				ad(j, u)
+t.Cost = w
+				t.Priority = w + t.Heuristic
+				t.Parent = l
+				t.Label = s
+				ad(i, t)
 			else
-				const y = if h then 0 else (v - g).Magnitude
+				const x = if g then 0 else (u - f).Magnitude
 
-const z= {
-					Serial = s,
-					Cost = x,
-					Heuristic = y,
-					Priority = x + y,
-					Index = #j + 1,
-					Parent = m,
-					Label = t,
+const y= {
+					Serial = r,
+					Cost = w,
+					Heuristic = x,
+					Priority = w + x,
+					Index = #i + 1,
+					Parent = l,
+					Label = s,
 				}
 
-k[s] = z
-				ad(j, z)
+j[r] = y
+				ad(i, y)
 			end
 		end
 	end
@@ -11653,48 +11749,48 @@ const ai= {}
 	const aj= {}
 	const ak= {}
 
-const function b(c)
-const d = ak[c]
-		if d ~= nil then
-			return d
+const function al(b)
+const c = ak[b]
+		if c ~= nil then
+			return c
 		end
 
-const e = ae[c]
-		local f = true
+const d = ae[b]
+		local e = true
 
-if e then
-			f = e()
+if d then
+			e = d()
 		end
 
-ak[c] = f
-		return f
+ak[b] = e
+		return e
 	end
 
-for c, d in ag do
-		if #d == 0 or not b(c) then
+for b, c in ag do
+		if #c == 0 or not al(b) then
 			continue
 		end
 
-for e, f in d do
-			af(ai, f.From, f.To)
+for d, e in c do
+			af(ai, e.From, e.To)
 
-if f.BothWays then
-				af(ai, f.To, f.From)
+if e.BothWays then
+				af(ai, e.To, e.From)
 			end
 		end
 	end
 
-for c, d in ah do
-		if #d > 0 and b(c) then
-			for e, f in d do
-				aj[f] = true
+for b, c in ah do
+		if #c > 0 and al(b) then
+			for d, e in c do
+				aj[e] = true
 			end
 		end
 	end
 
-const c = if next(ai) then ai else nil
-	const d = if next(aj) then aj else nil
-	return if c or d then { Edges = c, Nodes = d } else nil
+const b = if next(ai) then ai else nil
+	const c = if next(aj) then aj else nil
+	return if b or c then { Edges = b, Nodes = c } else nil
 end
 end a.ba=function()local ab=a.cache.ba if not ab then ab={c=aa()}a.cache.ba=ab end return ab.c end end do local function aa()a.b()
 
@@ -11709,38 +11805,38 @@ if ae == 1 then
 
 const af = ad[1].Position
 	local ag, ah, ai = af.X, af.Y, af.Z
-	local aj, ak, b = ag, ah, ai
+	local aj, ak, al = ag, ah, ai
 
-for c = 2, ae do
-		const d = ad[c].Position
-		ag = math.min(ag, d.X)
-		ah = math.min(ah, d.Y)
-		ai = math.min(ai, d.Z)
+for b = 2, ae do
+		const c = ad[b].Position
+		ag = math.min(ag, c.X)
+		ah = math.min(ah, c.Y)
+		ai = math.min(ai, c.Z)
 
-aj = math.max(aj, d.X)
-		ak = math.max(ak, d.Y)
-		b = math.max(b, d.Z)
+aj = math.max(aj, c.X)
+		ak = math.max(ak, c.Y)
+		al = math.max(al, c.Z)
 	end
 
-const c, d, e = aj - ag, ak - ah, b - ai
-	const f= if c >= d and c >= e then "X" elseif d >= e then "Y" else "Z"
+const b, c, d = aj - ag, ak - ah, al - ai
+	const e= if b >= c and b >= d then "X" elseif c >= d then "Y" else "Z"
 
-table.sort(ad, function(g, h)
-		return g.Position[f] < h.Position[f]
+table.sort(ad, function(f, g)
+		return f.Position[e] < g.Position[e]
 	end)
 
-const g = (ae + 1) // 2
+const f = (ae + 1) // 2
+	const g= {}
 	const h= {}
-	const i= {}
 
-table.move(ad, 1, g - 1, 1, h)
-	table.move(ad, g + 1, ae, 1, i)
+table.move(ad, 1, f - 1, 1, g)
+	table.move(ad, f + 1, ae, 1, h)
 
 return {
-		Entry = ad[g],
-		Axis = f,
-		Left = ac(h),
-		Right = ac(i),
+		Entry = ad[f],
+		Axis = e,
+		Left = ac(g),
+		Right = ac(h),
 	}
 end
 
@@ -11752,36 +11848,36 @@ const function ad(
 	ai,
 	aj
 )
-const ak, b = ae.Entry, ae.Axis
-	local c, d = ae.Left, ae.Right
+const ak, al = ae.Entry, ae.Axis
+	local b, c = ae.Left, ae.Right
 
-const e= (af )[b] - (ak ).Position[b]
-	const f = e * e
+const d= (af )[al] - (ak ).Position[al]
+	const e = d * d
 
-if e > 0 then
-		c, d = d, c
+if d > 0 then
+		b, c = c, b
 	end
 
-if c then
-		ag, ah = ad(c, af, ag, ah, ai, aj)
+if b then
+		ag, ah = ad(b, af, ag, ah, ai, aj)
 	end
 
-if not (f <= ah) then
+if not (e <= ah) then
 		return ag, ah
 	end
 
-const g = ak.Position - af
-	const h = g:Dot(g)
+const f = ak.Position - af
+	const g = f:Dot(f)
 	if
-		h < ah
+		g < ah
 		and not (aj and aj[ak.Id])
-		and not (ai and workspace:Raycast(af, g, ai))
+		and not (ai and workspace:Raycast(af, f, ai))
 	then
-		ag, ah = ak.Id, h
+		ag, ah = ak.Id, g
 	end
 
-if d and f <= ah then
-		return ad(d, af, ag, ah, ai, aj)
+if c and e <= ah then
+		return ad(c, af, ag, ah, ai, aj)
 	end
 
 return ag, ah
@@ -11799,8 +11895,8 @@ if not ag then
 			return nil
 		end
 
-const b = ai or math.huge
-		return (ad(ag, ah, nil, b * b, aj, ak))
+const al = ai or math.huge
+		return (ad(ag, ah, nil, al * al, aj, ak))
 	end
 end
 end a.bb=function()local ab=a.cache.bb if not ab then ab={c=aa()}a.cache.bb=ab end return ab.c end end do local function aa()
@@ -15293,49 +15389,49 @@ const ai = ah * ah
 
 const function aj(
 	ak,
+	al,
 	b,
-	c,
-	d
+	c
 )
-if c == ad then
-		const e = ae or ac(ad)
-		ae = e
+if b == ad then
+		const d = ae or ac(ad)
+		ae = d
 
-const f = e(ak, ah, ag, d)
-		return f, if f and b then e(b, nil, nil, d) else nil
+const e = d(ak, ah, ag, c)
+		return e, if e and al then d(al, nil, nil, c) else nil
 	end
 
-local e
-local f = ai
+local d
+local e = ai
 
-local g
-local h = math.huge
+local f
+local g = math.huge
 
-for i, j in c do
-		if d and d[i] then
+for h, i in b do
+		if c and c[h] then
 			continue
 		end
 
-const k = j - ak
-		const l = k:Dot(k)
+const j = i - ak
+		const k = j:Dot(j)
 
-if l < f and not workspace:Raycast(ak, k, ag) then
-			e = i
-			f = l
+if k < e and not workspace:Raycast(ak, j, ag) then
+			d = h
+			e = k
 		end
 
-if b then
-			const m = b - j
-			const n = m:Dot(m)
+if al then
+			const l = al - i
+			const m = l:Dot(l)
 
-if n < h then
-				g = i
-				h = n
+if m < g then
+				f = h
+				g = m
 			end
 		end
 	end
 
-return e, g
+return d, f
 end
 
 return aj
@@ -15359,13 +15455,13 @@ if not ai or not aj or not aj:IsA"BasePart"then
 	end
 
 const ak = aj.Position
-	const b = ah.Position - ak
+	const al = ah.Position - ak
 
-if b:Dot(b) > 144 and not ae(ag, ah, ak, 8, true) then
+if al:Dot(al) > 144 and not ae(ag, ah, ak, 8, true) then
 		return false
 	end
-local c, d =ad("Toys", true, ac, ai)
-	if d == "Red" then
+local b, c =ad("Toys", true, ac, ai)
+	if c == "Red" then
 		return false
 	end
 
@@ -15384,41 +15480,41 @@ const ag = ae.Stopped
 const ah = ae.MoveTowardFor
 const ai = ae.WaitUntilLanded
 
-return function(aj, ak, b)
+return function(aj, ak, al)
 if not ad"Red Cannon"then
 		return false
 	end
 
-const c = ab.Character
-	const d = ab.Humanoid
-	const e = ab.Root
+const b = ab.Character
+	const c = ab.Humanoid
+	const d = ab.Root
 
-if b == 0 then
+if al == 0 then
 
 ac(function()
-			return af(e.Position, aj) > 16
-				and not ag(d)
+			return af(d.Position, aj) > 16
+				and not ag(c)
 		end, ak)
 	else
 		task.wait(ak)
 
-if ag(d) then
+if ag(c) then
 			return false
 		end
 
-d.Jump = true
-		d.Jump = false
-		d.Jump = true
-		d.Jump = false
+c.Jump = true
+		c.Jump = false
+		c.Jump = true
+		c.Jump = false
 
-if not ah(d, e, aj, b) then
+if not ah(c, d, aj, al) then
 			return false
 		end
 
-d.Jump = true
+c.Jump = true
 	end
 
-return ai(c, d)
+return ai(b, c)
 end
 end a.bf=function()local ab=a.cache.bf if not ab then ab={c=aa()}a.cache.bf=ab end return ab.c end end do local function aa()
 const ab = a.f()
@@ -15433,10 +15529,10 @@ const ah = Vector3.new(227, 4, 120)
 const ai = Vector3.new(219, 18, 132)
 
 return function(aj)
-const ak, b = ab.Humanoid, ab.Root
-	const c = workspace.Decorations.Misc:FindFirstChild"Blue Flower 5"
+const ak, al = ab.Humanoid, ab.Root
+	const b = workspace.Decorations.Misc:FindFirstChild"Blue Flower 5"
 
-if not ae(ak, b, if c then ah else ag, 2) then
+if not ae(ak, al, if b then ah else ag, 2) then
 		return false
 	end
 
@@ -15444,11 +15540,11 @@ task.wait(0.35)
 	if ad(ak) then return false end
 	af()
 
-if c and not ae(ak, b, ai, 2) then
+if b and not ae(ak, al, ai, 2) then
 		return false
 	end
 
-return ae(ak, b, aj, 2)
+return ae(ak, al, aj, 2)
 end
 end a.bg=function()local ab=a.cache.bg if not ab then ab={c=aa()}a.cache.bg=ab end return ab.c end end do local function aa()
 const ab = a.f()
@@ -15464,43 +15560,43 @@ const ah = ag.ShiftLock
 const ai = Vector3.new(1, 0, 0)
 const aj = Vector3.new(0, 1, -0.5)
 const ak = Vector3.new(0, -1, -0.5)
-const b = Vector3.new(-340, 132, -378)
+const al = Vector3.new(-340, 132, -378)
 
-const function c(d, e)
-const f, g, h = ab.Character, ab.Humanoid, ab.Root
+const function b(c, d)
+const e, f, g = ab.Character, ab.Humanoid, ab.Root
 	task.wait(0.3)
 
-const i = os.clock() + 1
-	while not f:FindFirstChild"Glider"and not af(g) and os.clock() < i do
-		g.Jump = true
+const h = os.clock() + 1
+	while not e:FindFirstChild"Glider"and not af(f) and os.clock() < h do
+		f.Jump = true
 		ad:Wait()
-		g.Jump = false
+		f.Jump = false
 		ad:Wait()
 	end
 
-if f:FindFirstChild"Glider"then
-		if not ae.MoveTowardFor(g, h, d, e) then
+if e:FindFirstChild"Glider"then
+		if not ae.MoveTowardFor(f, g, c, d) then
 			return false
 		end
 
-g.Jump = true
-		g.Jump = false
-		return ae.WaitUntilLanded(f, g)
+f.Jump = true
+		f.Jump = false
+		return ae.WaitUntilLanded(e, f)
 	end
 
 return false
 end
 
-const function d(e, f)
-const g = ab.Humanoid
-	const h = workspace.CurrentCamera
+const function c(d, e)
+const f = ab.Humanoid
+	const g = workspace.CurrentCamera
 
 if ah(true) then
-		h.CFrame = CFrame.fromMatrix(h.CFrame.Position, ai, f)
+		g.CFrame = CFrame.fromMatrix(g.CFrame.Position, ai, e)
 		task.wait(0.2)
 
-if not af(g) and ah(false) then
-			return c(e, 0.8)
+if not af(f) and ah(false) then
+			return b(d, 0.8)
 		end
 	end
 
@@ -15508,17 +15604,17 @@ return false
 end
 
 return {
-	DiamondGlider = function(e)
-return c(e, 2.6)
+	DiamondGlider = function(d)
+return b(d, 2.6)
 	end,
-	Diamond1 = function(e)
-return d(e, aj)
+	Diamond1 = function(d)
+return c(d, aj)
 	end,
-	Diamond2 = function(e)
-return ae.WalkTo(ab.Humanoid, ab.Root, b, 5) and d(e, ak)
+	Diamond2 = function(d)
+return ae.WalkTo(ab.Humanoid, ab.Root, al, 5) and c(d, ak)
 	end,
-	Diamond3 = function(e)
-return d(e, ak)
+	Diamond3 = function(d)
+return c(d, ak)
 	end,
 }
 end a.bh=function()local ab=a.cache.bh if not ab then ab={c=aa()}a.cache.bh=ab end return ab.c end end do local function aa()
@@ -15538,20 +15634,20 @@ end
 
 const function aj(ak)
 task.wait(0.2)
-	const b, c = ab.Humanoid, ab.Root
-	return af(b, c, ak, 0.2) and af(b, c, ak + ac, 0.2)
+	const al, b = ab.Humanoid, ab.Root
+	return af(al, b, ak, 0.2) and af(al, b, ak + ac, 0.2)
 end
 
-const function ak(b)
-const c, d, e = ab.Character, ab.Humanoid, ab.Root
+const function ak(al)
+const b, c, d = ab.Character, ab.Humanoid, ab.Root
 	task.wait(0.25)
 
-if ae(d) then
+if ae(c) then
 		return false
 	end
 
 ag()
-	return af(d, e, b, 1) and ah(c, d)
+	return af(c, d, al, 1) and ah(b, c)
 end
 
 return {
@@ -15578,49 +15674,49 @@ task.wait(1)
 	return not ag(ab.Humanoid)
 end
 
-const function aj(ak, b)
-const c, d = ab.Humanoid, ab.Root
-	const e, f, g = ak.X, ak.Y, ak.Z + (if b then 10 else 0)
-	const h = os.clock() + 2
+const function aj(ak, al)
+const b, c = ab.Humanoid, ab.Root
+	const d, e, f = ak.X, ak.Y, ak.Z + (if al then 10 else 0)
+	const g = os.clock() + 2
 
-while not ag(c) and os.clock() < h do
-		const i = d.Position
-		const j = math.abs(i.Y - f)
+while not ag(b) and os.clock() < g do
+		const h = c.Position
+		const i = math.abs(h.Y - e)
 
-const k = e - i.X
-		const l = g - i.Z
-		const m = k * k + l * l
+const j = d - h.X
+		const k = f - h.Z
+		const l = j * j + k * k
 
 if
-			b and j < 2 and c:GetState() == Enum.HumanoidStateType.Landed
-			or not b and m < 16
+			al and i < 2 and b:GetState() == Enum.HumanoidStateType.Landed
+			or not al and l < 16
 		then
 			return true
 		end
 
-if b or j > 2 then
+if al or i > 2 then
 			ah()
 		end
 
-c:Move(Vector3.new(k, 0, l).Unit, false)
+b:Move(Vector3.new(j, 0, k).Unit, false)
 		ad.PreRender:Wait()
 	end
 
 return false
 end
 
-const function ak(b)
-return aj(b, false)
+const function ak(al)
+return aj(al, false)
 end
 
-const function b(c)
-return aj(c, true)
+const function al(b)
+return aj(b, true)
 end
 
 return {
 	Reset = ai,
 	MultiJump = ak,
-	CoconutJump = b,
+	CoconutJump = al,
 }
 end a.bj=function()local ab=a.cache.bj if not ab then ab={c=aa()}a.cache.bj=ab end return ab.c end end do local function aa()
 const ab = a.bf()
@@ -15685,9 +15781,9 @@ const ak = ag[ah]
 		return ab(ai, ak.Delay, ak.Duration)
 	end
 
-const b = af[ah]
-	if b then
-		return ac(b)
+const al = af[ah]
+	if al then
+		return ac(al)
 	end
 
 return nil
@@ -20611,142 +20707,142 @@ const ah = a.bk()
 const ai = a.D()
 const aj = ai.HorizontalDistanceSquared
 const ak = ai.Stopped
-const b = ai.InAir
-const c = ai.Jump
-const d = ai.WalkTo
+const al = ai.InAir
+const b = ai.Jump
+const c = ai.WalkTo
 
-const e = a.a()
-const f = e.WaitWhile
-const g = e.LocalPlayer
+const d = a.a()
+const e = d.WaitWhile
+const f = d.LocalPlayer
 
-const h= a.bc()
-const i = (a.bl() )
-const j = (a.bm() )
-const k = (a.bn() )
-const l = (a.bo() )
+const g= a.bc()
+const h = (a.bl() )
+const i = (a.bm() )
+const j = (a.bn() )
+const k = (a.bo() )
 
-local m = false
+local l = false
 
-const function n(o, p)
-	for q, r in o do
-		const s = i[q]
+const function m(n, o)
+	for p, q in n do
+		const r = h[p]
 
-for t, u in r do
-			s[t] = if p then u else nil
+for s, t in q do
+			r[s] = if o then t else nil
 		end
 	end
 end
 
-const function o(
+const function n(
+	o,
 	p,
 	q,
 	r,
-	s,
-	t
+	s
 )
-if not t then
-		const u = r == true
-		if m ~= u then
-			m = u
-			n(l, u)
+if not s then
+		const t = q == true
+		if l ~= t then
+			l = t
+			m(k, t)
 		end
 	end
 
-const u = s or h
-	const v = t or i
-	const w = if not t then af(j, k) else nil
+const t = r or g
+	const u = s or h
+	const v = if not s then af(i, j) else nil
 
-const x, y = ag(p, q, u, w and w.Nodes)
-	if not x or not y then return nil end
+const w, x = ag(o, p, t, v and v.Nodes)
+	if not w or not x then return nil end
 
-const z = if r and not t then l else nil
-	return ae(u, v, x, y, p, q, z, w)
+const y = if q and not s then k else nil
+	return ae(t, u, w, x, o, p, y, v)
 end
 
-const function p(q, r, s)
-const t = ac.Character
-	const u = ac.Humanoid
-	const v = ac.Root
+const function o(p, q, r)
+const s = ac.Character
+	const t = ac.Humanoid
+	const u = ac.Root
 
-ai.WaitUntilLanded(t, u)
-	if ak(u) then return false end
+ai.WaitUntilLanded(s, t)
+	if ak(t) then return false end
 
-const w = s or o(v.Position, q, ad.cannon)
-	if not w then
-		const x = ac.Notify
-x("No path found", r or "<no name>", { Type = "error" })
+const v = r or n(u.Position, p, ad.cannon)
+	if not v then
+		const w = ac.Notify
+w("No path found", q or "<no name>", { Type = "error" })
 
-if aj(v.Position, g.SpawnPos.Value.Position) > 81 then
-			u.Health = 0
-			g.CharacterAdded:Wait()
+if aj(u.Position, f.SpawnPos.Value.Position) > 81 then
+			t.Health = 0
+			f.CharacterAdded:Wait()
 		end
 
 task.wait(1)
 		return false
 	end
 
-const x = nil
+const w = nil
 
-const y = if x then x.Draw(v.Position, w) else nil
-	local z = true
+const x = if w then w.Draw(u.Position, v) else nil
+	local y = true
 
-for A, B in w do
-		if ak(u) then
-			z = false
+for z, A in v do
+		if ak(t) then
+			y = false
 			break
 		end
 
-const C = B.Label
-		const D = C == "Jump" or C == "Jump1"
+const B = A.Label
+		const C = B == "Jump" or B == "Jump1"
 
-if C ~= "" and not D then
-			if ah(C, B.Position) == false then
-				z = false
+if B ~= "" and not C then
+			if ah(B, A.Position) == false then
+				y = false
 				break
 			end
 		else
-			const E = B.Position
-			const F = v.Position.Y
+			const D = A.Position
+			const E = u.Position.Y
 
-if D then
-				if C == "Jump1" and u.WalkSpeed > 55 then
+if C then
+				if B == "Jump1" and t.WalkSpeed > 55 then
 					task.wait(0.1)
 				end
 
-local G
+local F
 
-f(function()
-					G = aj(v.Position, E)
-					return G > 16 and not ak(u) and b(t, u)
+e(function()
+					F = aj(u.Position, D)
+					return F > 16 and not ak(t) and al(s, t)
 				end, 4)
 
-if ak(u) then
-					z = false
+if ak(t) then
+					y = false
 					break
 				end
 
-if G > 16 or math.abs(F - E.Y) > 2 then
-					c()
+if F > 16 or math.abs(E - D.Y) > 2 then
+					b()
 				end
 			end
 
-const G = w[A + 1]
-			if not d(u, v, E, 4, false, G and G.Position, F) then
-				z = false
+const F = v[z + 1]
+			if not c(t, u, D, 4, false, F and F.Position, E) then
+				y = false
 				break
 			end
 		end
 	end
 
-if x then
-		x.Clear(y)
+if w then
+		w.Clear(x)
 	end
-	return z
+	return y
 end
 
 return {
-	GetPath = o,
-	Pathfind = p,
+	GetPath = n,
+	Pathfind = o,
 }
 end a.bp=function()local ab=a.cache.bp if not ab then ab={c=aa()}a.cache.bp=ab end return ab.c end end do local function aa()a.b()
 
@@ -20763,84 +20859,84 @@ const ai = af.WaitWhile
 const aj = a.d()
 const ak = a.a8()
 
-const b = a.bp().Pathfind
-const c = a.D()
-const d = c.Stopped
+const al = a.bp().Pathfind
+const b = a.D()
+const c = b.Stopped
 
-const e = a.z()
-const f = e.DoDialog
-const g = e.Dialog
+const d = a.z()
+const e = d.DoDialog
+const f = d.Dialog
 
-const h = 500
-const i = Vector3.new(-2, 0, 8)
+const g = 500
+const h = Vector3.new(-2, 0, 8)
 
-const j = RaycastParams.new()
-j.FilterDescendantsInstances = { workspace.Cave }
-j.FilterType = Enum.RaycastFilterType.Include
+const i = RaycastParams.new()
+i.FilterDescendantsInstances = { workspace.Cave }
+i.FilterType = Enum.RaycastFilterType.Include
 
+local j
 local k
-local l
 
-const function m(n, o, p, q)
-if o == "Glue Dispenser" or o == "Gummy Mask" or o == "Gummyballer" then
-		return l(n)
+const function l(m, n, o, p)
+if n == "Glue Dispenser" or n == "Gummy Mask" or n == "Gummyballer" then
+		return k(m)
 	end
 
-if not q and (ad.Root.Position - n).Magnitude > 9 and not k() then
+if not p and (ad.Root.Position - m).Magnitude > 9 and not j() then
 		return false
 	end
 
-const r = ad.Root
-	if (r.Position - n).Magnitude > 9 then
-		if not b(n, o, p) then
+const q = ad.Root
+	if (q.Position - m).Magnitude > 9 then
+		if not al(m, n, o) then
 			return false
 		end
 
 ai(function()
-			return r.AssemblyLinearVelocity.Magnitude > 0.1
+			return q.AssemblyLinearVelocity.Magnitude > 0.1
 		end, 2)
 
-if (r.Position - n).Magnitude > 9 then
+if (q.Position - m).Magnitude > 9 then
 			return false
 		end
 	end
 	return true
 end
 
-l = function(n)
-const o = ad.Character
-	const p = ad.Humanoid
-	const q = ad.Root
+k = function(m)
+const n = ad.Character
+	const o = ad.Humanoid
+	const p = ad.Root
 
-if (q.Position - n).Magnitude > h then
-		const r = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
-const s = if r then r:FindFirstChild"Platform"else nil
+if (p.Position - m).Magnitude > g then
+		const q = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
+const r = if q then q:FindFirstChild"Platform"else nil
 
 if
-			not s
-			or not s:IsA"BasePart"
-or not m(s.Position + i, "Gummy Bee Claimer", nil, true)
+			not r
+			or not r:IsA"BasePart"
+or not l(r.Position + h, "Gummy Bee Claimer", nil, true)
 		then
 			return false
 		end
 
-const t = workspace:GetServerTimeNow()
-		const u = aj.Cache().PlayerActiveTimes.Gumdrops
-		local v = if type(u) == "number" then math.clamp(2 - (t - u), 0, 2) else 0
+const s = workspace:GetServerTimeNow()
+		const t = aj.Cache().PlayerActiveTimes.Gumdrops
+		local u = if type(t) == "number" then math.clamp(2 - (s - t), 0, 2) else 0
 
-while v > 0 and not d(p) do
-			v -= ag.Heartbeat:Wait()
+while u > 0 and not c(o) do
+			u -= ag.Heartbeat:Wait()
 		end
 
-if not c.WaitUntilLanded(o, p) then
+if not b.WaitUntilLanded(n, o) then
 			return false
 		end
 
-c.Jump()
-		const w = os.clock() + 4
+b.Jump()
+		const v = os.clock() + 4
 
-while not ac.GummyBee and os.clock() < w and ag.Heartbeat:Wait() do
-			if d(p) then
+while not ac.GummyBee and os.clock() < v and ag.Heartbeat:Wait() do
+			if c(o) then
 				return false
 			end
 		end
@@ -20851,48 +20947,48 @@ aj.Event.PlayerActivesCommand{
 
 if
 			not ai(function()
-				return not d(p) and (q.Position - n).Magnitude > h
-			end, 4) or d(p)
+				return not c(o) and (p.Position - m).Magnitude > g
+			end, 4) or c(o)
 		then
 			return false
 		end
 
-if not c.WaitUntilLanded(o, p) then
+if not b.WaitUntilLanded(n, o) then
 			return false
 		end
 	end
 
-return c.WalkTo(p, q, n, 8, true)
+return b.WalkTo(o, p, m, 8, true)
 end
 
-k = function()
-if (ad.Root.Position - ak.GummyBearShop).Magnitude >= h then
+j = function()
+if (ad.Root.Position - ak.GummyBearShop).Magnitude >= g then
 		return true
 	end
 
 if table.find(aj.Cache().Accessories, "Gummy Mask") then
-		const n = workspace.NPCs["Gummy Bear"]
-		if not m(n.Platform.Position, "Gummy Bear", nil, true) then
+		const m = workspace.NPCs["Gummy Bear"]
+		if not l(m.Platform.Position, "Gummy Bear", nil, true) then
 			return false
 		end
 
-aj.Button("NPCs", nil, ah, n)
-		const o = ai(function() return not g.Visible end, 4)
+aj.Button("NPCs", nil, ah, m)
+		const n = ai(function() return not f.Visible end, 4)
 
-if not o then
+if not n then
 			return false
 		end
 
-const p = ad.Root
-		const q = f()
+const o = ad.Root
+		const p = e()
 
-if not q then
+if not p then
 			return false
 		end
 
 if
 			not ai(function()
-				return (p.Position - n.Platform.Position).Magnitude < h
+				return (o.Position - m.Platform.Position).Magnitude < g
 			end, 4)
 		then
 			return false
@@ -20906,89 +21002,89 @@ if
 return not ae.Cancelled
 end
 
-const n = {
+const m = {
 	"Cloud Boost",
 	"Cloud Boost+",
 }
 
-const function o(
+const function n(
+	o,
 	p,
 	q,
 	r,
 	s,
 	t,
 	u,
-	v,
-	w
+	v
 )
-const x = ad.Root
-	const y = ad.Humanoid
+const w = ad.Root
+	const x = ad.Humanoid
 
-const z = q * q
-	const A = os.clock()
+const y = p * p
+	const z = os.clock()
 
-local B, C = x.Position
-local D = 0
+local A, B = w.Position
+local C = 0
 
 while true do
-		if ae.Cancelled or ae.Cancelled2 or r and s and not r[s] then
+		if ae.Cancelled or ae.Cancelled2 or q and r and not q[r] then
 			return false
 		end
 
-const E = x.Position
-		const F = if v then p.Position else p
+const D = w.Position
+		const E = if u then o.Position else o
 
-const G = F.X - E.X
-		const H = F.Z - E.Z
-		const I = G * G + H * H
+const F = E.X - D.X
+		const G = E.Z - D.Z
+		const H = F * F + G * G
 
-if I < z then
-			if w then
-				const J = os.time()
-				for K, L in n do
-					const M = aj.GetBuffInfo(L)
-					if M and J - M < 1 then
-						w = nil
+if H < y then
+			if v then
+				const I = os.time()
+				for J, K in m do
+					const L = aj.GetBuffInfo(K)
+					if L and I - L < 1 then
+						v = nil
 						break
 					end
 				end
 
-if not (C and I > 9) then
-					C = nil
+if not (B and H > 9) then
+					B = nil
 					ag.Heartbeat:Wait()
 					continue
 				end
 			else
-				if u and s then
-					ac.PreciseCollected[s] = true
-				elseif t and r and s then
-					r[s] = nil
+				if t and r then
+					ac.PreciseCollected[r] = true
+				elseif s and q and r then
+					q[r] = nil
 				end
 
 return true
 			end
 		end
 
-C = true
-		y:Move(Vector3.new(G, 0, H).Unit, false)
-		const J = ag.PreRender:Wait()
+B = true
+		x:Move(Vector3.new(F, 0, G).Unit, false)
+		const I = ag.PreRender:Wait()
 
-if os.clock() - A > 0.2 and (x.Position - B).Magnitude < 0.1 then
-			D += J
-			if D > 0.1 then
+if os.clock() - z > 0.2 and (w.Position - A).Magnitude < 0.1 then
+			C += I
+			if C > 0.1 then
 				return false
 			end
 		else
-			B = x.Position
-			D = 0
+			A = w.Position
+			C = 0
 		end
 	end
 end
 
 return {
-	Move = m,
-	GummyLeave = k,
-	FarmParticle = o,
+	Move = l,
+	GummyLeave = j,
+	FarmParticle = n,
 }
 end a.bq=function()local ab=a.cache.bq if not ab then ab={c=aa()}a.cache.bq=ab end return ab.c end end do local function aa()
 const ab = a.f()
@@ -21006,7 +21102,7 @@ const function ai(aj)
 const ak = (workspace.Honeycombs:FindFirstChild(`Hive{aj}`) )
 
 if ak and not ak.Owner.Value then
-		for b = 1, 4 do
+		for al = 1, 4 do
 			if ae:FindFirstChild"Honeycomb"then
 				return true
 			end
@@ -21020,13 +21116,13 @@ if ab.Humanoid.Health == 0 then
 			end
 
 table.clear(ab.Context)
-			const c = ak.Platform.Value
+			const b = ak.Platform.Value
 
-if c and ah(ak.patharrow.Base.Position, `Hive{aj}`) then
-				const d, e = ag("Hives", true, ae, c)
+if b and ah(ak.patharrow.Base.Position, `Hive{aj}`) then
+				const c, d = ag("Hives", true, ae, b)
 
-if d == "Claim Hive" and e ~= "Red" then
-					ag("Hives", nil, ae, c)
+if c == "Claim Hive" and d ~= "Red" then
+					ag("Hives", nil, ae, b)
 
 af(function()
 						return not ae:FindFirstChild"Honeycomb"
@@ -21048,10 +21144,10 @@ return function()
 	end
 
 const aj = _G.hive
-	local ak, b, c = 6, 1, -1
+	local ak, al, b = 6, 1, -1
 
 if aj then
-		ak, b, c = 1, 6, 1
+		ak, al, b = 1, 6, 1
 	end
 
 while not ae:FindFirstChild"Honeycomb"and ad.Heartbeat:Wait() do
@@ -21059,8 +21155,8 @@ while not ae:FindFirstChild"Honeycomb"and ad.Heartbeat:Wait() do
 			break
 		end
 
-for d = ak, b, c do
-			if ae:FindFirstChild"Honeycomb"or ai(d) then
+for c = ak, al, b do
+			if ae:FindFirstChild"Honeycomb"or ai(c) then
 				break
 			end
 		end
@@ -21090,49 +21186,49 @@ const ai = a.a()
 const aj = a.e()
 const ak = a.i().Find
 
-const b = ad.Mob
-const c= {}
+const al = ad.Mob
+const b= {}
 
-const d= {
+const c= {
 	["Coconut Crab (Lvl 12)"] = "CocoCrab",
 	["King Beetle (Lvl 7)"] = "KingBeetle",
 	["Stump Snail (Lvl 6)"] = "StumpSnail",
 	["Tunnel Bear (Lvl 9)"] = "TunnelBear",
 }
-const e= {
+const d= {
 	Stick = ad.StickBug,
 	Snowbear = ad.Snowbear,
 	["Windy Bee"] = ad.WindyMob,
 	["Commando Chick"] = ad.Commando,
 }
 
-const function f(g)
-for h, i in e do
-		if string.find(g, h, 1, true) then
-			return i
+const function e(f)
+for g, h in d do
+		if string.find(f, g, 1, true) then
+			return h
 		end
 	end
 
 return nil
 end
 
-const function g(h, i)
-	ad[h] = i
+const function f(g, h)
+	ad[g] = h
 
-if h == "StumpSnail" then
-		ah.avoidsnail = if i then true else nil
+if g == "StumpSnail" then
+		ah.avoidsnail = if h then true else nil
 	end
 end
 
-const function h(i)
-	if not i:IsA"Model"then
-		warn(i.ClassName, i:GetFullName())
+const function g(h)
+	if not h:IsA"Model"then
+		warn(h.ClassName, h:GetFullName())
 		return
 	end
 
-const j = i.Name
-	if j == "Mondo Chick (Lvl 8)" then
-		ad.Mondo = i
+const i = h.Name
+	if i == "Mondo Chick (Lvl 8)" then
+		ad.Mondo = h
 		ah.avoidmondo = true
 
 if ae.Task1 and ah.mondo then
@@ -21144,84 +21240,84 @@ if ae.Task1 and ah.mondo then
 return
 	end
 
-const k = d[j]
-	if k then
-		const l = i:WaitForChild("Target", 2)
-		if not l or not l:IsA"ObjectValue"or not i.Parent or not ae.Active then
+const j = c[i]
+	if j then
+		const k = h:WaitForChild("Target", 2)
+		if not k or not k:IsA"ObjectValue"or not h.Parent or not ae.Active then
 			return
 		end
 
-if l.Value == ai then
-			c[i] = k
-			g(k, i)
+if k.Value == ai then
+			b[h] = j
+			f(j, h)
 		end
 
 return
 	end
 
-const l = f(j)
-	if l then
-		l[i] = true
+const k = e(i)
+	if k then
+		k[h] = true
 		return
 	end
 
-const m = string.find(j, "Vicious", 1, true) ~= nil
-	const n = not m and string.find(j, "Aphid", 1, true) ~= nil
+const l = string.find(i, "Vicious", 1, true) ~= nil
+	const m = not l and string.find(i, "Aphid", 1, true) ~= nil
 
-if m or n then
-		if n and not ac.aphid then
+if l or m then
+		if m and not ac.aphid then
 			return
 		end
 
-const o = i:WaitForChild("HumanoidRootPart", 2)
-		if not o or not o:IsA"BasePart"or not i.Parent or not ae.Active then
+const n = h:WaitForChild("HumanoidRootPart", 2)
+		if not n or not n:IsA"BasePart"or not h.Parent or not ae.Active then
 			return
 		end
 
-const p = ak(o.Position)
-		if not p then
+const o = ak(n.Position)
+		if not o then
 			return
 		end
 
-if m then
+if l then
 			ad.Vicious = {
-				Instance = i,
-				Gifted = string.find(j, "Gifted Vicious", 1, true) ~= nil,
-				Lvl = tonumber(string.match(j, "%d+")) or 1,
-				Field = p,
-				Root = o,
+				Instance = h,
+				Gifted = string.find(i, "Gifted Vicious", 1, true) ~= nil,
+				Lvl = tonumber(string.match(i, "%d+")) or 1,
+				Field = o,
+				Root = n,
 			}
 
 ah.vicious = ac.vicious
 			ah.avoidvicious = true
 		else
-			ad.Aphid[i] = { Field = p, Root = o }
+			ad.Aphid[h] = { Field = o, Root = n }
 			ah.avoidaphid = true
 		end
 	else
-		b[i] = true
-		const o = ae.Task1
+		al[h] = true
+		const n = ae.Task1
 
-if o and o.Name == "antchallenge" then
+if n and n.Name == "antchallenge" then
 			af.Cancelled = true
 		end
 
 if
 			ac.avoid_mobs
 			and (
-				string.find(j, "Ladybug", 1, true)
-				or string.find(j, "Rhino", 1, true)
-				or j == "Spider (Lvl 4)"
-				or string.find(j, "Mantis", 1, true)
-				or string.find(j, "Scorpion", 1, true)
-				or j == "Werewolf (Lvl 7)"
+				string.find(i, "Ladybug", 1, true)
+				or string.find(i, "Rhino", 1, true)
+				or i == "Spider (Lvl 4)"
+				or string.find(i, "Mantis", 1, true)
+				or string.find(i, "Scorpion", 1, true)
+				or i == "Werewolf (Lvl 7)"
 			)
 		then
-			const p = i:WaitForChild("Target", 2)
-			if p and p:IsA"ObjectValue"and i.Parent and ae.Active then
-				const q = p.Value
+			const o = h:WaitForChild("Target", 2)
+			if o and o:IsA"ObjectValue"and h.Parent and ae.Active then
+				const p = o.Value
 
-if q and q.Name == ai.Name then
+if p and p.Name == ai.Name then
 					ag.Cancel("avoidmobs", true, ae.Task2, "Cancelled2", true)
 				end
 			end
@@ -21229,42 +21325,42 @@ if q and q.Name == ai.Name then
 	end
 end
 
-const function i(j)
-	const k = c[j]
-	const l = ad.Vicious
+const function h(i)
+	const j = b[i]
+	const k = ad.Vicious
 
-if k then
-		c[j] = nil
-		g(k, nil)
-	elseif ad.Mondo == j then
+if j then
+		b[i] = nil
+		f(j, nil)
+	elseif ad.Mondo == i then
 		ad.Mondo = nil
 		ah.avoidmondo = nil
-	elseif l and l.Instance == j then
+	elseif k and k.Instance == i then
 		ad.Vicious = nil
 		ah.avoidvicious = nil
 		ah.vicious = nil
-	elseif ad.Aphid[j] then
-		ad.Aphid[j] = nil
+	elseif ad.Aphid[i] then
+		ad.Aphid[i] = nil
 		if not next(ad.Aphid) then
 			ah.avoidaphid = nil
 		end
-	elseif b[j] then
-		b[j] = nil
-	elseif j:IsA"Model"then
-		const m = f(j.Name)
+	elseif al[i] then
+		al[i] = nil
+	elseif i:IsA"Model"then
+		const l = e(i.Name)
 
-if m then
-			m[j] = nil
+if l then
+			l[i] = nil
 		end
 	end
 end
 
-const j = workspace.Monsters
-aj.Add("monsters1", j.ChildAdded:Connect(h))
-aj.Add("monsters2", j.ChildRemoved:Connect(i))
+const i = workspace.Monsters
+aj.Add("monsters1", i.ChildAdded:Connect(g))
+aj.Add("monsters2", i.ChildRemoved:Connect(h))
 
-for k, l in j:GetChildren() do
-	task.spawn(h, l)
+for j, k in i:GetChildren() do
+	task.spawn(g, k)
 end
 
 return true
@@ -21282,12 +21378,48 @@ const ai = ag.Cancel
 const aj = ag.CancelTask2
 
 const ak = ac.Avoid
-const b = ac.Guiding
-const c = ac.Fuzzbomb
+const al = ac.Guiding
+const b = ac.Fuzzbomb
 
-const d = os.clock
-const e = task.delay
-local f = d() - 10
+const c = os.clock
+const d = task.delay
+local e = c() - 10
+
+const function f(g)
+	if not g:IsA"BasePart"and not g:IsA"Folder"then
+		warn(g.ClassName, g:GetFullName())
+		return
+	end
+
+const h = g.Name
+	if h == "WarningDisk" then
+		if g.Size.X == 10 then
+			ak[g.Position] = 8
+
+if ae.Status == "farm" then
+				const i = c()
+				if i - e > 1 then
+					e = i
+					af.Cancelled2 = true
+				end
+			end
+		end
+	elseif h == "Guiding Star" then
+		al[g] = {}
+		ai("guiding", ab.guiding, ae.Task1, "Cancelled", true)
+	elseif h == "DustBunnyInstance" and ab.fuzzbombs then
+		const i = g:WaitForChild("Plane", 2)
+
+if i and i:IsA"BasePart"and g.Parent and ae.Active then
+			b[g] = {
+				Plane = i,
+			}
+
+ah.fuzzbombs = true
+			aj"fuzzbombs"
+end
+	end
+end
 
 const function g(h)
 	if not h:IsA"BasePart"and not h:IsA"Folder"then
@@ -21298,57 +21430,21 @@ const function g(h)
 const i = h.Name
 	if i == "WarningDisk" then
 		if h.Size.X == 10 then
-			ak[h.Position] = 8
-
-if ae.Status == "farm" then
-				const j = d()
-				if j - f > 1 then
-					f = j
-					af.Cancelled2 = true
-				end
-			end
-		end
-	elseif i == "Guiding Star" then
-		b[h] = {}
-		ai("guiding", ab.guiding, ae.Task1, "Cancelled", true)
-	elseif i == "DustBunnyInstance" and ab.fuzzbombs then
-		const j = h:WaitForChild("Plane", 2)
-
-if j and j:IsA"BasePart"and h.Parent and ae.Active then
-			c[h] = {
-				Plane = j,
-			}
-
-ah.fuzzbombs = true
-			aj"fuzzbombs"
-end
-	end
-end
-
-const function h(i)
-	if not i:IsA"BasePart"and not i:IsA"Folder"then
-		warn(i.ClassName, i:GetFullName())
-		return
-	end
-
-const j = i.Name
-	if j == "WarningDisk" then
-		if i.Size.X == 10 then
-			const k = i.Position
-			e(2, function()
-				ak[k] = nil
+			const j = h.Position
+			d(2, function()
+				ak[j] = nil
 			end)
 		end
-	elseif j == "Guiding Star" then
-		b[i] = nil
-	elseif j == "DustBunnyInstance" then
-		c[i] = nil
+	elseif i == "Guiding Star" then
+		al[h] = nil
+	elseif i == "DustBunnyInstance" then
+		b[h] = nil
 	end
 end
 
-const i = workspace.Particles
-ad.Add("particles1", i.ChildAdded:Connect(g))
-ad.Add("particles2", i.ChildRemoved:Connect(h))
+const h = workspace.Particles
+ad.Add("particles1", h.ChildAdded:Connect(f))
+ad.Add("particles2", h.ChildRemoved:Connect(g))
 return true
 end a.bt=function()local ab=a.cache.bt if not ab then ab={c=aa()}a.cache.bt=ab end return ab.c end end do local function aa()
 const ab = a.f()
@@ -21367,11 +21463,11 @@ if aj == "The Gummy Bee wants Gumdrops" then
 
 task.spawn(function()
 			const ak = ab.Root
-			const b = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
-const c = if b then b:FindFirstChild"Platform"else nil
+			const al = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
+const b = if al then al:FindFirstChild"Platform"else nil
 
-if c and c:IsA"BasePart"then
-				while (ak.Position - c.Position).Magnitude < 50 do
+if b and b:IsA"BasePart"then
+				while (ak.Position - b.Position).Magnitude < 50 do
 					task.wait(1)
 				end
 			end
@@ -21401,17 +21497,17 @@ const ag = a.d()
 const ah = getconnections(ag.ServerMonsterEvent.OnClientEvent)[1].Function
 local ai
 const function aj(ak, ...)
-const b = ak.Action
+const al = ak.Action
 
-if b == "Kill" then
+if al == "Kill" then
 
-const c = ak.Spawner
-		const d = ak.KillTime
+const b = ak.Spawner
+		const c = ak.KillTime
 
-if c and d then
-			af[c] = d
+if b and c then
+			af[b] = c
 		end
-	elseif b == "Damage" and ac.hide_main then
+	elseif al == "Damage" and ac.hide_main then
 		return
 	end
 
@@ -21452,21 +21548,21 @@ const ae = (require(a.a()
 const function af(ag, ah)
 	for ai = 1, ae.MAX_TURNS_A_STEP do
 		const aj = ag.Flight
-		const ak, b = ae.NextTurn(aj, ag.Radius, ag.Walls, ag.GroundLeft > 0)
+		const ak, al = ae.NextTurn(aj, ag.Radius, ag.Walls, ag.GroundLeft > 0)
 
-if not ak or ah - ag.Start < b then
+if not ak or ah - ag.Start < al then
 			return
 		end
 
-local c, d
+local b, c
 		if ak == "Land" then
-local e, f, g =ae.Rebound(aj, ag.Radius)
-			c, d = f, g
+local d, e, f =ae.Rebound(aj, ag.Radius)
+			b, c = e, f
 			ag.GroundLeft -= 1
 			ag.Bounces += 1
-			ag.LastLand = ag.Start + b
+			ag.LastLand = ag.Start + al
 		else
-			c, d = ae.Reflect(aj, b, ag.Walls, ag.Radius)
+			b, c = ae.Reflect(aj, al, ag.Walls, ag.Radius)
 
 if ag.WallLeft then
 				ag.WallLeft -= 1
@@ -21476,8 +21572,8 @@ if ag.WallLeft then
 			end
 		end
 
-ag.Flight = ae.MakeFrom(c, d, aj.Gravity, aj.FloorY, aj.TopY)
-		ag.Start += b
+ag.Flight = ae.MakeFrom(b, c, aj.Gravity, aj.FloorY, aj.TopY)
+		ag.Start += al
 	end
 end
 
@@ -21496,20 +21592,20 @@ if
 		return
 	end
 
-const b = ai.StartTime or aj
-	af(ak, b)
+const al = ai.StartTime or aj
+	af(ak, al)
 
-const c = ak.Flight
-	const d = if type(ai.FloorY) == "number" then ai.FloorY else c.FloorY
-	const e = if type(ai.TopY) == "number" then ai.TopY else c.TopY
+const b = ak.Flight
+	const c = if type(ai.FloorY) == "number" then ai.FloorY else b.FloorY
+	const d = if type(ai.TopY) == "number" then ai.TopY else b.TopY
 
-if ai.Pos.Y <= e + ak.Radius + 1 and math.abs(b - ak.LastLand) > 0.25 then
+if ai.Pos.Y <= d + ak.Radius + 1 and math.abs(al - ak.LastLand) > 0.25 then
 		ak.Bounces += 1
-		ak.LastLand = b
+		ak.LastLand = al
 	end
 
-ak.Flight = ae.MakeFrom(ai.Pos, ai.Velocity, ai.Gravity, d, e)
-	ak.Start = b
+ak.Flight = ae.MakeFrom(ai.Pos, ai.Velocity, ai.Gravity, c, d)
+	ak.Start = al
 
 if type(ai.GroundBounces) == "number" and ai.GroundBounces >= 0 then
 		ak.GroundLeft = math.floor(ai.GroundBounces)
@@ -21534,9 +21630,9 @@ if aj.Caught then
 		return
 	end
 
-const b = workspace:GetServerTimeNow()
+const al = workspace:GetServerTimeNow()
 	if aj.Bounce then
-		ah(aj, b)
+		ah(aj, al)
 		return
 	end
 
@@ -21544,17 +21640,17 @@ if not ac.lobs or aj.ID == nil or typeof(aj.Start) ~= "Vector3" or typeof(aj.Goa
 		return
 	end
 
-for c, d in ak do
-		if ag(d, b) then
-			ak[c] = nil
+for b, c in ak do
+		if ag(c, al) then
+			ak[b] = nil
 		end
 	end
 
-const c = if type(aj.GroundBounces) == "number" and aj.GroundBounces >= 1
+const b = if type(aj.GroundBounces) == "number" and aj.GroundBounces >= 1
 		then math.floor(aj.GroundBounces)
 		else 0
-	const d = if type(aj.Size) == "number" and aj.Size > 0 then aj.Size else ae.BALL_DIAMETER
-	const e = aj.Walls
+	const c = if type(aj.Size) == "number" and aj.Size > 0 then aj.Size else ae.BALL_DIAMETER
+	const d = aj.Walls
 
 ak[aj.ID] = {
 		Flight = ae.Make(
@@ -21565,14 +21661,14 @@ ak[aj.ID] = {
 			aj.PeakHeight,
 			aj.FlightTime
 		),
-		Start = aj.StartTime or b,
-		Radius = d * 0.5,
-		Walls = if type(e) == "table" and e.MinX and e.MaxX and e.MinZ and e.MaxZ then e else nil,
+		Start = aj.StartTime or al,
+		Radius = c * 0.5,
+		Walls = if type(d) == "table" and d.MinX and d.MaxX and d.MinZ and d.MaxZ then d else nil,
 		WallLeft = if type(aj.WallBounces) == "number" and aj.WallBounces >= 1
 			then math.floor(aj.WallBounces)
 			else nil,
-		GroundLeft = c,
-		Total = c,
+		GroundLeft = b,
+		Total = b,
 		MayBounce = aj.MayBounce and true or false,
 		Bounces = 0,
 		LastLand = 0,
@@ -21601,35 +21697,35 @@ const ah = a.i()const ai = ah.FieldNames
 const aj = ah.Find
 
 const ak = a.w()
-const b = ak.List
-const c = ak.Items
+const al = ak.List
+const b = ak.Items
 
-const d = ac.EnabledTasks
-const e = ac.CancelTask1
-const f = ac.CancelTask2
+const c = ac.EnabledTasks
+const d = ac.CancelTask1
+const e = ac.CancelTask2
 
-const g = c.Shower
-const h = c.Bubble
-const i = c.CogSaw
-const j = c.Flame
+const f = b.Shower
+const g = b.Bubble
+const h = b.CogSaw
+const i = b.Flame
 
-const k = c.CrabCoconut
-const l = c.ComboCoconut
-const m = c.Coconut
+const j = b.CrabCoconut
+const k = b.ComboCoconut
+const l = b.Coconut
 
-const n = c.Precise
-const o = c.PreciseGroup
+const m = b.Precise
+const n = b.PreciseGroup
 
-const p = c.Field
-const q = workspace.ServerTime
-const r = os.clock
+const o = b.Field
+const p = workspace.ServerTime
+const q = os.clock
 
-const s = a.d()
+const r = a.d()
 .Events
-const t = a.bx()
-const u = getconnections(s.LocalFX.OnClientEvent)[1].Function
-local v
-const w = {
+const s = a.bx()
+const t = getconnections(r.LocalFX.OnClientEvent)[1].Function
+local u
+const v = {
 	AquaWave = true,
 	BeamShot = true,
 	BubbleBloatCollect = true,
@@ -21671,135 +21767,135 @@ const w = {
 	WaterRipple = true,
 }
 
-const function x(y)
-return ad.hide_particles and not ad.hide_particles_bl[y]
+const function w(x)
+return ad.hide_particles and not ad.hide_particles_bl[x]
 end
 
-const function y(z, A)
-if z == "FallingStar" or z == "BeesmasLightsFallingStar" then
-		const B = A
+const function x(y, z)
+if y == "FallingStar" or y == "BeesmasLightsFallingStar" then
+		const A = z
 
-if B.Target == ae and ad.showers then
-			const C = r()
-			g[B.Pos] = {
-				Start = C,
-				End = C + 2,
+if A.Target == ae and ad.showers then
+			const B = q()
+			f[A.Pos] = {
+				Start = B,
+				End = B + 2,
 			}
 
-d.showers = true
-			f"showers"
+c.showers = true
+			e"showers"
 end
 
-if x"Showers"then
+if w"Showers"then
 			return
 		end
-	elseif z == "PluckedPetal" then
-		const B = A
+	elseif y == "PluckedPetal" then
+		const A = z
 
-if (ad.petals or ad.blooms or ad.quest_petals) and ai[B.ZoneName] then
-			local C = p[B.ZoneName]
-C.Petal[B.GoalPos] = r() + B.Duration
+if (ad.petals or ad.blooms or ad.quest_petals) and ai[A.ZoneName] then
+			local B = o[A.ZoneName]
+B.Petal[A.GoalPos] = q() + A.Duration
 
-d.petals = true
-			f"petals"
+c.petals = true
+			e"petals"
 end
 
-if x"Petals"then
+if w"Petals"then
 			return
 		end
-	elseif z == "Bubble" then
-		const B = A
-const C = B.Action
+	elseif y == "Bubble" then
+		const A = z
+const B = A.Action
 
-if C == "Pop" then
-			h[B.ID] = nil
+if B == "Pop" then
+			g[A.ID] = nil
 		elseif
-			C == "Spawn"
+			B == "Spawn"
 			and (ad.bubbles or ad.pop_star or ad.face_bubbles or ad.face_gbubbles)
 		then
-			h[B.ID] = {
-				Position = B.Pos,
-				Gold = B.Gold,
+			g[A.ID] = {
+				Position = A.Pos,
+				Gold = A.Gold,
 			}
 
-d.bubbles = true
-			f"bubbles"
+c.bubbles = true
+			e"bubbles"
 end
 
-if x"Bubbles"then
+if w"Bubbles"then
 			return
 		end
-	elseif z == "CogSawProjectile" then
-		const B = A
+	elseif y == "CogSawProjectile" then
+		const A = z
 
-const C = {
-			Start = B.Pos1,
-			EndPos = B.Pos2,
-			End = r() + (B.EndTime - q.Value),
+const B = {
+			Start = A.Pos1,
+			EndPos = A.Pos2,
+			End = q() + (A.EndTime - p.Value),
 		}
 
-i[C] = true
-		const D = af.Task1
+h[B] = true
+		const C = af.Task1
 
-if af.Status == "farm" and D and D.Name == "rbc" then
+if af.Status == "farm" and C and C.Name == "rbc" then
 			ag.Cancelled2 = true
 		end
-	elseif z == "FallingCoconut" then
-		const B = A
-const C = B.Radius
+	elseif y == "FallingCoconut" then
+		const A = z
+const B = A.Radius
 
-if B.Target == ae or B.Combo then
-			if C == 20 then
-				k[B.Pos] = {
-					Start = r(),
-					End = r() + B.FallDuration,
+if A.Target == ae or A.Combo then
+			if B == 20 then
+				j[A.Pos] = {
+					Start = q(),
+					End = q() + A.FallDuration,
 				}
 
 if af.Status == "farm" then
 					ag.Cancelled2 = true
 				end
-			elseif C == 13 and B.Friendly then
-				if B.Points and ad.combo then
-					l[B.Pos] = {
-						End = r() + B.Dur,
-						Points = B.Points,
+			elseif B == 13 and A.Friendly then
+				if A.Points and ad.combo then
+					k[A.Pos] = {
+						End = q() + A.Dur,
+						Points = A.Points,
 					}
 
-d.combo = true
+c.combo = true
 					if ad.combo_field then
-						d.combococonutfield = true
-						e"combococonutfield"
+						c.combococonutfield = true
+						d"combococonutfield"
 else
-						f"combo"
+						e"combo"
 end
 				elseif ad.coconuts or ad.convert_coconut_stand then
-					m[B.Pos] = {
-						Start = r(),
-						End = r() + B.Dur,
+					l[A.Pos] = {
+						Start = q(),
+						End = q() + A.Dur,
 					}
 
-d.coconuts = true
-					f"coconuts"
+c.coconuts = true
+					e"coconuts"
 end
 			end
 		end
 
-if C ~= 20 and x(B.Combo and "Combo Coconuts" or "Coconuts") then
+if B ~= 20 and w(A.Combo and "Combo Coconuts" or "Coconuts") then
 			return
 		end
-	elseif z == "PrecisionPopUp" then
-		const B = A
+	elseif y == "PrecisionPopUp" then
+		const A = z
 
-if B.Player ~= ae or x"Precise Targets"then
+if A.Player ~= ae or w"Precise Targets"then
 			return
 		end
-	elseif z == "LocalTargetPracticeBeam" then
-		const B = A
-const C = B.Action
+	elseif y == "LocalTargetPracticeBeam" then
+		const A = z
+const B = A.Action
 
-if C == "Make" then
+if B == "Make" then
 			if
-				B.Player == ae
+				A.Player == ae
 				and (
 					ad.precise
 					or ad.precise_mark
@@ -21807,92 +21903,92 @@ if C == "Make" then
 					or ad.xflame
 				)
 			then
-				local D = B.Pos
-				local E = aj(D)
+				local C = A.Pos
+				local D = aj(C)
 
-if E then
-					local F = B.ID
-					o[F] = B.FEID
+if D then
+					local E = A.ID
+					n[E] = A.FEID
 
-n[F] = {
-						Field = E,
-						Position = D,
-						End = r() + 2.5,
-						Mark = B.Mark,
+m[E] = {
+						Field = D,
+						Position = C,
+						End = q() + 2.5,
+						Mark = A.Mark,
 					}
 
-d.precise = true
-					d.preciseavoid = true
-					f"preciseavoid"
+c.precise = true
+					c.preciseavoid = true
+					e"preciseavoid"
 end
 			end
 
-if B.Player ~= ae or x"Precise Targets"then
+if A.Player ~= ae or w"Precise Targets"then
 				return
 			end
-		elseif C == "Touch" then
-			const D = n[B.ID]
-			if D then
-				D.Touched = true
+		elseif B == "Touch" then
+			const C = m[A.ID]
+			if C then
+				C.Touched = true
 			end
 
-if x"Precise Targets"then
+if w"Precise Targets"then
 				return
 			end
-		elseif C == "TurnPurple" and x"Precise Targets"then
+		elseif B == "TurnPurple" and w"Precise Targets"then
 			return
 		end
-	elseif z == "LocalFlames" then
-		const B = A
+	elseif y == "LocalFlames" then
+		const A = z
 
-if B.PID == ae.UserId and (ad.flames or ad.scorching or ad.face_fires) then
-			const C = B.P
-			const D = j[C]
-			const E = r() + math.min(B.T, 12)
+if A.PID == ae.UserId and (ad.flames or ad.scorching or ad.face_fires) then
+			const B = A.P
+			const C = i[B]
+			const D = q() + math.min(A.T, 12)
 
-if not D then
-				j[C] = {
+if not C then
+				i[B] = {
 					Active = true,
-					Position = C,
+					Position = B,
 
-Dark = B.D,
-					End = E,
+Dark = A.D,
+					End = D,
 				}
 
-d.flames = true
+c.flames = true
 				if ad.scorching then
-					f"xflame"
+					e"xflame"
 end
-				f"flames"
+				e"flames"
 else
-				D.Active = true
-				D.Dark = B.D
-				D.End = E
+				C.Active = true
+				C.Dark = A.D
+				C.End = D
 			end
 		end
 
-if x"Flames"then
+if w"Flames"then
 			return
 		end
-	elseif z == "PuffshroomSporeThrow" and ad.puffs_enabled then
+	elseif y == "PuffshroomSporeThrow" and ad.puffs_enabled then
 
-elseif z == "MythicMeteor" then
+elseif y == "MythicMeteor" then
 
-elseif z == "Triangulate" then
+elseif y == "Triangulate" then
 
-elseif z == "Lob" then
+elseif y == "Lob" then
 
-pcall(t.Handle, A)
-	elseif w[z] then
+pcall(s.Handle, z)
+	elseif v[y] then
 		return
 	end
 
-return v(z, A)
+return u(y, z)
 end
 
-if u then
-	v = hookfunction(u, newcclosure(y))
-	b[u] = true
+if t then
+	u = hookfunction(t, newcclosure(x))
+	al[t] = true
 end
 return true
 end a.by=function()local ab=a.cache.by if not ab then ab={c=aa()}a.cache.by=ab end return ab.c end end do local function aa()a.b()
@@ -21911,11 +22007,11 @@ const ai = ag.TokensIdMap
 const aj = os.clock
 const ak = string.match
 
-const b
+const al
 
 = {}
 
-const c= {
+const b= {
 	["rbxassetid://1629649299"] = "Focus",
 	["rbxassetid://1472256444"] = "Baby Love",
 	["rbxassetid://4097473201"] = "Dark Heat",
@@ -21926,99 +22022,99 @@ const c= {
 	["rbxassetid://1442863423"] = "Blue Boost",
 }
 
-const d = a.d()
+const c = a.d()
 .Events
-const e = getconnections(d.CollectibleEvent.OnClientEvent)[1].Function
-local f
-const function g(h, i)
-if h == "Spawn" then
-		const j = i
-const k, l, m, n = j.Dur, j.Pos, j.ID, j.Icon
-		const o = j.Rainbow
+const d = getconnections(c.CollectibleEvent.OnClientEvent)[1].Function
+local e
+const function f(g, h)
+if g == "Spawn" then
+		const i = h
+const j, k, l, m = i.Dur, i.Pos, i.ID, i.Icon
+		const n = i.Rainbow
 
-if not k or not l or not m or not n then
-			return f(h, j)
+if not j or not k or not l or not m then
+			return e(g, i)
 		end
 
-const p = ad(l) or "None"
-		const q = ah[p]
+const o = ad(k) or "None"
+		const p = ah[o]
 
-if q then
-			local r
-local s
+if p then
+			local q
+local r
 
-if n == "rbxassetid://1472135114" or n == "rbxassetid://2028574353" then
-				const t = q.TreatToken
-				t[m] = l
-				r = t
-			elseif n == "rbxassetid://1629547638" then
-				const t = q.TokenLink
-				t[m] = l
-				r = t
+if m == "rbxassetid://1472135114" or m == "rbxassetid://2028574353" then
+				const s = p.TreatToken
+				s[l] = k
+				q = s
+			elseif m == "rbxassetid://1629547638" then
+				const s = p.TokenLink
+				s[l] = k
+				q = s
 			else
-				const t = c[n]
-				if t then
-					const u = q.BuffToken
-					u[m] = { Pos = l, Name = t }
-					r = u
+				const s = b[m]
+				if s then
+					const t = p.BuffToken
+					t[l] = { Pos = k, Name = s }
+					q = t
 				else
-					local u = b[n]
-					if u == nil then
-						const v = ak(n, "%d+")
-						u = if v then tonumber(v) else nil
-						b[n] = u
+					local t = al[m]
+					if t == nil then
+						const u = ak(m, "%d+")
+						t = if u then tonumber(u) else nil
+						al[m] = t
 					end
 
-if o then
-						const v = q.PriorityToken
-						const w = q.PriorityTokenLoot
-						v[m] = l
-						w[m] = l
+if n then
+						const u = p.PriorityToken
+						const v = p.PriorityTokenLoot
+						u[l] = k
+						v[l] = k
+						q = u
 						r = v
-						s = w
 
 else
-						const v = q.Token
-						v[m] = l
-						r = v
+						const u = p.Token
+						u[l] = k
+						q = u
 					end
 				end
 			end
 
-ai[m] = {
-				End = aj() + k,
-				Bucket1 = r,
-				Bucket2 = s,
+ai[l] = {
+				End = aj() + j,
+				Bucket1 = q,
+				Bucket2 = r,
 			}
 		end
 
-if not ac.hide_tokens or ac.hide_honey_tokens and n ~= "rbxassetid://1472135114" then
-			return f(h, j)
+if not ac.hide_tokens or ac.hide_honey_tokens and m ~= "rbxassetid://1472135114" then
+			return e(g, i)
 		end
-	elseif h == "Collect" then
-		const j = i
-const k = j.ID
-		const l = ai[k]
+	elseif g == "Collect" then
+		const i = h
+const j = i.ID
+		const k = ai[j]
 
-if l then
-			ai[k] = nil
-			l.Bucket1[k] = nil
+if k then
+			ai[j] = nil
+			k.Bucket1[j] = nil
 
-const m = l.Bucket2
-			if m then
-				m[k] = nil
+const l = k.Bucket2
+			if l then
+				l[j] = nil
 			end
 		end
 	end
 
-if h ~= "Spawn" then
-		return f(h, i)
+if g ~= "Spawn" then
+		return e(g, h)
 	end
 end
 
-if e then
-	f = hookfunction(e, newcclosure(g))
-	af[e] = true
+if d then
+	e = hookfunction(d, newcclosure(f))
+	af[d] = true
 end
 return true
 end a.bz=function()local ab=a.cache.bz if not ab then ab={c=aa()}a.cache.bz=ab end return ab.c end end do local function aa()
@@ -22047,109 +22143,109 @@ ad.Add("items", function()
 	const aj = math.min
 	const ak = math.clamp
 
-const b = ab.DupedIdMap
-	const c = ab.TokensIdMap
-	const d = ab.Field
+const al = ab.DupedIdMap
+	const b = ab.TokensIdMap
+	const c = ab.Field
 
-const e = ab.Precise
-	const f = ab.PreciseGroup
-	const g = ab.PreciseCollected
+const d = ab.Precise
+	const e = ab.PreciseGroup
+	const f = ab.PreciseCollected
 
-const h = ab.Flame
-	const i = ab.CogSaw
+const g = ab.Flame
+	const h = ab.CogSaw
 
 while true do
-		const j = ah()
-		local k = 1
+		const i = ah()
+		local j = 1
 
-for l, m in h do
-			const n = m.End - j
+for k, l in g do
+			const m = l.End - i
 
-if n <= 0 then
-				h[l] = nil
-			elseif n <= 1 then
-				m.Active = false
-				k = aj(k, n)
+if m <= 0 then
+				g[k] = nil
+			elseif m <= 1 then
+				l.Active = false
+				j = aj(j, m)
 			else
-				k = aj(k, n - 1)
+				j = aj(j, m - 1)
 			end
 		end
 
-for l, m in c do
-			const n = m.End - j
+for k, l in b do
+			const m = l.End - i
 
-if n <= 0 then
-				c[l] = nil
-				m.Bucket1[l] = nil
+if m <= 0 then
+				b[k] = nil
+				l.Bucket1[k] = nil
 
-const o = m.Bucket2
-				if o then
-					o[l] = nil
+const n = l.Bucket2
+				if n then
+					n[k] = nil
 				end
 			else
-				k = aj(k, n)
+				j = aj(j, m)
 			end
 		end
 
-for l, m in e do
-			const n = m.End - j
+for k, l in d do
+			const m = l.End - i
 
-if n <= 0 then
-				e[l] = nil
-				f[l] = nil
-				g[l] = nil
+if m <= 0 then
+				d[k] = nil
+				e[k] = nil
+				f[k] = nil
 			else
-				k = aj(k, n)
+				j = aj(j, m)
 			end
 		end
 
-for l, m in b do
-			const n = m.End - j
+for k, l in al do
+			const m = l.End - i
 
-if n <= 0 then
-				b[l] = nil
-				m.Bucket[l] = nil
+if m <= 0 then
+				al[k] = nil
+				l.Bucket[k] = nil
 			else
-				k = aj(k, n)
+				j = aj(j, m)
 			end
 		end
 
-for l, m in ag do
+for k, l in ag do
+			for m, n in l do
+				const o = n.End - i
+
+if o <= 0 then
+					l[m] = nil
+				else
+					j = aj(j, o)
+				end
+			end
+		end
+
+for k in h do
+			const l = k.End - i
+
+if l <= 0 then
+				h[k] = nil
+			else
+				j = aj(j, l)
+			end
+		end
+
+for k, l in c do
+			const m = l.Petal
 			for n, o in m do
-				const p = o.End - j
+				const p = o - i
 
 if p <= 0 then
 					m[n] = nil
 				else
-					k = aj(k, p)
+					j = aj(j, p)
 				end
 			end
 		end
 
-for l in i do
-			const m = l.End - j
-
-if m <= 0 then
-				i[l] = nil
-			else
-				k = aj(k, m)
-			end
-		end
-
-for l, m in d do
-			const n = m.Petal
-			for o, p in n do
-				const q = p - j
-
-if q <= 0 then
-					n[o] = nil
-				else
-					k = aj(k, q)
-				end
-			end
-		end
-
-ai(ak(k, 0.05, 1))
+ai(ak(j, 0.05, 1))
 	end
 end)
 a.bs()
@@ -22214,35 +22310,35 @@ const ai = ag.FormatTime
 
 const aj = ae"uptime"
 const ak = ae"server_uptime"
-const b = ae"session_honey"
-const c = ae"honey_per_hour"
+const al = ae"session_honey"
+const b = ae"honey_per_hour"
 
-if not aj or not ak or not b or not c then
+if not aj or not ak or not al or not b then
 	return false
 end
 
-const d = ab.CoreStats.Honey
-const e = workspace.ServerTime
+const c = ab.CoreStats.Honey
+const d = workspace.ServerTime
 
-local f = d.Value
-local g = os.clock()
+local e = c.Value
+local f = os.clock()
 
 ac.Add("home", function()
 	while true do
-		const h = os.clock() - g
-		const i = d.Value - f
+		const g = os.clock() - f
+		const h = c.Value - e
 
-aj(`Uptime: {ai(h)}`)
-		ak(`Server Uptime: {ai(e.Value)}`)
-		b(`Session Honey: {ah(i)}`)
-		c(`Honey Per Hour: {ah(i / math.max(h, 1) * 3600)}`)
+aj(`Uptime: {ai(g)}`)
+		ak(`Server Uptime: {ai(d.Value)}`)
+		al(`Session Honey: {ah(h)}`)
+		b(`Honey Per Hour: {ah(h / math.max(g, 1) * 3600)}`)
 		task.wait(1)
 	end
 end)
 
 af("reset_stats", function()
-	g = os.clock()
-	f = d.Value
+	f = os.clock()
+	e = c.Value
 end)
 
 return true
@@ -22261,16 +22357,16 @@ const ai = a.d()
 const aj = ai.SecureCall
 
 const ak = ai.LocalCollect
-const b = ai.ClickManager
+const al = ai.ClickManager
 
-const function c(d)
+const function b(c)
 	ah.Cancelled = true
 
-if type(d) == "boolean" then
-		ad.Cancel("sprinklers", d, ag.Task2, "Cancelled2", true)
+if type(c) == "boolean" then
+		ad.Cancel("sprinklers", c, ag.Task2, "Cancelled2", true)
 	end
 
-if d and not ac.Get"autodig"then
+if c and not ac.Get"autodig"then
 		ac.Add("autodig", function()
 			while true do
 				if ag.StopDig then
@@ -22278,18 +22374,18 @@ if d and not ac.Get"autodig"then
 					continue
 				end
 
-aj(ak.Run, b)
-				const e = aj(ak.GetCollectorCooldown, b)
-				task.wait(e)
+aj(ak.Run, al)
+				const d = aj(ak.GetCollectorCooldown, al)
+				task.wait(d)
 			end
 		end)
-	elseif not d then
+	elseif not c then
 		ac.Cancel"autodig"
 end
 end
 
-ae.OnChange("autofarm", c)
-c(af.autofarm)
+ae.OnChange("autofarm", b)
+b(af.autofarm)
 
 return true
 end a.bD=function()local ab=a.cache.bD if not ab then ab={c=aa()}a.cache.bD=ab end return ab.c end end do local function aa()
@@ -22307,288 +22403,288 @@ const ah = ag.RunService
 const ai = ag.TweenService
 const aj = ag.LocalPlayer
 const ak = a.d()
-const b = a.e()
-const c = a.i()
-const d = a.bp().Pathfind
-const e = a.bq().FarmParticle
-const f = a.w().Items
+const al = a.e()
+const b = a.i()
+const c = a.bp().Pathfind
+const d = a.bq().FarmParticle
+const e = a.w().Items
 
-const g = (game:GetService"ReplicatedStorage")
-const h = (require(g.Runes) )
-const i = (require(g.HiveCombos) )
+const f = (game:GetService"ReplicatedStorage")
+const g = (require(f.Runes) )
+const h = (require(f.HiveCombos) )
 
-const j = 420
-const k = 600
-const l = 60
+const i = 420
+const j = 600
+const k = 60
 
-const m= {
+const l= {
 	["Sunflower Field"] = "SunflowerBeamsAnomaly",
 	["Rose Field"] = "BrambleAnomaly",
 	["Bamboo Field"] = "BambooMinigame",
 }
 
-local n
-local o = 0
-local p = 1
-local q
+local m
+local n = 0
+local o = 1
+local p
+local q = 0
 local r = 0
-local s = 0
+const s= {}
 const t= {}
-const u= {}
+
+const function u(v)
+	const w = ac.GetUpdateEvent"anomaly_status"
+if w then
+		w(v)
+	end
+end
 
 const function v(w)
-	const x = ac.GetUpdateEvent"anomaly_status"
-if x then
-		x(w)
-	end
+const x = workspace:FindFirstChild"Happenings"
+return if x then x:FindFirstChild(l[w]) else nil
 end
 
 const function w(x)
-const y = workspace:FindFirstChild"Happenings"
-return if y then y:FindFirstChild(m[x]) else nil
-end
-
-const function x(y)
-	if not ad.auto_anomaly or n == y then
+	if not ad.auto_anomaly or m == x then
 		return
 	end
-	n = y
-	o = os.clock()
+	m = x
+	n = os.clock()
 	af.Cancelled = true
 	af.Cancelled2 = true
 end
 
-const function y(z)
-	if n == z then
-		n = nil
-		u[z] = true
-		q = z
+const function x(y)
+	if m == y then
+		m = nil
+		t[y] = true
+		p = y
 	end
 end
 
-const function z(A, B)
-	const C = ak.Events:FindFirstChild(A)
-	if C and C:IsA"RemoteEvent"then
-		b.Add("anomaly_" .. A, C.OnClientEvent:Connect(B))
+const function y(z, A)
+	const B = ak.Events:FindFirstChild(z)
+	if B and B:IsA"RemoteEvent"then
+		al.Add("anomaly_" .. z, B.OnClientEvent:Connect(A))
 	end
 end
 
-for A, B in
+for z, A in
 	{
 		["Sunflower Field"] = "SunflowerBeamsAnomalyEvent",
 		["Rose Field"] = "BrambleAnomalyEvent",
 		["Bamboo Field"] = "BambooMinigameEvent",
 	}
 do
-	z(B, function(C)
-		if type(C) ~= "table" then
+	y(A, function(B)
+		if type(B) ~= "table" then
 			return
 		end
-		if C.Action == "Start" then
-			u[A] = nil
-			x(A)
-		elseif C.Action == "End" then
-			y(A)
-		elseif A == "Sunflower Field" and type(C.Good) == "number" then
-			p = C.Good
+		if B.Action == "Start" then
+			t[z] = nil
+			w(z)
+		elseif B.Action == "End" then
+			x(z)
+		elseif z == "Sunflower Field" and type(B.Good) == "number" then
+			o = B.Good
 		end
 	end)
 end
 
-z("RuneShardsEvent", function(A, B)
+y("RuneShardsEvent", function(z, A)
 
-if A == "Ask" and type(B) == "string" and os.clock() < s then
-		s = 0
-		ak.Event.RuneShardsEvent("Confirm", B)
+if z == "Ask" and type(A) == "string" and os.clock() < r then
+		r = 0
+		ak.Event.RuneShardsEvent("Confirm", A)
 	end
 end)
 
-const function A(B)
+const function z(A)
 if af.Cancelled or not ad.auto_anomaly or ae.Humanoid.Health <= 0 then
 		return false
 	end
-	return n == B
+	return m == A
+end
+
+const function A(B)
+	const C = B - ae.Root.Position
+	const D = Vector3.new(C.X, 0, C.Z)
+	ae.Humanoid:Move(if D.Magnitude > 1.5 then D.Unit else Vector3.zero, false)
 end
 
 const function B(C)
-	const D = C - ae.Root.Position
-	const E = Vector3.new(D.X, 0, D.Z)
-	ae.Humanoid:Move(if E.Magnitude > 1.5 then E.Unit else Vector3.zero, false)
-end
-
-const function C(D)
-if c.Find(ae.Root.Position) == D then
+if b.Find(ae.Root.Position) == C then
 		return true
 	end
-	c.Set(D)
-	return d(ae.FieldPosition , D) and c.Find(ae.Root.Position) == D
+	b.Set(C)
+	return c(ae.FieldPosition , C) and b.Find(ae.Root.Position) == C
 end
 
-const function D(E, F)
-	const G = f.Field[E]
-	const H = os.clock() + F
+const function C(D, E)
+	const F = e.Field[D]
+	const G = os.clock() + E
 
-while G and os.clock() < H and not af.Cancelled do
-		local L ,I,J,K= math.huge
-		for M, N in { "Token", "BuffToken", "PriorityToken", "PriorityTokenLoot", "TreatToken", "TokenLink" } do
-			const O = G[N]
-			for P, Q in O do
-				const R = if typeof(Q) == "Vector3" then Q else Q.Pos
-				const S = (R - ae.Root.Position).Magnitude
-				if S < L then
-					I, J, K, L = O, P, R, S
+while F and os.clock() < G and not af.Cancelled do
+		local K ,H,I,J= math.huge
+		for L, M in { "Token", "BuffToken", "PriorityToken", "PriorityTokenLoot", "TreatToken", "TokenLink" } do
+			const N = F[M]
+			for O, P in N do
+				const Q = if typeof(P) == "Vector3" then P else P.Pos
+				const R = (Q - ae.Root.Position).Magnitude
+				if R < K then
+					H, I, J, K = N, O, Q, R
 				end
 			end
 		end
 
-if not K then
+if not J then
 			break
 		end
-		if not e(K, 4, I, J, true) then
-			I[J] = nil
+		if not d(J, 4, H, I, true) then
+			H[I] = nil
 		end
 		ah.Heartbeat:Wait()
 	end
 end
 
-const function E(F, G)
-	const H = os.clock() * 3
-	B(F + Vector3.new(math.cos(H) * G, 0, math.sin(H) * G))
+const function D(E, F)
+	const G = os.clock() * 3
+	A(E + Vector3.new(math.cos(G) * F, 0, math.sin(G) * F))
+end
+
+const function E(F)
+const G = (F:GetAttribute"Pos")
+if not G then
+		return nil
+	end
+	const H = (F:GetAttribute"Vel")
+const I = (F:GetAttribute"At")
+if H and I then
+		return G + H * math.clamp(workspace:GetServerTimeNow() - I, 0, 0.3)
+	end
+	return G
 end
 
 const function F(G)
-const H = (G:GetAttribute"Pos")
-if not H then
-		return nil
-	end
-	const I = (G:GetAttribute"Vel")
-const J = (G:GetAttribute"At")
-if I and J then
-		return H + I * math.clamp(workspace:GetServerTimeNow() - J, 0, 0.3)
-	end
-	return H
-end
+	const H = G:GetAttribute"Good"or o
+	local I
+local J = Vector3.zero
+	const K = ae.Root.Position
 
-const function G(H)
-	const I = H:GetAttribute"Good"or p
-	local J
-local K = Vector3.zero
-	const L = ae.Root.Position
-
-for M, N in H:GetChildren() do
-		const O = tonumber(string.match(N.Name, "^Beam(%d+)$"))
-		const P = if O then F(N) else nil
-		if not P then
+for L, M in G:GetChildren() do
+		const N = tonumber(string.match(M.Name, "^Beam(%d+)$"))
+		const O = if N then E(M) else nil
+		if not O then
 			continue
 		end
 
-if O == I then
-			J = P
+if N == H then
+			I = O
 		else
-			const Q = (N:GetAttribute"Radius"or 8) + 4
-			const R = Vector3.new(L.X - P.X, 0, L.Z - P.Z)
-			if R.Magnitude < Q and R.Magnitude > 0.1 then
-				K += R.Unit * (Q - R.Magnitude) * 2
+			const P = (M:GetAttribute"Radius"or 8) + 4
+			const Q = Vector3.new(K.X - O.X, 0, K.Z - O.Z)
+			if Q.Magnitude < P and Q.Magnitude > 0.1 then
+				J += Q.Unit * (P - Q.Magnitude) * 2
+			end
+		end
+	end
+
+if I then
+		A(I + J)
+	elseif J.Magnitude > 0 then
+		A(K + J)
+	end
+end
+
+const function G(H, I)
+	local J
+local K = math.huge
+
+for L, M in H:GetChildren() do
+		const N = M:FindFirstChild"Top"
+if M:IsA"Model"and M:GetAttribute"State"== "Up" and N and N:IsA"BasePart"then
+			const O = (N.Position - ae.Root.Position).Magnitude
+			if O < K then
+				J, K = N.Position, O
 			end
 		end
 	end
 
 if J then
-		B(J + K)
-	elseif K.Magnitude > 0 then
-		B(L + K)
+		D(J, 5)
+	else
+		C(I, 1)
 	end
 end
 
-const function H(I, J)
-	local K
-local L = math.huge
+const function H(I)
+	local J
+local K = math.huge
 
-for M, N in I:GetChildren() do
-		const O = N:FindFirstChild"Top"
-if N:IsA"Model"and N:GetAttribute"State"== "Up" and O and O:IsA"BasePart"then
-			const P = (O.Position - ae.Root.Position).Magnitude
-			if P < L then
-				K, L = O.Position, P
-			end
+for L, M in I:GetChildren() do
+		if not (M:IsA"Model"or M:IsA"BasePart") then
+			continue
+		end
+
+local N, O
+if M:IsA"Model"then
+			N, O = M:GetBoundingBox()
+		else
+			N, O = (M ).CFrame, (M ).Size
+		end
+
+if string.find(string.lower(M.Name), "final") or M:GetAttribute"Final"== true then
+			const P = N.Position + Vector3.new(0, O.Y / 2 + 4, 0)
+			const Q = ae.Root
+			const R = math.max(0.5, (P - Q.Position).Magnitude / 40)
+			const S = ai:Create(Q, TweenInfo.new(R, Enum.EasingStyle.Linear), {
+				CFrame = CFrame.new(P),
+			})
+			S:Play()
+			S.Completed:Wait()
+			return
+		end
+
+const P = (N.Position - ae.Root.Position).Magnitude
+		if P < K then
+			J, K = N.Position, P
 		end
 	end
 
-if K then
-		E(K, 5)
-	else
-		D(J, 1)
+if J then
+		D(J, 6)
 	end
 end
 
 const function I(J)
-	local K
-local L = math.huge
-
-for M, N in J:GetChildren() do
-		if not (N:IsA"Model"or N:IsA"BasePart") then
-			continue
-		end
-
-local O, P
-if N:IsA"Model"then
-			O, P = N:GetBoundingBox()
-		else
-			O, P = (N ).CFrame, (N ).Size
-		end
-
-if string.find(string.lower(N.Name), "final") or N:GetAttribute"Final"== true then
-			const Q = O.Position + Vector3.new(0, P.Y / 2 + 4, 0)
-			const R = ae.Root
-			const S = math.max(0.5, (Q - R.Position).Magnitude / 40)
-			const T = ai:Create(R, TweenInfo.new(S, Enum.EasingStyle.Linear), {
-				CFrame = CFrame.new(Q),
-			})
-			T:Play()
-			T.Completed:Wait()
-			return
-		end
-
-const Q = (O.Position - ae.Root.Position).Magnitude
-		if Q < L then
-			K, L = O.Position, Q
-		end
-	end
-
-if K then
-		E(K, 6)
-	end
-end
-
-const function J(K)
-	v(`Anomaly: {K}`)
-	if os.clock() - o > j then
-		y(K)
+	u(`Anomaly: {J}`)
+	if os.clock() - n > i then
+		x(J)
 		return
 	end
-	if not C(K) then
+	if not B(J) then
 		task.wait(0.5)
 		return
 	end
 
-const L = os.clock() + 8
-	while A(K) do
-		const M = w(K)
-		if not M or #M:GetChildren() == 0 then
-			if os.clock() > L then
-				y(K)
+const K = os.clock() + 8
+	while z(J) do
+		const L = v(J)
+		if not L or #L:GetChildren() == 0 then
+			if os.clock() > K then
+				x(J)
 				break
 			end
-		elseif K == "Sunflower Field" then
-			G(M)
-		elseif K == "Rose Field" then
-			H(M, K)
+		elseif J == "Sunflower Field" then
+			F(L)
+		elseif J == "Rose Field" then
+			G(L, J)
 		else
-			I(M)
+			H(L)
 		end
 
-if os.clock() - o > j then
-			y(K)
+if os.clock() - n > i then
+			x(J)
 			break
 		end
 		ah.Heartbeat:Wait()
@@ -22596,100 +22692,100 @@ if os.clock() - o > j then
 	ae.Humanoid:Move(Vector3.zero, false)
 end
 
-const function K()
-const L = h.GetHive(aj)
-	if not L then
+const function J()
+const K = g.GetHive(aj)
+	if not K then
 		return {}
 	end
-	const M, N = i.DecodeShown(L:GetAttribute"HiveCombos")
-	return if M == aj.UserId then N else {}
+	const L, M = h.DecodeShown(K:GetAttribute"HiveCombos")
+	return if L == aj.UserId then M else {}
 end
 
-const function L()
-const M = workspace:FindFirstChild"PlayerRunes"
-if not M then
+const function K()
+const L = workspace:FindFirstChild"PlayerRunes"
+if not L then
 		return nil, false
 	end
 
-const N = workspace:FindFirstChild"PlayerRuneTimers"
-const O = K()
-	local P = false
+const M = workspace:FindFirstChild"PlayerRuneTimers"
+const N = J()
+	local O = false
 
-for Q, R in M:GetChildren() do
-		if N and N:FindFirstChild(R.Name) then
+for P, Q in L:GetChildren() do
+		if M and M:FindFirstChild(Q.Name) then
 			continue
 		end
-		if os.clock() < (t[R.Name] or 0) then
+		if os.clock() < (s[Q.Name] or 0) then
 
-P = P or h.FindCombo(O, R:GetAttribute"Shape") ~= nil
+O = O or g.FindCombo(N, Q:GetAttribute"Shape") ~= nil
 			continue
 		end
-		if h.FindCombo(O, R:GetAttribute"Shape") then
-			return R, true
+		if g.FindCombo(N, Q:GetAttribute"Shape") then
+			return Q, true
 		end
 	end
-	return nil, P
+	return nil, O
 end
 
-const function M(N)
-	t[N.Name] = os.clock() + l
-	const O = N:GetAttribute"ID"
-const P = N:GetPivot().Position
-	v(`Going to {N.Name}`)
+const function L(M)
+	s[M.Name] = os.clock() + k
+	const N = M:GetAttribute"ID"
+const O = M:GetPivot().Position
+	u(`Going to {M.Name}`)
 
-d(P, c.Find(P))
-	const Q = os.clock() + 6
-	while os.clock() < Q and not af.Cancelled do
-		if h.IsInReach(ae.Root.Position, P) then
+c(O, b.Find(O))
+	const P = os.clock() + 6
+	while os.clock() < P and not af.Cancelled do
+		if g.IsInReach(ae.Root.Position, O) then
 			ae.Humanoid:Move(Vector3.zero, false)
 			task.wait(0.5)
-			ak.Event.RuneEvent("Press", O)
-			v(`Pressed {N.Name}`)
+			ak.Event.RuneEvent("Press", N)
+			u(`Pressed {M.Name}`)
 			task.wait(3)
 			return
 		end
-		B(P)
+		A(O)
 		ah.Heartbeat:Wait()
 	end
 	ae.Humanoid:Move(Vector3.zero, false)
-	v(`Could not reach {N.Name}`)
+	u(`Could not reach {M.Name}`)
 end
 
-const function N()
-	const O = ad.rune_shard_field or "Sunflower Field"
-	const P = ak.Cache().Eggs
-	if not P or (P.RuneShards or 0) < 1 then
-		v"No Rune Shards in inventory"
-r = os.clock() + 60
+const function M()
+	const N = ad.rune_shard_field or "Sunflower Field"
+	const O = ak.Cache().Eggs
+	if not O or (O.RuneShards or 0) < 1 then
+		u"No Rune Shards in inventory"
+q = os.clock() + 60
 		return
 	end
 
-if not C(O) then
-		r = os.clock() + 15
+if not B(N) then
+		q = os.clock() + 15
 		return
 	end
 
-r = os.clock() + k
-	s = os.clock() + 10
-	v(`Using Rune Shard: {O}`)
+q = os.clock() + j
+	r = os.clock() + 10
+	u(`Using Rune Shard: {N}`)
 	ak.Event.PlayerActivesCommand{ Name = "Rune Shards" }
 
-const Q = os.clock() + 10
-	while os.clock() < Q and not n and not af.Cancelled do
+const P = os.clock() + 10
+	while os.clock() < P and not m and not af.Cancelled do
 		task.wait(0.1)
 	end
 end
 
 ab.Add("anomaly", function()
 	if ad.auto_anomaly then
-		if not n then
+		if not m then
 
-for O in m do
-				const P = w(O)
-				if not P or #P:GetChildren() == 0 then
-					u[O] = nil
-				elseif not u[O] then
-					x(O)
+for N in l do
+				const O = v(N)
+				if not O or #O:GetChildren() == 0 then
+					t[N] = nil
+				elseif not t[N] then
+					w(N)
 					af.Cancelled = nil
 					af.Cancelled2 = nil
 					break
@@ -22697,33 +22793,33 @@ for O in m do
 			end
 		end
 
-if n then
-			J(n)
+if m then
+			I(m)
 			return false
 		end
 
-if q then
-			const O = q
-			q = nil
-			v"Collecting loot"
-if C(O) then
-				D(O, 15)
+if p then
+			const N = p
+			p = nil
+			u"Collecting loot"
+if B(N) then
+				C(N, 15)
 			end
 			return false
 		end
 	else
-		n = nil
-		q = nil
+		m = nil
+		p = nil
 	end
 
 if ad.auto_runes then
-		const O, P = L()
-		if O then
-			M(O)
+		const N, O = K()
+		if N then
+			L(N)
 			return false
 		end
-		if not P and ad.rune_shard and os.clock() >= r then
-			N()
+		if not O and ad.rune_shard and os.clock() >= q then
+			M()
 			return false
 		end
 	end
@@ -22749,15 +22845,15 @@ const aj = a.d()
 .IsPlayerFrozen
 const ak = a.C()
 
-const b = a.a()
-const c = b.LocalPlayer
-const d = b.RunService
+const al = a.a()
+const b = al.LocalPlayer
+const c = al.RunService
 
-const e = 1
-const f= {}
+const d = 1
+const e= {}
 
-const function g(h)	for i, j in h do
-		if ae[j] then
+const function f(g)	for h, i in g do
+		if ae[i] then
 			return true
 		end
 	end
@@ -22765,63 +22861,63 @@ const function g(h)	for i, j in h do
 return false
 end
 
-const function h()
+const function g()
 return ad.Active and ac.autofarm and ad.Humanoid.Health > 0
 end
 
-const function i(j, k)
+const function h(i, j)
 ae.Cancelled = nil
 	ae.Cancelled2 = nil
 
-if k then
-		ad.Task2 = j
-		const l = af.Priorities.movetofield
+if j then
+		ad.Task2 = i
+		const k = af.Priorities.movetofield
 
-if l and j.Priority > l then
+if k and i.Priority > k then
 			ad.Status = "farm"
 		end
 	else
-		ad.Task1 = j
+		ad.Task1 = i
 		ad.Task2 = nil
 	end
 
-const l, m = xpcall(j.FN, function(l)
-		return debug.traceback(tostring(l), 2)
+const k, l = xpcall(i.FN, function(k)
+		return debug.traceback(tostring(k), 2)
 	end, ae)
 	ad.Status = nil
 
-if k then
+if j then
 		ad.Task2 = nil
 		ae.Priority = nil
 	end
 
-if l then
-		return m
+if k then
+		return l
 	end
 
-const n = os.clock()
-	const o = f[j.Name]
+const m = os.clock()
+	const n = e[i.Name]
 
-if not o or n - o >= e then
-		f[j.Name] = n
+if not n or m - n >= d then
+		e[i.Name] = m
 
-const p = ad.Notify
-p(`Task Error: {j.Name}`, tostring(m), { Type = "error", Persistent = true })
+const o = ad.Notify
+o(`Task Error: {i.Name}`, tostring(l), { Type = "error", Persistent = true })
 	end
 
 return nil
 end
 
-const function j()
-for k, l in ai do
-		if not h() or ae.Cancelled then
+const function i()
+for j, k in ai do
+		if not g() or ae.Cancelled then
 			return false
 		end
 
 if
-			ag[l.Name]
-			and not (l.SkipConditions and g(l.SkipConditions))
-			and not i(l, true)
+			ag[k.Name]
+			and not (k.SkipConditions and f(k.SkipConditions))
+			and not h(k, true)
 		then
 			return false
 		end
@@ -22829,46 +22925,46 @@ if
 	return true
 end
 
-const function k(l)
+const function j(k)
 table.clear(ae)
 
-if l then
-		for m, n in l do
-			ae[m] = n
+if k then
+		for l, m in k do
+			ae[l] = m
 		end
 	end
 
-return j()
+return i()
 end
 
-const function l()
+const function k()
 	ak.Add("farm", function()
-		while d.Heartbeat:Wait() do
+		while c.Heartbeat:Wait() do
 			if ad.Humanoid.Health == 0 then
-				c.CharacterAdded:Wait()
+				b.CharacterAdded:Wait()
 				task.wait(1)
 				continue
 			end
 
-if h() then
+if g() then
 				table.clear(ae)
 
-for m, n in ah do
-					if not h() then
+for l, m in ah do
+					if not g() then
 						break
 					end
 
 if
-						ag[n.Name]
-						and (n.Name == "menus" or not aj())
-						and not (n.SkipConditions and g(n.SkipConditions))
+						ag[m.Name]
+						and (m.Name == "menus" or not aj())
+						and not (m.SkipConditions and f(m.SkipConditions))
 					then
 
-const o = i(n, false)
-						if o == "farm" then j() end
+const n = h(m, false)
+						if n == "farm" then i() end
 						ad.Task1 = nil
 
-if not o or ae.Cancelled then
+if not n or ae.Cancelled then
 							break
 						end
 					end
@@ -22881,8 +22977,8 @@ if not o or ae.Cancelled then
 end
 
 return {
-	Farm = k,
-	Start = l,
+	Farm = j,
+	Start = k,
 }
 end a.bG=function()local ab=a.cache.bG if not ab then ab={c=aa()}a.cache.bG=ab end return ab.c end end do local function aa()a.b()
 
@@ -22899,63 +22995,63 @@ const ah = ag.Sprout
 const ai = a.a()
 const aj = ai.Lighting
 const ak = ai.RunService
-const b = ai.LocalPlayer
-const c = ai.WaitWhile
+const al = ai.LocalPlayer
+const b = ai.WaitWhile
 
-const d = a.d()
-const e = d.IsMobReady
-const f = d.Cache
+const c = a.d()
+const d = c.IsMobReady
+const e = c.Cache
 
-const g = a.i()
-const h = g.Find
-const i = g.Set
+const f = a.i()
+const g = f.Find
+const h = f.Set
 
-const j = a.bq()
-const k = a.bp().Pathfind
+const i = a.bq()
+const j = a.bp().Pathfind
 
-const l = a.bG().Farm
-const m = a.h()
+const k = a.bG().Farm
+const l = a.h()
 
-local n = 0
+local m = 0
+local n
 local o
-local p
 
-const function q()
-	const r = m.GetUpdateEvent"sprouts_left"
-if r then
-		r(`Amount Left: {n}`)
+const function p()
+	const q = l.GetUpdateEvent"sprouts_left"
+if q then
+		q(`Amount Left: {m}`)
 	end
 end
 
-m.OnChange("sprouts_amount", function(r)
-	if type(r) == "number" and r >= 0 and r % 1 == 0 then
-		n = r
-		q()
+l.OnChange("sprouts_amount", function(q)
+	if type(q) == "number" and q >= 0 and q % 1 == 0 then
+		m = q
+		p()
 	end
 end)
 
-const function r()
-	local s = 0
-	for t in ah do
-		s += 1
+const function q()
+	local r = 0
+	for s in ah do
+		r += 1
 	end
-	return s
+	return r
 end
 
-const function s(t)
-for u, v in ah do
-		if v.Field == t then
+const function r(s)
+for t, u in ah do
+		if u.Field == s then
 			return true
 		end
 	end
 	return false
 end
 
-const function t(u, v, w)
-i(v.Field, true)
+const function s(t, u, v)
+h(u.Field, true)
 
-while not af.Cancelled and u.Parent and ak.Heartbeat:Wait() do
-		l()
+while not af.Cancelled and t.Parent and ak.Heartbeat:Wait() do
+		k()
 	end
 
 if af.Cancelled then
@@ -22965,73 +23061,73 @@ if af.Cancelled then
 ag.SproutLooting = true
 	af.Priority = 0
 
-local x = os.clock()
-	local y, z
+local w = os.clock()
+	local x, y
 
-const A= {
+const z= {
 		Loot = true,
 	}
 
-while not af.Cancelled and os.clock() - x < 20 and ak.Heartbeat:Wait() do
+while not af.Cancelled and os.clock() - w < 20 and ak.Heartbeat:Wait() do
 		if ae.Humanoid.Health == 0 then
 			af.Cancelled = nil
-			b.CharacterAdded:Wait()
+			al.CharacterAdded:Wait()
 			task.wait(1)
 			continue
 		end
 
-if not w or ad.sprouts_collect then
-			if l(A) then
-				y = os.clock()
+if not v or ad.sprouts_collect then
+			if k(z) then
+				x = os.clock()
 			end
 
-if y and os.clock() - y > 1.5 then
+if x and os.clock() - x > 1.5 then
 				break
 			end
 		end
 
-if z then
-			for B, C in ah do
-				if C.Field == v.Field then
+if y then
+			for A, B in ah do
+				if B.Field == u.Field then
 					ag.SproutLooting = nil
+					n = A
 					o = B
-					p = C
 
-const D = ae.Console
-D.Status(nil, "Farming", C.RarityName, "Sprout in", C.Field)
-					return t(B, C, true)
+const C = ae.Console
+C.Status(nil, "Farming", B.RarityName, "Sprout in", B.Field)
+					return s(A, B, true)
 				end
 			end
 		end
 
 if
 			ad.sprouts_plant
-			and ad.field == v.Field
-			and n > 0
-			and (v.Field ~= "Stump Field" or not e"StumpSnail")
-			and (v.Field ~= "Coconut Field" or not e"CoconutCrab")
-			and (v.Field ~= "Mountain Top Field" or not ag.Mondo)
+			and ad.field == u.Field
+			and m > 0
+			and (u.Field ~= "Stump Field" or not d"StumpSnail")
+			and (u.Field ~= "Coconut Field" or not d"CoconutCrab")
+			and (u.Field ~= "Mountain Top Field" or not ag.Mondo)
 			and (not ad.sprouts_plant_day and not ad.sprouts_plant_night or ad.sprouts_plant_night and (aj.ClockTime >= 19 or aj.ClockTime <= 5) or ad.sprouts_plant_day and aj.ClockTime < 19 and aj.ClockTime > 5)
-			and not s(v.Field)
+			and not r(u.Field)
 		then
-			const B = f()
-			const C = B.PlayerActiveTimes["Magic Bean"]
-			const D = B.Eggs.MagicBean
+			const A = e()
+			const B = A.PlayerActiveTimes["Magic Bean"]
+			const C = A.Eggs.MagicBean
 
-if D and D > 0 and (not C or os.time() - C > 5) then
-				n -= 1
-				q()
+if C and C > 0 and (not B or os.time() - B > 5) then
+				m -= 1
+				p()
 
-d.Event.PlayerActivesCommand{
+c.Event.PlayerActivesCommand{
 					Name = "Magic Bean",
 				}
 
-const E = ae.Console
-E.Log("Planting sprout in", v.Field)
+const D = ae.Console
+D.Log("Planting sprout in", u.Field)
 
-x = os.clock()
-				y = nil
-				z = true
+w = os.clock()
+				x = nil
+				y = true
 			end
 		end
 	end
@@ -23040,57 +23136,57 @@ ag.SproutLooting = nil
 	return true
 end
 
-const function u()
-const v = f()
-	const w = v.Eggs.MagicBean
-	local x = r()
+const function t()
+const u = e()
+	const v = u.Eggs.MagicBean
+	local w = q()
 
-if w and w > 0 then
-		const y = ae.Console
-y.Status(nil, "Planting sprout in", ad.field)
-		i(ad.field)
+if v and v > 0 then
+		const x = ae.Console
+x.Status(nil, "Planting sprout in", ad.field)
+		h(ad.field)
 
-if h(ae.Root.Position) ~= ad.field then
-			if not j.GummyLeave() then
+if g(ae.Root.Position) ~= ad.field then
+			if not i.GummyLeave() then
 				return false
 			end
 
-if not k(ae.FieldPosition, ad.field) then
+if not j(ae.FieldPosition, ad.field) then
 				return false
 			end
 		end
 
-const z = v.PlayerActiveTimes["Magic Bean"]
-		if z and os.time() - z < 5 then
-			c(function()
-				return not af.Cancelled and r() <= x
+const y = u.PlayerActiveTimes["Magic Bean"]
+		if y and os.time() - y < 5 then
+			b(function()
+				return not af.Cancelled and q() <= w
 			end, 5)
 
 if af.Cancelled then
 				return false
 			end
 
-if r() > x then
+if q() > w then
 				return true
 			end
 		end
 
-n -= 1
-		q()
+m -= 1
+		p()
 
-d.Event.PlayerActivesCommand{
+c.Event.PlayerActivesCommand{
 			Name = "Magic Bean",
 		}
 
-c(function()
-			return not af.Cancelled and r() <= x
+b(function()
+			return not af.Cancelled and q() <= w
 		end, 5)
 
 if af.Cancelled then
 			return false
 		end
 
-if r() > x then
+if q() > w then
 			return true
 		end
 	end
@@ -23098,66 +23194,66 @@ if r() > x then
 return true
 end
 
-ac.Add("sprouts", function(v)
+ac.Add("sprouts", function(u)
 	if not next(ah) then
 		ac.EnabledTasks.sprouts = nil
 		return true
 	end
 
-if o and not o.Parent then
+if n and not n.Parent then
+		n = nil
 		o = nil
-		p = nil
 		ag.SproutCurrentRarity = nil
 	end
 
-const w = o ~= nil
-	if not w then
-		local x
-		local y, z
-		const A = ae.Root.Position
+const v = n ~= nil
+	if not v then
+		local w
+		local x, y
+		const z = ae.Root.Position
 
-for B, C in ah do
-			const D = C.Field
-			const E = C.Rarity
+for A, B in ah do
+			const C = B.Field
+			const D = B.Rarity
 
 if
-				(D == ad.field or not ad.sprouts_rarity_bl[C.RarityName])
+				(C == ad.field or not ad.sprouts_rarity_bl[B.RarityName])
 				and not (
-					D ~= ad.field and ad.sprouts_fields_bl[D]
-					or D == "Stump Field" and e"StumpSnail"
-or D == "Coconut Field" and e"CoconutCrab"
-or D == "Mountain Top Field" and ag.Mondo
+					C ~= ad.field and ad.sprouts_fields_bl[C]
+					or C == "Stump Field" and d"StumpSnail"
+or C == "Coconut Field" and d"CoconutCrab"
+or C == "Mountain Top Field" and ag.Mondo
 				)
 			then
-				const F = C.Pos
-				const G = F.X - A.X
-				const H = F.Z - A.Z
-				const I = G * G + H * H
+				const E = B.Pos
+				const F = E.X - z.X
+				const G = E.Z - z.Z
+				const H = F * F + G * G
 
-if not y or not z or E > y.Rarity or I < z then
+if not x or not y or D > x.Rarity or H < y then
+					w = A
 					x = B
-					y = C
-					z = I
+					y = H
 				end
 			end
 		end
 
-if x and y then
+if w and x then
+			n = w
 			o = x
-			p = y
-			ag.SproutCurrentRarity = y.Rarity
+			ag.SproutCurrentRarity = x.Rarity
 		end
 	end
 
-const x = o
-	const y = p
+const w = n
+	const x = o
 
-if not x or not y then
+if not w or not x then
 		if
 			ad.sprouts_plant
-			and n > 0
-			and (ad.field ~= "Stump Field" or not e"StumpSnail")
-			and (ad.field ~= "Coconut Field" or not e"CoconutCrab")
+			and m > 0
+			and (ad.field ~= "Stump Field" or not d"StumpSnail")
+			and (ad.field ~= "Coconut Field" or not d"CoconutCrab")
 			and (ad.field ~= "Mountain Top Field" or not ag.Mondo)
 			and (
 				not ad.sprouts_plant_day and not ad.sprouts_plant_night
@@ -23165,19 +23261,19 @@ if not x or not y then
 				or ad.sprouts_plant_day and aj.ClockTime < 19 and aj.ClockTime > 5
 			)
 		then
-			return u()
+			return t()
 		end
 
 return true
 	end
 
-if w then
+if v then
 
-const z = ae.Console
-z.Status(nil, "Farming", y.RarityName, "Sprout in", y.Field)
+const y = ae.Console
+y.Status(nil, "Farming", x.RarityName, "Sprout in", x.Field)
 	end
 
-return t(x, y)
+return s(w, x)
 end)
 return nil
 end a.bH=function()local ab=a.cache.bH if not ab then ab={c=aa()}a.cache.bH=ab end return ab.c end end do local function aa()
@@ -23222,15 +23318,15 @@ const ai = a.i()
 const aj = a.bG().Farm
 
 const ak = a.a()
-const b = ak.LocalPlayer
-const c = ak.Lighting
-const d = ak.RunService.Heartbeat
-const e = ak.WaitWhile
+const al = ak.LocalPlayer
+const b = ak.Lighting
+const c = ak.RunService.Heartbeat
+const d = ak.WaitWhile
 
+const e= {}
 const f= {}
-const g= {}
 
-const h= {
+const g= {
 	Samovar = 10,
 	["Snow Machine"] = 10,
 	["Treat Dispenser"] = 10,
@@ -23255,7 +23351,7 @@ const h= {
 	["Coconut Dispenser"] = 35,
 }
 
-const i= {
+const h= {
 	["Honey Wreath"] = true,
 	["Beesmas Feast"] = true,
 	["Honeyday Candles"] = true,
@@ -23264,126 +23360,126 @@ const i= {
 	["Onett's Lid Art"] = true,
 }
 
-const function j(k, l)
-const m = h[k]
-	if m and ad.Bees < m then
+const function i(j, k)
+const l = g[j]
+	if l and ad.Bees < l then
 		return false
-	elseif k == "Coconut Dispenser" and ag.IsMobReady"CoconutCrab"then
+	elseif j == "Coconut Dispenser" and ag.IsMobReady"CoconutCrab"then
 		return false
 	elseif
-		k == "Night Memory Match"
-		and (c.ClockTime < 19 and c.ClockTime > 5 or ad.Humanoid.WalkSpeed > 50)
+		j == "Night Memory Match"
+		and (b.ClockTime < 19 and b.ClockTime > 5 or ad.Humanoid.WalkSpeed > 50)
 	then
 		return false
 	elseif
-		(k == "Mythic Meteor Shower" or k == "Free Royal Jelly Dispenser" or k == "Gummy Beacon")
+		(j == "Mythic Meteor Shower" or j == "Free Royal Jelly Dispenser" or j == "Gummy Beacon")
 		and not af.cannon
 	then
 		return false
 	end
 
-local n
-if k == "Strawberry Dispenser" or k == "Honeyday Candles" then
-		n = "Red HQ Gate"
-	elseif k == "Blueberry Dispenser" then
-		n = "Blue HQ Gate"
+local m
+if j == "Strawberry Dispenser" or j == "Honeyday Candles" then
+		m = "Red HQ Gate"
+	elseif j == "Blueberry Dispenser" then
+		m = "Blue HQ Gate"
 	end
-	if n and not ag.IsGateOpen(n, l) then
+	if m and not ag.IsGateOpen(m, k) then
 		return false
 	end
 
 return true
 end
 
-const function k(l)
-for m in af.printer_eggs do
-		const n = m:gsub(" Egg", ""):gsub(" ", "")
-		const o = l.Eggs[n] or 0
+const function j(k)
+for l in af.printer_eggs do
+		const m = l:gsub(" Egg", ""):gsub(" ", "")
+		const n = k.Eggs[m] or 0
 
-if o > 0 then
-			return m
+if n > 0 then
+			return l
 		end
 	end
 	return nil
 end
 
-const function l(m, n, o)
-if not j(m, o) or m == "Glue Dispenser" and (o.Eggs.Gumdrops or 0) <= 0 then
+const function k(l, m, n)
+if not i(l, n) or l == "Glue Dispenser" and (n.Eggs.Gumdrops or 0) <= 0 then
 		return 30
 	end
 
-const p = workspace:GetServerTimeNow()
-	if m == "Sticker Printer" then
-		const q = o.SystemTimes.StickerPrinter
-		if q and p - q < 3600 then
-			return 3600 - (p - q)
+const o = workspace:GetServerTimeNow()
+	if l == "Sticker Printer" then
+		const p = n.SystemTimes.StickerPrinter
+		if p and o - p < 3600 then
+			return 3600 - (o - p)
 		end
 
-if not k(o) then
+if not j(n) then
 			return 30
 		end
 	else
-		local q = f[m]
-		local r = if not q then g[m] else nil
+		local p = e[l]
+		local q = if not p then f[l] else nil
 
-if not q and not r then
-			const s = n:FindFirstChild"Cooldown"
-const t = if not q then n:FindFirstChild"PlaytimeCooldown"else nil
+if not p and not q then
+			const r = m:FindFirstChild"Cooldown"
+const s = if not p then m:FindFirstChild"PlaytimeCooldown"else nil
 
-if s and s:IsA"NumberValue"then
-				const u = s.Value
-				q = u
-				f[m] = u
-			elseif t and t:IsA"NumberValue"then
-				const u = t.Value
-				r = u
-				g[m] = u
+if r and r:IsA"NumberValue"then
+				const t = r.Value
+				p = t
+				e[l] = t
+			elseif s and s:IsA"NumberValue"then
+				const t = s.Value
+				q = t
+				f[l] = t
 			else
 				return 300
 			end
 		end
 
-if not q and not r then
+if not p and not q then
 			return 300
 		end
 
-const s = o.ToyTimes[m]
-		if q and s and math.floor(p) - s < q then
-			return q - (math.floor(p) - s)
+const r = n.ToyTimes[l]
+		if p and r and math.floor(o) - r < p then
+			return p - (math.floor(o) - r)
 		end
 
-if r then
-			const t = ag.StatTools.GetTotalPlaytime(o, true)
-			if not t then
+if q then
+			const s = ag.StatTools.GetTotalPlaytime(n, true)
+			if not s then
 				return 30
 			end
 
-const u = o.ToyPlaytimes
-			const v = t - (u and u[m] or 0)
+const t = n.ToyPlaytimes
+			const u = s - (t and t[l] or 0)
 
-if v < r then
-				return r - v
+if u < q then
+				return q - u
 			end
 		end
 	end
 
-const q, r = ag.Button("Toys", true, b, n)
-	return if q and r ~= "Red" then 0 else 30
+const p, q = ag.Button("Toys", true, al, m)
+	return if p and q ~= "Red" then 0 else 30
 end
 
-const function m(n)
+const function l(m)
 
-const o = if n == "Snow Machine" then "Blue Flower Field"
-		elseif n == "Honeystorm" then "Clover Field"
+const n = if m == "Snow Machine" then "Blue Flower Field"
+		elseif m == "Honeystorm" then "Clover Field"
 		else nil
 
-if o then
-		ai.Set(o)
+if n then
+		ai.Set(n)
 	end
 
-const p= {
+const o= {
 		Loot = true,
-		Loot2 = n ~= "Snow Machine",
+		Loot2 = m ~= "Snow Machine",
 		IgnoreMask = true,
 		IgnoreMats = true,
 		IgnoreConvert = true,
@@ -23391,22 +23487,22 @@ const p= {
 		IgnoreStatus = true,
 	}
 
-if not o then
-		p.Origin = ad.Root.Position
-		p.Range = 25
+if not n then
+		o.Origin = ad.Root.Position
+		o.Range = 25
 
-p.IgnoreField = true
-		p.IgnoreFlower = true
-		p.IgnorePrio = true
-		p.IgnoreHeight = n ~= "Onett's Lid Art"
+o.IgnoreField = true
+		o.IgnoreFlower = true
+		o.IgnorePrio = true
+		o.IgnoreHeight = m ~= "Onett's Lid Art"
 	end
 
-const q = table.clone(ae)
-	const r = os.clock() + (if o then 35 else 5)
+const p = table.clone(ae)
+	const q = os.clock() + (if n then 35 else 5)
 
-while not ae.Cancelled and ad.Active and af.autofarm and os.clock() < r do
-		aj(p)
-		d:Wait()
+while not ae.Cancelled and ad.Active and af.autofarm and os.clock() < q do
+		aj(o)
+		c:Wait()
 	end
 
 if ae.Cancelled then
@@ -23415,122 +23511,122 @@ if ae.Cancelled then
 
 table.clear(ae)
 
-for s, t in q do
-		ae[s] = t
+for r, s in p do
+		ae[r] = s
 	end
 
 return true
 end
 
-const function n(o)
-	if o == "Stockings" then
+const function m(n)
+	if n == "Stockings" then
 		return
 	end
 
-const p = tick()
-	local q
+const o = tick()
+	local p
 
-e(function()
-		const r = debug.getupvalue(ag.CameraCutScenes, 3)
-		const s = if type(r) == "table" then r[1] else nil
+d(function()
+		const q = debug.getupvalue(ag.CameraCutScenes, 3)
+		const r = if type(q) == "table" then q[1] else nil
 
-if s and not s.Completed and s.StartTick >= p - 1 then
-			if o ~= "Beesmas Feast" or s.ShowDur == 0.41 then
-				q = s
+if r and not r.Completed and r.StartTick >= o - 1 then
+			if n ~= "Beesmas Feast" or r.ShowDur == 0.41 then
+				p = r
 				return false
 			end
 		end
 
 return not ae.Cancelled
-	end, if o == "Beesmas Feast" then 10 else 5)
+	end, if n == "Beesmas Feast" then 10 else 5)
 
-if q then
-		e(function()
-			return not ae.Cancelled and not q.Completed
+if p then
+		d(function()
+			return not ae.Cancelled and not p.Completed
 		end, 5)
 	end
 end
 
-const function o(p, q, r)
-const s = ad.Console
-s.Status(true, "Doing", p)
+const function n(o, p, q)
+const r = ad.Console
+r.Status(true, "Doing", o)
 
-if not ah.Move(q.Position, p, r, true) then
+if not ah.Move(p.Position, o, q, true) then
 		return false
 	end
 
-const t = ag.Cache()
-	const u = q.Instance
+const s = ag.Cache()
+	const t = p.Instance
 
-if l(p, u, t) > 0 then
+if k(o, t, s) > 0 then
 		return true
 	end
 
-if p == "Sticker Printer" then
-		const v = k(t)
-		const w = ag.StickerPrinterAnimator
+if o == "Sticker Printer" then
+		const u = j(s)
+		const v = ag.StickerPrinterAnimator
 
-if v and not w.IsAnimating then
-			s.Status(nil, "Doing", p, `({v})`)
-			ag.Event.StickerPrinterActivate(v)
+if u and not v.IsAnimating then
+			r.Status(nil, "Doing", o, `({u})`)
+			ag.Event.StickerPrinterActivate(u)
 
-e(function()
-				return not ae.Cancelled and not w.IsAnimating
+d(function()
+				return not ae.Cancelled and not v.IsAnimating
 			end, 5)
 		end
 
 return not ae.Cancelled
 	end
 
-const v = p == "Sprout Summoner" and af.sprouts_enabled
-	const w= {}
+const u = o == "Sprout Summoner" and af.sprouts_enabled
+	const v= {}
 
-if v then
-		for x in ac do
-			w[x] = true
+if u then
+		for w in ac do
+			v[w] = true
 		end
 	end
 
-s.Status(nil, "Doing", p)
-	ag.Button("Toys", false, b, u)
+r.Status(nil, "Doing", o)
+	ag.Button("Toys", false, al, t)
 
-const x = e(function()
+const w = d(function()
 		if ae.Cancelled then
 			return false
 		end
 local
-x, y =ag.Button("Toys", true, b, u)
-		return y ~= "Red"
+w, x =ag.Button("Toys", true, al, t)
+		return x ~= "Red"
 	end, 5)
 
 if ae.Cancelled then
 		return false
 	end
 
-if not x then
+if not w then
 
 return true
 	end
 
-if i[p] then
-		n(p)
-		return not ae.Cancelled and m(p)
-	elseif p == "Snow Machine" or p == "Honeystorm" then
-		return m(p)
-	elseif p:find("Memory Match", 1, true) then
-		e(function()
+if h[o] then
+		m(o)
+		return not ae.Cancelled and l(o)
+	elseif o == "Snow Machine" or o == "Honeystorm" then
+		return l(o)
+	elseif o:find("Memory Match", 1, true) then
+		d(function()
 			return not ae.Cancelled
 		end, 2)
 
 return false
-	elseif v then
-		const y = e(function()
+	elseif u then
+		const x = d(function()
 			if ae.Cancelled then
 				return false
 			end
 
-for y in ac do
-				if not w[y] then
+for x in ac do
+				if not v[x] then
 					return false
 				end
 			end
@@ -23538,15 +23634,15 @@ for y in ac do
 return true
 		end, 2)
 
-return y and not ae.Cancelled
+return x and not ae.Cancelled
 	end
 
 return true
 end
 
 return {
-	DoToy = o,
-	GetCooldown = l,
+	DoToy = n,
+	GetCooldown = k,
 }
 end a.bJ=function()local ab=a.cache.bJ if not ab then ab={c=aa()}a.cache.bJ=ab end return ab.c end end do local function aa()a.b()
 
@@ -23563,10 +23659,10 @@ const ai = a.a8()
 const aj = a.d()
 const ak = a.bJ()
 
-local b, c = 0, 0
-local d
+local al, b = 0, 0
+local c
 
-const e= {
+const d= {
 	["Wealth Clock"] = "wealth_clock",
 	Honeystorm = "honeystorm",
 	["Sprout Summoner"] = "sprout_summoner",
@@ -23599,162 +23695,162 @@ const e= {
 
 }
 
-const f = {
-	["Wealth Clock"] = e["Wealth Clock"],
+const e = {
+	["Wealth Clock"] = d["Wealth Clock"],
 }
 
-const function g(h, i)
-const j = {}
-	local k = 300
-	const l = if i then f else e
+const function f(g, h)
+const i = {}
+	local j = 300
+	const k = if h then e else d
 
-for m, n in l do
-		if not ae.Values[n] then
+for l, m in k do
+		if not ae.Values[m] then
 			continue
 		end
 
-const o = workspace.Toys:FindFirstChild(m)
-		const p = if o then o:FindFirstChild"Platform"else nil
-		const q = if p and p:IsA"BasePart"then p else nil
+const n = workspace.Toys:FindFirstChild(l)
+		const o = if n then n:FindFirstChild"Platform"else nil
+		const p = if o and o:IsA"BasePart"then o else nil
 
-if o and q then
-			const r = ak.GetCooldown(m, o, h)
-			if r > 0 then
-				k = math.min(k, r)
+if n and p then
+			const q = ak.GetCooldown(l, n, g)
+			if q > 0 then
+				j = math.min(j, q)
 			else
-				j[m] = {
-					Instance = o,
-					Position = q.Position,
+				i[l] = {
+					Instance = n,
+					Position = p.Position,
 				}
 			end
 		end
 	end
 
-return j, k
+return i, j
 end
 
-const function h(i)
-const j = ad.Root.Position
-	local k
-local l = math.huge
+const function g(h)
+const i = ad.Root.Position
+	local j
+local k = math.huge
 
-for m, n in i do
-		const o = m == "Glue Dispenser"
-		const p = o and (j - n.Position).Magnitude > 500
+for l, m in h do
+		const n = l == "Glue Dispenser"
+		const o = n and (i - m.Position).Magnitude > 500
 
-if p and not d then
-			const q = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
-const r = if q then q:FindFirstChild"Platform"else nil
+if o and not c then
+			const p = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
+const q = if p then p:FindFirstChild"Platform"else nil
 
-if r and r:IsA"BasePart"then
-				d = r
+if q and q:IsA"BasePart"then
+				c = q
 			else
 				continue
 			end
 		end
 
-const q = if p and d then assert(d).Position else n.Position
-		const r = (j - q).Magnitude
+const p = if o and c then assert(c).Position else m.Position
+		const q = (i - p).Magnitude
 
-local s
-local t = r
+local r
+local s = q
 
-if r > 9 and not (o and q == n.Position) then
-			s = ah(j, q, af.cannon)
+if q > 9 and not (n and p == m.Position) then
+			r = ah(i, p, af.cannon)
 
-if not s then
-				i[m] = nil
+if not r then
+				h[l] = nil
 				continue
 			end
 
-t = 0
-			local u = j
+s = 0
+			local t = i
 
-for v, w in s do
-				t += (w.Position - u).Magnitude
-				u = w.Position
+for u, v in r do
+				s += (v.Position - t).Magnitude
+				t = v.Position
 			end
 		end
 
-if m == "Night Memory Match" then
+if l == "Night Memory Match" then
 			return {
-				Name = m,
-				Waypoints = s,
+				Name = l,
+				Waypoints = r,
 			}
 		end
 
-if t < l then
-			const u= {
-				Name = m,
-				Waypoints = if o then nil else s,
+if s < k then
+			const t= {
+				Name = l,
+				Waypoints = if n then nil else r,
 			}
 
-l = t
-			k = u
+k = s
+			j = t
 		end
 	end
 
-return k
+return j
 end
 
-ac.Add("toys", function(i, j)
-	const k = i.NoInterrupt == true or j == true
-	const l = if k then c else b
+ac.Add("toys", function(h, i)
+	const j = h.NoInterrupt == true or i == true
+	const k = if j then b else al
 
-if os.clock() < l then
+if os.clock() < k then
 		return true
 	end
 
-const m = aj.Cache()
-	const n, o = g(m, k)
+const l = aj.Cache()
+	const m, n = f(l, j)
 
-while next(n) and not i.Cancelled do
-		const p = (ad.Root.Position - ai.GummyBearShop).Magnitude < 500
-		if p and not n["Glue Dispenser"] and not ag.GummyLeave() then
+while next(m) and not h.Cancelled do
+		const o = (ad.Root.Position - ai.GummyBearShop).Magnitude < 500
+		if o and not m["Glue Dispenser"] and not ag.GummyLeave() then
 			return false
 		end
 
-const q= if p and n["Glue Dispenser"]
+const p= if o and m["Glue Dispenser"]
 			then { Name = "Glue Dispenser" }
-			else h(n)
+			else g(m)
 
-if not q then
+if not p then
 			break
 		end
 
-const r = n[q.Name]
-		const s = q.Name
-		n[s] = nil
+const q = m[p.Name]
+		const r = p.Name
+		m[r] = nil
 
-if not ak.DoToy(s, r, q.Waypoints) then
+if not ak.DoToy(r, q, p.Waypoints) then
 			return false
 		end
 	end
 
-if i.Cancelled then
+if h.Cancelled then
 		return false
 	end
 
-if k then
-		c = os.clock() + o
+if j then
+		b = os.clock() + n
 	else
-		b = os.clock() + o
+		al = os.clock() + n
 	end
 
 return true
 end, nil, { "Passive" })
 
-const function i()
-	b, c = 0, 0
+const function h()
+	al, b = 0, 0
 	ac.Cancel("toys", af.toys_enabled, ad.Task1, "Cancelled", true)
 end
 
-i()
-ae.OnChange("toys_enabled", i)
-ae.OnChange("printer_eggs", i)
+h()
+ae.OnChange("toys_enabled", h)
+ae.OnChange("printer_eggs", h)
 
-for j, k in e do
-	ae.OnChange(k, i)
+for i, j in d do
+	ae.OnChange(j, h)
 end
 
 return nil
@@ -23778,150 +23874,150 @@ Werewolf=true,
 }
 
 const function aj(ak)
-local b, c
+local al, b
 
 if ak == "Blue" then
-		b, c = ab.quest_best_blue_field, ag.ListBlue()
+		al, b = ab.quest_best_blue_field, ag.ListBlue()
 	elseif ak == "Red" then
-		b, c = ab.quest_best_red_field, ag.ListRed()
+		al, b = ab.quest_best_red_field, ag.ListRed()
 	elseif ak == "White" then
-		b, c = ab.quest_best_white_field, ag.ListWhite()
+		al, b = ab.quest_best_white_field, ag.ListWhite()
 	else
 		return nil
 	end
 
-if b and b ~= "Auto" then
-		return b
+if al and al ~= "Auto" then
+		return al
 	end
 
-return c[#c]
+return b[#b]
 end
 
-const function ak(b)
-if b.Zone then
-		if b.Zone == "Ant Field" then
+const function ak(al)
+if al.Zone then
+		if al.Zone == "Ant Field" then
 			return nil, "Ant Challenge"
 		end
-		return if ag.FieldNames[b.Zone] then b.Zone else nil, `field not unlocked: {b.Zone}`
+		return if ag.FieldNames[al.Zone] then al.Zone else nil, `field not unlocked: {al.Zone}`
 	end
 
-if b.Color then
-		return aj(b.Color), `no field for color {b.Color}`
+if al.Color then
+		return aj(al.Color), `no field for color {al.Color}`
 	end
 
 return ab.field, "no farming field selected"
 end
 
-const function b(c, d)
-const e = tostring(c.Type)
-	const f = c.Tag
-	const g= { kind = "manual", quest = d, task = e }
+const function al(b, c)
+const d = tostring(b.Type)
+	const e = b.Tag
+	const f= { kind = "manual", quest = c, task = d }
 
-if e == "Collect Pollen" or e == "Collect Goo" then
-		const h = e == "Collect Goo"
-		if h and not ab.quest_goo or not h and not ab.quest_pollen then
-			g.reason = "disabled in Quest Settings"
-		elseif f and not h then
-			g.reason = `needs {tostring(f)}`
+if d == "Collect Pollen" or d == "Collect Goo" then
+		const g = d == "Collect Goo"
+		if g and not ab.quest_goo or not g and not ab.quest_pollen then
+			f.reason = "disabled in Quest Settings"
+		elseif e and not g then
+			f.reason = `needs {tostring(e)}`
 		else
-			const i, j = ak(c)
-			if i then
-				g.kind, g.field, g.goo = "field", i, h
-			else
-				g.reason = j
-			end
-		end
-	elseif e == "Collect Tokens" then
-		if type(f) == "string" and (string.find(f, "Planter", 1, true) or string.find(f, "Duped", 1, true)) then
-			g.reason = `special tokens: {f}`
-		else
-			const h, i = ak(c)
+			const h, i = ak(b)
 			if h then
-				g.kind, g.field = "field", h
-				g.item = if f == "Gumdrops" and ab.quest_items then "Gumdrops" else nil
+				f.kind, f.field, f.goo = "field", h, g
 			else
-				g.reason = i
+				f.reason = i
 			end
 		end
-	elseif e == "Defeat Monsters" then
-		const h = tostring(c.MonsterType)
+	elseif d == "Collect Tokens" then
+		if type(e) == "string" and (string.find(e, "Planter", 1, true) or string.find(e, "Duped", 1, true)) then
+			f.reason = `special tokens: {e}`
+		else
+			const g, h = ak(b)
+			if g then
+				f.kind, f.field = "field", g
+				f.item = if e == "Gumdrops" and ab.quest_items then "Gumdrops" else nil
+			else
+				f.reason = h
+			end
+		end
+	elseif d == "Defeat Monsters" then
+		const g = tostring(b.MonsterType)
 		if not ab.quest_mobs then
-			g.reason = "Farm Mobs is off"
-		elseif ai[h] or h == "Monster" then
-			g.kind, g.monster = "mob", h
+			f.reason = "Farm Mobs is off"
+		elseif ai[g] or g == "Monster" then
+			f.kind, f.monster = "mob", g
 		else
-			g.reason = `boss or special mob: {h}`
+			f.reason = `boss or special mob: {g}`
 		end
-	elseif e == "Use Items" or e == "Use Gumdrops" or e == "Use Gumdrops Or Gummy Bee" then
-		const h = if e == "Use Items" then tostring(c.Item) else "Gumdrops"
+	elseif d == "Use Items" or d == "Use Gumdrops" or d == "Use Gumdrops Or Gummy Bee" then
+		const g = if d == "Use Items" then tostring(b.Item) else "Gumdrops"
 		if not ab.quest_items then
-			g.reason = "Use Items is off"
-		elseif h == "RoyalJelly" then
-			g.reason = "Royal Jelly is never used automatically"
+			f.reason = "Use Items is off"
+		elseif g == "RoyalJelly" then
+			f.reason = "Royal Jelly is never used automatically"
 		else
-			g.kind, g.item, g.field = "item", h, c.Zone or ab.field
+			f.kind, f.item, f.field = "item", g, b.Zone or ab.field
 		end
-	elseif e == "Use Toy" then
-		if ab.quest_toys and type(c.Toy) == "string" then
-			g.kind, g.toy = "toy", c.Toy
+	elseif d == "Use Toy" then
+		if ab.quest_toys and type(b.Toy) == "string" then
+			f.kind, f.toy = "toy", b.Toy
 		else
-			g.reason = "Use Toys is off"
+			f.reason = "Use Toys is off"
 		end
 	else
-		g.reason = "not automated yet"
-	end
-
-return g
-end
-
-const function c(d)
-if not d.NPC or d.Hidden then
-		return false
-	end
-
-if d.Theme == "Xmas" and not ab.quest_xmas then
-		return false
-	end
-
-return ab.quest_claim[d.NPC] or ah.NpcEnabled(d.NPC, d.Repeatable) and true or false
-end
-
-const function d(e)
-const f= {}
-
-for g, h in e.Quests.Active do
-		const i = (af.QuestData )[h.Name]
-		if not i or not c(i) then
-			continue
-		end
-
-const j, k = pcall(function()
-			local j = i.Tasks
-			const k = (af.QuestProgress(j, e, h.StartValues, h.Name) )
-if type(j) == "function" then
-				j = ae(j, ad.Quests, e)
-			end
-
-for l, m in k do
-				if m[1] < 1 and j[l] then
-					table.insert(f, b(j[l], h.Name))
-				end
-			end
-		end)
-
-if not j then
-			table.insert(
-				f,
-				{ kind = "manual", quest = h.Name, task = "?", reason = tostring(k) }
-)
-		end
+		f.reason = "not automated yet"
 	end
 
 return f
 end
 
+const function b(c)
+if not c.NPC or c.Hidden then
+		return false
+	end
+
+if c.Theme == "Xmas" and not ab.quest_xmas then
+		return false
+	end
+
+return ab.quest_claim[c.NPC] or ah.NpcEnabled(c.NPC, c.Repeatable) and true or false
+end
+
+const function c(d)
+const e= {}
+
+for f, g in d.Quests.Active do
+		const h = (af.QuestData )[g.Name]
+		if not h or not b(h) then
+			continue
+		end
+
+const i, j = pcall(function()
+			local i = h.Tasks
+			const j = (af.QuestProgress(i, d, g.StartValues, g.Name) )
+if type(i) == "function" then
+				i = ae(i, ad.Quests, d)
+			end
+
+for k, l in j do
+				if l[1] < 1 and i[k] then
+					table.insert(e, al(i[k], g.Name))
+				end
+			end
+		end)
+
+if not i then
+			table.insert(
+				e,
+				{ kind = "manual", quest = g.Name, task = "?", reason = tostring(j) }
+)
+		end
+	end
+
+return e
+end
+
 return {
-	Collect = d,
+	Collect = c,
 	RegularMobs = ai,
 }
 end a.bL=function()local ab=a.cache.bL if not ab then ab={c=aa()}a.cache.bL=ab end return ab.c end end do local function aa()
@@ -23937,114 +24033,114 @@ const ah = a.d()
 const ai = a.bq()
 const aj = a.bp().Pathfind
 const ak = a.i()
-const b = a.bG().Farm
+const al = a.bG().Farm
 
-const c = a.x()
-const d = a.bL()
-const e = a.L()
-const f = a.bJ()
-const g = ak.Find
+const b = a.x()
+const c = a.bL()
+const d = a.L()
+const e = a.bJ()
+const f = ak.Find
 
-local h = ""
+local g = ""
+const h= {}
 const i= {}
-const j= {}
 
-const function k(l)
-	if l == h then
+const function j(k)
+	if k == g then
 		return
 	end
-	h = l
+	g = k
 
-const m = ac.Console
-	if m then
-		m.Log("Quests:", l)
+const l = ac.Console
+	if l then
+		l.Log("Quests:", k)
 	end
 end
 
-const function l(m, n)
-return ae.quest_claim[m] or c.NpcEnabled(m, n) and true or false
+const function k(l, m)
+return ae.quest_claim[l] or b.NpcEnabled(l, m) and true or false
 end
 
-const function m(n)
-const o = workspace:FindFirstChild"NPCs"
-const p = if o then o:FindFirstChild(n) else nil
-	const q = if p then p:FindFirstChild"Platform"else nil
+const function l(m)
+const n = workspace:FindFirstChild"NPCs"
+const o = if n then n:FindFirstChild(m) else nil
+	const p = if o then o:FindFirstChild"Platform"else nil
 
-if not q then
+if not p then
 		return nil
 	end
 
-if q:IsA"BasePart"then
-		return q.Position + Vector3.new(0, 3, 0)
-	elseif q:IsA"Model"then
-		return q:GetPivot().Position + Vector3.new(0, 3, 0)
+if p:IsA"BasePart"then
+		return p.Position + Vector3.new(0, 3, 0)
+	elseif p:IsA"Model"then
+		return p:GetPivot().Position + Vector3.new(0, 3, 0)
 	end
 
 return nil
 end
 
-const function n(o, p, q)
-const r = (ah.QuestProgress(p.Tasks, q, o.StartValues, o.Name) )
-if not r or not next(r) then
+const function m(n, o, p)
+const q = (ah.QuestProgress(o.Tasks, p, n.StartValues, n.Name) )
+if not q or not next(q) then
 		return false
 	end
 
-for s, t in r do
-		if t[1] < 1 then
+for r, s in q do
+		if s[1] < 1 then
 			return false
 		end
 	end
 	return true
 end
 
-const function o(p, q, r)
-j[p] = os.clock() + 60
+const function n(o, p, q)
+i[o] = os.clock() + 60
 
-const s = m(p)
-	if not s then
-		k(`NPC not found: {p}`)
+const r = l(o)
+	if not r then
+		j(`NPC not found: {o}`)
 		return false
 	end
 
-const t = ac.Console
-	if t then
-		t.Status(nil, q, p)
+const s = ac.Console
+	if s then
+		s.Status(nil, p, o)
 	end
 
-if not ai.GummyLeave() or not aj(s, p) then
-		k(`could not walk to {p}`)
+if not ai.GummyLeave() or not aj(r, o) then
+		j(`could not walk to {o}`)
 		return false
 	end
 
-if ad.Cancelled or (ac.Root.Position - s).Magnitude > 15 then
-		k(`did not reach {p}`)
+if ad.Cancelled or (ac.Root.Position - r).Magnitude > 15 then
+		j(`did not reach {o}`)
 		return false
 	end
 
 task.wait(0.5)
-	r()
+	q()
 	task.wait(1.5)
 	return true
 end
 
-const function p(q)
-for r, s in e.Actives(q) do
-		const t = (ah.QuestData )[s.Name]
-		const u = if t then t.NPC else nil
+const function o(p)
+for q, r in d.Actives(p) do
+		const s = (ah.QuestData )[r.Name]
+		const t = if s then s.NPC else nil
 
 if
-			u
-			and not t.Hidden
-			and l(u, t.Repeatable)
-			and m(u)
-			and os.clock() >= (j[u] or 0)
-			and n(s, t, q)
+			t
+			and not s.Hidden
+			and k(t, s.Repeatable)
+			and l(t)
+			and os.clock() >= (i[t] or 0)
+			and m(r, s, p)
 		then
-			o(u, "Turning in quest to", function()
-				if t.Pool then
-					ah.Event.CompleteQuestFromPool(t.Pool)
+			n(t, "Turning in quest to", function()
+				if s.Pool then
+					ah.Event.CompleteQuestFromPool(s.Pool)
 				else
-					ah.Event.CompleteQuest(s.Name)
+					ah.Event.CompleteQuest(r.Name)
 				end
 			end)
 			return true
@@ -24054,46 +24150,46 @@ if
 return false
 end
 
-const function q(r, s)
-for t, u in r.Quests.Active do
-		const v = (ah.QuestData )[u.Name]
-		if v and v.NPC == s then
+const function p(q, r)
+for s, t in q.Quests.Active do
+		const u = (ah.QuestData )[t.Name]
+		if u and u.NPC == r then
 			return true
 		end
 	end
 	return false
 end
 
-const function r(s)
-for t, u in ah.NPCData do
-		if os.clock() < (j[t] or 0) or not m(t) or q(s, t) then
+const function q(r)
+for s, t in ah.NPCData do
+		if os.clock() < (i[s] or 0) or not l(s) or p(r, s) then
 			continue
 		end
 
-const v = s.NPCs[t]
-		local w = if v then v.Event else 1
-		local x = u.Events[w]
+const u = r.NPCs[s]
+		local v = if u then u.Event else 1
+		local w = t.Events[v]
 
-while x and x.Quest and table.find(s.Quests.Completed, x.Quest) do
-			w += 1
-			x = u.Events[w]
+while w and w.Quest and table.find(r.Quests.Completed, w.Quest) do
+			v += 1
+			w = t.Events[v]
 		end
 
-if not x or not (x.Quest or x.QuestPool) or not l(t, x.QuestPool ~= nil) then
+if not w or not (w.Quest or w.QuestPool) or not k(s, w.QuestPool ~= nil) then
 			continue
 		end
 
-const y = o(t, "Taking quest from", function()
-			if x.QuestPool then
-				ah.Event.GiveQuestFromPool(x.QuestPool)
+const x = n(s, "Taking quest from", function()
+			if w.QuestPool then
+				ah.Event.GiveQuestFromPool(w.QuestPool)
 			else
-				ah.Event.GiveQuest(x.Quest)
+				ah.Event.GiveQuest(w.Quest)
 			end
 		end)
 
-if y and not q((ah.Cache() ), t) then
-			j[t] = os.clock() + 600
-			k(`{t} gave no quest, retry in 10 minutes`)
+if x and not p((ah.Cache() ), s) then
+			i[s] = os.clock() + 600
+			j(`{s} gave no quest, retry in 10 minutes`)
 		end
 		return true
 	end
@@ -24101,7 +24197,7 @@ if y and not q((ah.Cache() ), t) then
 return false
 end
 
-const function s()
+const function r()
 return not ad.Cancelled
 		and ae.quest_enabled
 		and ae.autofarm
@@ -24109,142 +24205,142 @@ return not ad.Cancelled
 		and ac.Humanoid.Health > 0
 end
 
-const function t(...)
-	const u = ac.Console
-	if u then
-		u.Status(nil, ...)
+const function s(...)
+	const t = ac.Console
+	if t then
+		t.Status(nil, ...)
 	end
 end
 
-const function u(v, w, x)
-	ak.Set(v, true)
-	const y = os.clock()
+const function t(u, v, w)
+	ak.Set(u, true)
+	const x = os.clock()
 
-while s() and os.clock() - y < w do
-		b()
-		if x and g(ac.Root.Position) == v then
-			x()
+while r() and os.clock() - x < v do
+		al()
+		if w and f(ac.Root.Position) == u then
+			w()
 		end
 		ag.Heartbeat:Wait()
 	end
 end
 
-local v
+local u
+const v= {}
 const w= {}
-const x= {}
 
-const function y(z)
-if v == nil then
-		const A, B = pcall(require, af.ReplicatedStorage.PlayerActives)
-		v = if A then B else false
+const function x(y)
+if u == nil then
+		const z, A = pcall(require, af.ReplicatedStorage.PlayerActives)
+		u = if z then A else false
 	end
 
-if not v then
+if not u then
 		return nil
 	end
 
-const A = string.gsub(z, "(%l)(%u)", "%1 %2")
-	for B, C in { z, A } do
-		if v.Get(C) then
-			return C
+const z = string.gsub(y, "(%l)(%u)", "%1 %2")
+	for A, B in { y, z } do
+		if u.Get(B) then
+			return B
 		end
 	end
 	return nil
 end
 
-const function z(A)
-return ((ah.Cache() )).Eggs[A] or 0
+const function y(z)
+return ((ah.Cache() )).Eggs[z] or 0
 end
 
-const function A(B)
-	if x[B] or os.clock() - (w[B] or 0) < 10 then
+const function z(A)
+	if w[A] or os.clock() - (v[A] or 0) < 10 then
 		return
 	end
 
-const C = y(B)
-	const D = z(B)
-	if not C or D <= 0 then
-		k(`cannot use {B}: {if C then "none left" else "unknown item"}`)
+const B = x(A)
+	const C = y(A)
+	if not B or C <= 0 then
+		j(`cannot use {A}: {if B then "none left" else "unknown item"}`)
 		return
 	end
 
-w[B] = os.clock()
-	ah.Event.PlayerActivesCommand{ Name = C }
+v[A] = os.clock()
+	ah.Event.PlayerActivesCommand{ Name = B }
 
 task.delay(3, function()
 
-if z(B) >= D then
-			x[B] = true
-			k(`{C} was not consumed, not trying again`)
+if y(A) >= C then
+			w[A] = true
+			j(`{B} was not consumed, not trying again`)
 		end
 	end)
 end
 
-const B= {}
+const A= {}
 
-const function C(D)
-const E = workspace:FindFirstChild"MonsterSpawners"
-if not E then
+const function B(C)
+const D = workspace:FindFirstChild"MonsterSpawners"
+if not D then
 		return nil
 	end
 
-local G ,F= math.huge
-	for H, I in E:GetChildren() do
-		const J = I:FindFirstChild"MonsterType"
-if not I:IsA"BasePart"or not J or not J:IsA"StringValue"then
+local F ,E= math.huge
+	for G, H in D:GetChildren() do
+		const I = H:FindFirstChild"MonsterType"
+if not H:IsA"BasePart"or not I or not I:IsA"StringValue"then
 			continue
 		end
 
-const K = J.Value == D or D == "Monster" and d.RegularMobs[J.Value]
-		if not K or os.clock() < (B[I] or 0) or not ah.IsMobReady(I.Name) then
+const J = I.Value == C or C == "Monster" and c.RegularMobs[I.Value]
+		if not J or os.clock() < (A[H] or 0) or not ah.IsMobReady(H.Name) then
 			continue
 		end
 
-const L = (I.Position - ac.Root.Position).Magnitude
-		if L < G then
-			F, G = I, L
+const K = (H.Position - ac.Root.Position).Magnitude
+		if K < F then
+			E, F = H, K
 		end
 	end
-	return F
+	return E
 end
 
-const function D(E, F)
-t("Quest, killing", F)
-	B[E] = os.clock() + 30
+const function C(D, E)
+s("Quest, killing", E)
+	A[D] = os.clock() + 30
 
-if not ai.GummyLeave() or not aj(E.Position, E.Name) then
-		B[E] = os.clock() + 300
+if not ai.GummyLeave() or not aj(D.Position, D.Name) then
+		A[D] = os.clock() + 300
 		return false
 	end
 
-const G = ac.Humanoid
-	const H = os.clock()
-	local I = 0
+const F = ac.Humanoid
+	const G = os.clock()
+	local H = 0
 
-while s() and os.clock() - H < 30 do
-		if not ah.IsMobReady(E.Name) then
+while r() and os.clock() - G < 30 do
+		if not ah.IsMobReady(D.Name) then
 			break
 		end
 
-I += 0.9
-		G:MoveTo(E.Position + Vector3.new(math.cos(I) * 8, 0, math.sin(I) * 8))
-		G.Jump = true
+H += 0.9
+		F:MoveTo(D.Position + Vector3.new(math.cos(H) * 8, 0, math.sin(H) * 8))
+		F.Jump = true
 		task.wait(0.5)
 	end
 
-if not s() then
+if not r() then
 		return false
 	end
 
-if ah.IsMobReady(E.Name) then
-		B[E] = os.clock() + 300
-		k(`could not kill {F} at {E.Name}, skipping it for 5 minutes`)
+if ah.IsMobReady(D.Name) then
+		A[D] = os.clock() + 300
+		j(`could not kill {E} at {D.Name}, skipping it for 5 minutes`)
 		return false
 	end
 
-const J= {
+const I= {
 		Loot = true,
-		Origin = E.Position,
+		Origin = D.Position,
 		Range = 30,
 		IgnoreField = true,
 		IgnoreFlower = true,
@@ -24257,76 +24353,76 @@ const J= {
 		IgnoreStatus = true,
 	}
 
-const K = os.clock()
-	while s() and os.clock() - K < 6 do
-		b(J)
+const J = os.clock()
+	while r() and os.clock() - J < 6 do
+		al(I)
 		ag.Heartbeat:Wait()
 	end
 	return true
 end
 
-const function E(F)
-const G = workspace:FindFirstChild"Toys"
-const H = if G then G:FindFirstChild(F) else nil
-	const I = if H then H:FindFirstChild"Platform"else nil
+const function D(E)
+const F = workspace:FindFirstChild"Toys"
+const G = if F then F:FindFirstChild(E) else nil
+	const H = if G then G:FindFirstChild"Platform"else nil
 
-if not H or not I or not I:IsA"BasePart"then
-		k(`toy not found: {F}`)
+if not G or not H or not H:IsA"BasePart"then
+		j(`toy not found: {E}`)
 		return false
 	end
 
-if f.GetCooldown(F, H, ah.Cache()) > 0 then
+if e.GetCooldown(E, G, ah.Cache()) > 0 then
 		return false
 	end
 
-f.DoToy(F, { Instance = H, Position = I.Position })
+e.DoToy(E, { Instance = G, Position = H.Position })
 	return true
 end
 
-const function F(G)
-for H, I in G do
-		if I.kind == "manual" then
-			const J = `{I.quest}:{I.task}`
-			if not i[J] then
-				i[J] = true
-				k(`skipped "{I.quest}" ({I.task}): {I.reason}`)
+const function E(F)
+for G, H in F do
+		if H.kind == "manual" then
+			const I = `{H.quest}:{H.task}`
+			if not h[I] then
+				h[I] = true
+				j(`skipped "{H.quest}" ({H.task}): {H.reason}`)
 			end
 		end
 	end
 
-for H, I in G do
-		if I.kind == "mob" then
-			const J = C(I.monster)
-			if J then
-				D(J, I.monster)
+for G, H in F do
+		if H.kind == "mob" then
+			const I = B(H.monster)
+			if I then
+				C(I, H.monster)
 				return true
 			end
-		elseif I.kind == "toy" and E(I.toy) then
+		elseif H.kind == "toy" and D(H.toy) then
 			return true
 		end
 	end
 
-for H, I in G do
-		if I.kind == "field" then
-			const J = I.goo and ae.quest_goo_method == "Gumdrops"
-			const K = I.item or if J then "Gumdrops" else nil
+for G, H in F do
+		if H.kind == "field" then
+			const I = H.goo and ae.quest_goo_method == "Gumdrops"
+			const J = H.item or if I then "Gumdrops" else nil
 
-k(`{I.task} for "{I.quest}" in {I.field}`)
-			t("Quest", I.quest, "in", I.field)
-			u(I.field, 10, if K
+j(`{H.task} for "{H.quest}" in {H.field}`)
+			s("Quest", H.quest, "in", H.field)
+			t(H.field, 10, if J
 				then function()
-					A(K)
+					z(J)
 				end
 				else nil)
 			return true
 		end
 	end
 
-for H, I in G do
-		if I.kind == "item" and z(I.item) > 0 and not x[I.item] then
-			t("Quest, using", I.item)
-			u(I.field, 10, function()
-				A(I.item)
+for G, H in F do
+		if H.kind == "item" and y(H.item) > 0 and not w[H.item] then
+			s("Quest, using", H.item)
+			t(H.field, 10, function()
+				z(H.item)
 			end)
 			return true
 		end
@@ -24340,30 +24436,30 @@ ab.Add("quests", function()
 		return true
 	end
 
-const G = (ah.Cache() )
-if p(G) or r(G) then
+const F = (ah.Cache() )
+if o(F) or q(F) then
 		return false
 	end
 
-const H = d.Collect(G)
-	if e.IsCustom() then
-		const I= {}
-		for J, K in H do
-			I[K.quest] = I[K.quest] or {}
-			table.insert(I[K.quest], K)
+const G = c.Collect(F)
+	if d.IsCustom() then
+		const H= {}
+		for I, J in G do
+			H[J.quest] = H[J.quest] or {}
+			table.insert(H[J.quest], J)
 		end
 
-for J, K in e.Actives(G) do
-			const L = I[K.Name]
-			if L and F(L) then
+for I, J in d.Actives(F) do
+			const K = H[J.Name]
+			if K and E(K) then
 				return false
 			end
 		end
-	elseif F(H) then
+	elseif E(G) then
 		return false
 	end
 
-k(`nothing to do now, active quests: {#G.Quests.Active}, unfinished objectives: {#H}`)
+j(`nothing to do now, active quests: {#F.Quests.Active}, unfinished objectives: {#G}`)
 	return true
 end)
 
@@ -24415,7 +24511,7 @@ Gummyballer=ag.GummyBearShop,
 
 local aj
 
-const function ak(b, c)
+const function ak(al, b)
 if aj then
 		if os.clock() < aj then
 			return true
@@ -24424,35 +24520,35 @@ if aj then
 aj = nil
 	end
 
-const d = ai[b]
-	local e
+const c = ai[al]
+	local d
+
+if not c then
+		return true
+	end
+
+const e = af.Cache()
+	const f = string.find(al, "Mask") ~= nil
+	const g = if f then e.Accessories else e.Collectors
+
+for h, i in g do
+		if i == al then
+			d = true
+			break
+		end
+	end
 
 if not d then
 		return true
 	end
 
-const f = af.Cache()
-	const g = string.find(b, "Mask") ~= nil
-	const h = if g then f.Accessories else f.Collectors
-
-for i, j in h do
-		if j == b then
-			e = true
-			break
-		end
+if not b then
+		const h = ad.Console
+h.Status(nil, "Equiping", al)
 	end
 
-if not e then
-		return true
-	end
-
-if not c then
-		const i = ad.Console
-i.Status(nil, "Equiping", b)
-	end
-
-for i = 1, 4 do
-		if ah(ai[b], b) then
+for h = 1, 4 do
+		if ah(ai[al], al) then
 			task.wait(0.25)
 			break
 		end
@@ -24461,23 +24557,23 @@ if ae.Cancelled or ae.Cancelled2 then
 			return false
 		end
 
-if i == 4 then
+if h == 4 then
 			aj = os.clock() + 60
 			return true
 		end
 	end
 
-const i= {
-		Type = b,
-		Category = if g then "Accessory" else "Collector",
+const h= {
+		Type = al,
+		Category = if f then "Accessory" else "Collector",
 	}
 
-if af.Event.ItemPackageEvent("Equip", i) then
+if af.Event.ItemPackageEvent("Equip", h) then
 		task.wait(0.25)
 		return true
 	else
-		const j = ad.Console
-j.Error("Failed to equip", b)
+		const i = ad.Console
+i.Error("Failed to equip", al)
 
 aj = os.clock() + 60
 		return true
@@ -24503,62 +24599,62 @@ const ai = a.i().Find
 const aj = a.bO().Equip
 const ak = a.bq().Move
 
-const b = a.f()
-const c = b.Context
+const al = a.f()
+const b = al.Context
 
-const d = a.a()
-const e = d.WaitWhile
-const f = d.RunService
-const g = d.LocalPlayer
+const c = a.a()
+const d = c.WaitWhile
+const e = c.RunService
+const f = c.LocalPlayer
 
-local h const function i()
-const j = g.CoreStats.Pollen.Value
-	const k = g.CoreStats.Capacity.Value
-	const l = j / k * 100
+local g const function h()
+const i = f.CoreStats.Pollen.Value
+	const j = f.CoreStats.Capacity.Value
+	const k = i / j * 100
 
 if ad.convert_wait then
-		const m = ad.convert_honey_at
+		const l = ad.convert_honey_at
 
-if not h and l >= math.min(m, 95) then
-			h = os.clock()
-		elseif l < m then
-			h = nil
+if not g and k >= math.min(l, 95) then
+			g = os.clock()
+		elseif k < l then
+			g = nil
 		end
 	end
 
-return l
+return k
 end
 
-const function j()
-	b.Humanoid.Health = 0
-	g.CharacterAdded:Wait()
+const function i()
+	al.Humanoid.Health = 0
+	f.CharacterAdded:Wait()
 	task.wait(1)
 end
 
-const function k(l)
-const m = g.SpawnPos.Value.Position
-	const n = b.Root
+const function j(k)
+const l = f.SpawnPos.Value.Position
+	const m = al.Root
 
-const o = workspace:GetServerTimeNow()
-	const p = l.Whirligig
+const n = workspace:GetServerTimeNow()
+	const o = k.Whirligig
 
-if (not p or o - p > 180) and (m - n.Position).Magnitude > 9 then
+if (not o or n - o > 180) and (l - m.Position).Magnitude > 9 then
 		ae.Event.PlayerActivesCommand{
 			Name = "Whirligig",
 		}
 
-const function q()
-			if c.Cancelled or c.Cancelled2 then
+const function p()
+			if b.Cancelled or b.Cancelled2 then
 				return false
 			end
 
-const r = m.X - n.Position.X
-			const s = m.Z - n.Position.Z
-			const t = r * r + s * s
-			return t >= 81
+const q = l.X - m.Position.X
+			const r = l.Z - m.Position.Z
+			const s = q * q + r * r
+			return s >= 81
 		end
 
-if not e(q, 4) or c.Cancelled or c.Cancelled2 then
+if not d(p, 4) or b.Cancelled or b.Cancelled2 then
 			return false
 		end
 	end
@@ -24566,51 +24662,51 @@ if not e(q, 4) or c.Cancelled or c.Cancelled2 then
 return true
 end
 
-const function l()
+const function k()
 if ad.convert_balloon_bag then
 		return true
 	elseif not ad.convert_balloon_bloat then
 		return false
 	end
 
-const m = ae.GetBuffTile"Bubble Bloat"
-const n = if m then m.Obj:FindFirstChild"BG"else nil
-	const o = if n then n:FindFirstChild"Bar"else nil
-	return o ~= nil and o:IsA"Frame"and o.Size.Y.Scale > 0.8
+const l = ae.GetBuffTile"Bubble Bloat"
+const m = if l then l.Obj:FindFirstChild"BG"else nil
+	const n = if m then m:FindFirstChild"Bar"else nil
+	return n ~= nil and n:IsA"Frame"and n.Size.Y.Scale > 0.8
 end
 
-const function m(
+const function l(
+	m,
 	n,
 	o,
-	p,
-	q
+	p
 )
 if
-		not (ad.convert_honey and o >= ad.convert_honey_at)
+		not (ad.convert_honey and n >= ad.convert_honey_at)
 		or ae.GetBuffInfo"Festive Blessing"
 then
 		return false
 	end
 
-const r = ad.convert_snowflake
-		and o >= ad.convert_snowflake_at
-		and (not n.Snowflake or p - n.Snowflake> 3)
+const q = ad.convert_snowflake
+		and n >= ad.convert_snowflake_at
+		and (not m.Snowflake or o - m.Snowflake> 3)
 
-const s = ad.convert_coconut_stand
-		and o >= ad.convert_coconut_stand_at
-		and (not n.Coconut or p - n.Coconut> 10)
+const r = ad.convert_coconut_stand
+		and n >= ad.convert_coconut_stand_at
+		and (not m.Coconut or o - m.Coconut> 10)
 
-const t = b.FieldName
-	if not (r or s) or not t or ai(q.Position) ~= t then
+const s = al.FieldName
+	if not (q or r) or not s or ai(p.Position) ~= s then
 		return false
 	end
 
-if r and not ae.GetBuffInfo"Cool Breeze"then
+if q and not ae.GetBuffInfo"Cool Breeze"then
 		ae.Event.PlayerActivesCommand{ Name = "Snowflake" }
 return true
 	end
 
-if s then
+if r then
 		ae.Event.PlayerActivesCommand{ Name = "Coconut" }
 return true
 	end
@@ -24618,52 +24714,52 @@ return true
 return false
 end
 
-const function n(o, p, q)
+const function m(n, o, p)
 if
-		o
+		n
 		and ad.convert_honey_mask
-		and not p:FindFirstChild"Honey Mask"
+		and not o:FindFirstChild"Honey Mask"
 and not aj"Honey Mask"
 then
 		return "restart"
 	end
 
 if ad.convert_reset then
-		j()
-	elseif o and ad.convert_instant and ad.convert_allowed_instants.Whirligig then
-		k(q or af().PlayerActiveTimes)
+		i()
+	elseif n and ad.convert_instant and ad.convert_allowed_instants.Whirligig then
+		j(p or af().PlayerActiveTimes)
 	end
 
 return "balloon"
 end
 
-const function o(p, q)
-if c.Cancelled or c.Cancelled2 then
+const function n(o, p)
+if b.Cancelled or b.Cancelled2 then
 		return nil
 	end
 
-const r = i()
-	const s = if p then af().PlayerActiveTimes else nil
-	const t = workspace:GetServerTimeNow()
+const q = h()
+	const r = if o then af().PlayerActiveTimes else nil
+	const s = workspace:GetServerTimeNow()
 
-if s then
-		const u = s["Micro-Converter"]
-		const v = s.Coconut
+if r then
+		const t = r["Micro-Converter"]
+		const u = r.Coconut
 
-if u and t - u < 5 or v and t - v < 10 then
+if t and s - t < 5 or u and s - u < 10 then
 			return nil
 		end
 	end
 
-const u = b.Character
-	const v = b.Root
+const t = al.Character
+	const u = al.Root
 
-if s and m(s, r, t, v) then
+if r and l(r, q, s, u) then
 		return nil
 	end
 
 if
-		p
+		o
 		and (
 			ad.pop_star and (ae.GetBuffInfo"Pop Star Aura"or ae.GetBuffInfo"Tidal Surge")
 			or ad.scorching and ae.GetBuffInfo"Scorching Star Aura"
@@ -24674,44 +24770,44 @@ or ae.GetBuffInfo"Festive Blessing"
 		return nil
 	end
 
-if q and r > 0 then
+if p and q > 0 then
 		return "honey"
 	end
 
-const w = if ad.convert_balloon then af"HiveBalloon"else nil
+const v = if ad.convert_balloon then af"HiveBalloon"else nil
 
-if q and w and l() then
+if p and v and k() then
 		return "balloon"
 	end
 
-if w then
-		const x = ae.GetBuffInfo"Balloon Blessing"
-if not x or 3600 - (t - x) <= ad.convert_balloon_at * 60 then
-			return n(p, u, s)
+if v then
+		const w = ae.GetBuffInfo"Balloon Blessing"
+if not w or 3600 - (s - w) <= ad.convert_balloon_at * 60 then
+			return m(o, t, r)
 		end
 	end
 
-if ad.convert_wait and (not h or os.clock() - h < ad.convert_wait_time) then
+if ad.convert_wait and (not g or os.clock() - g < ad.convert_wait_time) then
 		return nil
 	end
 
 if
-		(w or ad.convert_honey)
-		and r >= ad.convert_honey_at
+		(v or ad.convert_honey)
+		and q >= ad.convert_honey_at
 		and (
 			not ad.convert_field
-			or h == 0
-			or b.FieldName and ai(v.Position) == b.FieldName
-			or (v.Position - ag.MasterRoomShop).Magnitude < 20
+			or g == 0
+			or al.FieldName and ai(u.Position) == al.FieldName
+			or (u.Position - ag.MasterRoomShop).Magnitude < 20
 		)
 	then
-		if w and l() then
-			return n(p, u, s)
+		if v and k() then
+			return m(o, t, r)
 		end
 
 if ad.convert_honey and not ae.GetBuffInfo"Festive Blessing"then
 			if ad.convert_reset then
-				j()
+				i()
 			end
 
 return "honey"
@@ -24721,59 +24817,59 @@ return "honey"
 return nil
 end
 
-local p
+local o
 
-ac.Add("convert", function(q, r)
-	if not p then
-		p = g.Honeycomb.Value
+ac.Add("convert", function(p, q)
+	if not o then
+		o = f.Honeycomb.Value
 	end
 
-if not p or (not r and not ad.convert_honey and not ad.convert_balloon) then
+if not o or (not q and not ad.convert_honey and not ad.convert_balloon) then
 		return true
 	end
 
-const s = p.Phase
-	const t = p.Platform.Value
-	const u = o(true, s.Value ~= "Idle")
+const r = o.Phase
+	const s = o.Platform.Value
+	const t = n(true, r.Value ~= "Idle")
 
-if not u and not r then
+if not t and not q then
 		return true
-	elseif u == "restart" then
+	elseif t == "restart" then
 		return false
 	end
 
-const v = b.Console
-v.Status(true, "Converting", if r then "honey for rbc" else u)
+const u = al.Console
+u.Status(true, "Converting", if q then "honey for rbc" else t)
 
-while o(nil, true) and f.Heartbeat:Wait() do
-		if not ak(g.SpawnPos.Value.Position, "Hive") then
+while n(nil, true) and e.Heartbeat:Wait() do
+		if not ak(f.SpawnPos.Value.Position, "Hive") then
 			return false
 		end
 
 if ad.convert_balloon and ad.convert_enzymes and af"HiveBalloon"then
-			ah(q, { Skip = true, Enzymes = true })
+			ah(p, { Skip = true, Enzymes = true })
 		end
 
 if ad.convert_cool_breeze and not ae.GetBuffInfo"Cool Breeze"then
-			const w = af().PlayerActiveTimes
-			const x = workspace:GetServerTimeNow()
+			const v = af().PlayerActiveTimes
+			const w = workspace:GetServerTimeNow()
 
-if not w.Snowflake or x - w.Snowflake> 3 then
+if not v.Snowflake or w - v.Snowflake> 3 then
 				ae.Event.PlayerActivesCommand{
 					Name = "Snowflake",
 				}
 end
 		end
 
-if t and s.Value == "Idle" then
-			ae.Button("Hives", nil, g, t)
+if s and r.Value == "Idle" then
+			ae.Button("Hives", nil, f, s)
 
-e(function()
-				return s.Value == "Idle"
+d(function()
+				return r.Value == "Idle"
 			end, 2)
 
-if s.Value == "Idle" then
-				v.Error"Failed to press convert button"
+if r.Value == "Idle" then
+				u.Error"Failed to press convert button"
 end
 		end
 
@@ -24781,16 +24877,16 @@ if ad.convert_festive_gift then
 
 end
 
-e(function()
-			return not c.Cancelled
+d(function()
+			return not b.Cancelled
 		end, 1)
 	end
 
-e(function()
-		return not c.Cancelled
+d(function()
+		return not b.Cancelled
 	end, 5)
 
-return not c.Cancelled
+return not b.Cancelled
 end, true, { "ComboField", "IgnoreField", "IgnoreConvert" })
 
 ac.EnabledTasks.convert = true
@@ -24900,18 +24996,18 @@ if not ah then
 	end
 
 const ak = if ad.stingers then ad.stingers_wl["Mondo Chick"] else nil
-	const b = if ad.starsaw then ad.starsaw_wl["Mondo Chick"] else nil
+	const al = if ad.starsaw then ad.starsaw_wl["Mondo Chick"] else nil
 
-if ak or b then
+if ak or al then
 		af(ai, {
 			Skip = true,
 			Stingers = ak,
-			StarSaw = b,
+			StarSaw = al,
 		})
 	end
 
-const c = ag(ai)
-	c[ah] = 40
+const b = ag(ai)
+	b[ah] = 40
 
 ai.Range = nil
 	return true
@@ -24943,13 +25039,13 @@ if ah and not ah.Parent then
 	end
 
 if not ah then
-		const ak = aj:FindFirstChild"Target"		const b = aj:FindFirstChild"HumanoidRootPart"
+		const ak = aj:FindFirstChild"Target"		const al = aj:FindFirstChild"HumanoidRootPart"
 
-if b and b:IsA"BasePart"and ak and ak:IsA"ObjectValue"then
-			const c = ak.Value
+if al and al:IsA"BasePart"and ak and ak:IsA"ObjectValue"then
+			const b = ak.Value
 
-if c and c.Name == ae.Name then
-				ah = b
+if b and b.Name == ae.Name then
+				ah = al
 			end
 		end
 	end
@@ -24959,18 +25055,18 @@ if not ah then
 	end
 
 local ak = if ac.stingers then ac.stingers_wl["Stump Snail"] else nil
-	local b = if ac.starsaw then ac.starsaw_wl["Stump Snail"] else nil
+	local al = if ac.starsaw then ac.starsaw_wl["Stump Snail"] else nil
 
-if ak or b then
+if ak or al then
 		af(ai, {
 			Skip = true,
 			Stingers = ak,
-			StarSaw = b,
+			StarSaw = al,
 		})
 	end
 
-const c = ag(ai)
-	c[ah] = 25
+const b = ag(ai)
+	b[ah] = 25
 
 ai.Range = nil
 	return true
@@ -25047,8 +25143,8 @@ if not aj or not ak then
 		return true
 	end
 
-const b = ae(ai)
-	b[ak.Root] = 20
+const al = ae(ai)
+	al[ak.Root] = 20
 
 ai.Origin = ak.Root.Position
 	ai.Range = 60
@@ -25067,30 +25163,30 @@ const af, ag, ah = ad.X, ad.Y, ad.Z
 	const aj = ae.Y - ag
 	const ak = ae.Z - ah
 
-const b = ai * ai + aj * aj + ak * ak
+const al = ai * ai + aj * aj + ak * ak
 
-for c, d in ac do
-		const e = if typeof(c) == "Vector3" then c else c.Position
-		const f = d * d
+for b, c in ac do
+		const d = if typeof(b) == "Vector3" then b else b.Position
+		const e = c * c
 
-const g, h, i = e.X - af, e.Y - ag, e.Z - ah
+const f, g, h = d.X - af, d.Y - ag, d.Z - ah
 
-const j, k, l = g - ai, h - aj, i - ak
-		if j * j + k * k + l * l < f then return true end
+const i, j, k = f - ai, g - aj, h - ak
+		if i * i + j * j + k * k < e then return true end
 
-const m = g * g + h * h + i * i
-		if m <= f then continue end
+const l = f * f + g * g + h * h
+		if l <= e then continue end
 
-const n = g * ai + h * aj + i * ak
+const m = f * ai + g * aj + h * ak
 
-if n > 0 and n < b then
-			const o = n / b
+if m > 0 and m < al then
+			const n = m / al
 
-const p = g - ai * o
-			const q = h - aj * o
-			const r = i - ak * o
+const o = f - ai * n
+			const p = g - aj * n
+			const q = h - ak * n
 
-if p * p + q * q + r * r < f then
+if o * o + p * p + q * q < e then
 				return true
 			end
 		end
@@ -25111,39 +25207,39 @@ return function(
 	ah,
 	ai)
 const aj, ak = ac.Root, ac.Humanoid
-	local b = aj.Position
+	local al = aj.Position
 
-const c = os.clock()
-	local d = 0
+const b = os.clock()
+	local c = 0
 
 while true do
 		if ae.Cancelled or ae.Cancelled2 or not af[ag] then
 			return false
 		end
 
-const e = aj.Position
-		const f = ag.X - e.X
-		const g = ag.Z - e.Z
-		const h = f * f + g * g
+const d = aj.Position
+		const e = ag.X - d.X
+		const f = ag.Z - d.Z
+		const g = e * e + f * f
 
-if h < ah then
+if g < ah then
 			break
 		end
 
-ak:Move(Vector3.new(f, 0, g).Unit, false)
-		const i = ad.PreRender:Wait()
+ak:Move(Vector3.new(e, 0, f).Unit, false)
+		const h = ad.PreRender:Wait()
 
-const j = aj.Position
-		const k = j - b
+const i = aj.Position
+		const j = i - al
 
-if os.clock() - c > 0.2 and k:Dot(k) < 0.01 then
-			d += i
-			if d > 0.1 then
+if os.clock() - b > 0.2 and j:Dot(j) < 0.01 then
+			c += h
+			if c > 0.1 then
 				return true
 			end
 		else
-			b = j
-			d = 0
+			al = i
+			c = 0
 		end
 	end
 
@@ -25178,54 +25274,54 @@ ab.Add("combo", function(aj, ak)
 		return true
 	end
 
-const b = ac.FieldName
-	if not b then return false end
+const al = ac.FieldName
+	if not al then return false end
 
 if ad.combo_amount < 100 then
-		const c, d = ah"Coconut Combo"
-		if c and d and os.time() - c < 10 and d >= ad.combo_amount then
+		const b, c = ah"Coconut Combo"
+		if b and c and os.time() - b < 10 and c >= ad.combo_amount then
 			return true
 		end
 	end
 
-const c = ac.Humanoid.WalkSpeed
-	const d = ac.Root.Position
+const b = ac.Humanoid.WalkSpeed
+	const c = ac.Root.Position
 
-const e = os.clock()
-	local f
+const d = os.clock()
+	local e
 
-for g, h in ae do
-		if af(g, h, ae, g) ~= b then
+for f, g in ae do
+		if af(f, g, ae, f) ~= al then
 			continue
 		end
 
 if ak then
-			print("background combo", g, h.End - e)
-			const i = g.X - d.X
-			const j = g.Z - d.Z
-			const k = i * i + j * j
+			print("background combo", f, g.End - d)
+			const h = f.X - c.X
+			const i = f.Z - c.Z
+			const j = h * h + i * i
 
-const l = math.sqrt(k) / c
-			const m = e + l
+const k = math.sqrt(j) / b
+			const l = d + k
 
-if h.End - m > 1 then
+if g.End - l > 1 then
 				continue
 			end
 		end
 
-if aj.Avoid and ag(aj.Avoid, d, g) then
+if aj.Avoid and ag(aj.Avoid, c, f) then
 			continue
 		end
 
-f = g
+e = f
 		break
 	end
 
-if not f then
+if not e then
 		return true
 	end
 
-return ai(aj, ae, f, 64, ak)
+return ai(aj, ae, e, 64, ak)
 end, true, { "Loot", "NoWait" })
 return nil
 end a.b_=function()local ab=a.cache.b_ if not ab then ab={c=aa()}a.cache.b_=ab end return ab.c end end do local function aa()
@@ -25259,50 +25355,50 @@ const ak= {
 	},
 }
 
-ab.Add("sprinklers", function(b)
-	const c = ac.FieldName
-	const d = ac.FieldPosition
+ab.Add("sprinklers", function(al)
+	const b = ac.FieldName
+	const c = ac.FieldPosition
 
-if not c or not d then
+if not b or not c then
 		return true
 	end
 
-if ac.SprinklersField == c or ae.Field ~= c and ad.follow_sprinkler_only then
+if ac.SprinklersField == b or ae.Field ~= b and ad.follow_sprinkler_only then
 		return true
 	end
 
-const e = aj().EquippedSprinkler
-	local f
+const d = aj().EquippedSprinkler
+	local e
 
-if b.OneSprinkler and b.Origin then
-		f = { b.Origin }
-	elseif e == "The Supreme Saturator" or e == "Basic Sprinkler" then
-		f = { d }
+if al.OneSprinkler and al.Origin then
+		e = { al.Origin }
+	elseif d == "The Supreme Saturator" or d == "Basic Sprinkler" then
+		e = { c }
 	else
 
-const g = if e then ak[e] else nil
-		if not g then return true end
+const f = if d then ak[d] else nil
+		if not f then return true end
 
-f = {}
-		for h, i in g do
-			f[h] = d + i
+e = {}
+		for g, h in f do
+			e[g] = c + h
 		end
 	end
 
-const g = #f
-	for h, i in f do
-		if b.Cancelled or b.Cancelled2 or not ag(i, 4) then
+const f = #e
+	for g, h in e do
+		if al.Cancelled or al.Cancelled2 or not ag(h, 4) then
 			return false
 		end
 
 task.wait(0.1)
-		if h > 1 then
+		if g > 1 then
 			af.Jump()
 			task.wait(0.2)
 		end
 
 af.WaitUntilLanded(ac.Character, ac.Humanoid)
-		if b.Cancelled or b.Cancelled2 then
+		if al.Cancelled or al.Cancelled2 then
 			return false
 		end
 
@@ -25310,12 +25406,12 @@ ai.PlayerActivesCommand{
 			Name = "Sprinkler Builder",
 		}
 
-if h < g then
+if g < f then
 			task.wait(0.8)
 		end
 	end
 
-ac.SprinklersField = c
+ac.SprinklersField = b
 	return true
 end, true, { "ComboField", "Loot", "IgnoreSprinklers" })
 return nil
@@ -25355,157 +25451,157 @@ const aj = a.d()
 .GetBuffInfo
 const ak = a.bq().FarmParticle
 
-const b = 15
-const c = b * b
+const al = 15
+const b = al * al
 
-ab.Add("xflame", function(d)
-	const e = ac.FieldName
-	const f = ac.FieldPosition
-	const g = ac.FieldSize
+ab.Add("xflame", function(c)
+	const d = ac.FieldName
+	const e = ac.FieldPosition
+	const f = ac.FieldSize
 
-if not e or not f or not g then
+if not d or not e or not f then
 		return false
 	end
-local h, i =aj"Scorching Star Aura"
-if not i or ai.scorching_score ~= 0 and i > ai.scorching_score then
+local g, h =aj"Scorching Star Aura"
+if not h or ai.scorching_score ~= 0 and h > ai.scorching_score then
 		return true
 	end
 
-const j, k = aj"Precision"
-const l = j and ai.precise and k == 10 and os.time() - j > 40
+const i, j = aj"Precision"
+const k = i and ai.precise and j == 10 and os.time() - i > 40
 
-if l then
+if k then
 
 if ab.EnabledTasks.precise then
-			const m = ad.Precise
-			const n = ad.PreciseCollected
+			const l = ad.Precise
+			const m = ad.PreciseCollected
 
-if not next(m) then
+if not next(l) then
 				ab.EnabledTasks.preciseavoid = nil
 				ab.EnabledTasks.precisemaintain = nil
 				ab.EnabledTasks.precise = nil
 			else
-				const o = ac.Humanoid.WalkSpeed
-				const p = ac.Root.Position
+				const n = ac.Humanoid.WalkSpeed
+				const o = ac.Root.Position
 
-local q
-				local r, s
+local p
+				local q, r
 
-for t, u in m do
-					if u.Touched or u.Field ~= e or n[t] then
+for s, t in l do
+					if t.Touched or t.Field ~= d or m[s] then
 						continue
 					end
 
-const v = u.Position
-					const w = v.X - p.X
-					const x = v.Z - p.Z
-					const y = w * w + x * x
+const u = t.Position
+					const v = u.X - o.X
+					const w = u.Z - o.Z
+					const x = v * v + w * w
 
-if u.End - os.clock() - 0.5 < y / (o * o) then
+if t.End - os.clock() - 0.5 < x / (n * n) then
 						continue
 					end
 
-if s and y >= s or d.Avoid and ah(d.Avoid, p, v) then
+if r and x >= r or c.Avoid and ah(c.Avoid, o, u) then
 						continue
 					end
 
-q = t
-					r = v
-					s = y
+p = s
+					q = u
+					r = x
 				end
 
-if r then
-					ak(r, 6, m, q, nil, true)
+if q then
+					ak(q, 6, l, p, nil, true)
 					return false
 				end
 			end
 		end
 
-const m = ad.Field[e]
-		if not m then
+const l = ad.Field[d]
+		if not l then
 			return false
 		end
 
-const n = m.BuffToken
-		const o = ac.Root.Position
+const m = l.BuffToken
+		const n = ac.Root.Position
 
-local p
-		local q, r
+local o
+		local p, q
 
-for s, t in n do
-			const u = t.Pos
-			if t.Name ~= "Precision" or not d.IgnoreHeight and math.abs(u.Y - o.Y) > 6 then
+for r, s in m do
+			const t = s.Pos
+			if s.Name ~= "Precision" or not c.IgnoreHeight and math.abs(t.Y - n.Y) > 6 then
 				continue
 			end
 
-const v = u.X - o.X
-			const w = u.Z - o.Z
-			const x = v * v + w * w
+const u = t.X - n.X
+			const v = t.Z - n.Z
+			const w = u * u + v * v
 
-if r and x >= r or d.Avoid and ah(d.Avoid, o, u) then
+if q and w >= q or c.Avoid and ah(c.Avoid, n, t) then
 				continue
 			end
 
-p = s
-			q = u
-			r = x
+o = r
+			p = t
+			q = w
 		end
 
-if q and not ak(q, 4, n, p, true) then
+if p and not ak(p, 4, m, o, true) then
 			return true
 		end
 	end
 
-const m = {}
+const l = {}
 
-for n, o in ae do
+for m, n in ae do
 
-if af(n, o, ae, n) ~= e
-			or not ag(n, d.Origin, d.Range)
+if af(m, n, ae, m) ~= d
+			or not ag(m, c.Origin, c.Range)
 		then
 			continue
 		end
 
-m[n] = true
+l[m] = true
 	end
 
-const n = ac.Root.Position
-	const o = n.Y
+const m = ac.Root.Position
+	const n = m.Y
 
-const p = g.X * 0.5
-	const q = g.Z * 0.5
+const o = f.X * 0.5
+	const p = f.Z * 0.5
 
-local r = 0
-	local s, t
+local q = 0
+	local r, s
 
-for u = f.X - p, f.X + p, 3 do
-		for v = f.Z - q, f.Z + q, 3 do
+for t = e.X - o, e.X + o, 3 do
+		for u = e.Z - p, e.Z + p, 3 do
+			local v = 0
 			local w = 0
-			local x = 0
 
-for y in m do
-				const z = y.X - u
-				const A = y.Z - v
-				const B = z * z + A * A
+for x in l do
+				const y = x.X - t
+				const z = x.Z - u
+				const A = y * y + z * z
 
-if B <= c then
-					w += 1
-					x += B
+if A <= b then
+					v += 1
+					w += A
 				end
 			end
 
 if
-				(w > r or t and w == r and w > 0 and x < t)
-				and not (d.Avoid and ah(d.Avoid, n, Vector3.new(u, o, v)))
+				(v > q or s and v == q and v > 0 and w < s)
+				and not (c.Avoid and ah(c.Avoid, m, Vector3.new(t, n, u)))
 			then
-				t = x
-				r = w
-				s = Vector3.new(u, 0, v)
+				s = w
+				q = v
+				r = Vector3.new(t, 0, u)
 			end
 		end
 	end
 
-return if s then ak(s, 5) else true
+return if r then ak(r, 5) else true
 end, true, { "Loot" })
 return nil
 end a.b3=function()local ab=a.cache.b3 if not ab then ab={c=aa()}a.cache.b3=ab end return ab.c end end do local function aa()
@@ -25524,26 +25620,26 @@ const ai = a.a()
 
 ab.Add("xflamelineup", function(aj)
 	const ak = ac.FieldName
-	const b = ac.FieldPosition
+	const al = ac.FieldPosition
 
-if not ak or not b then
+if not ak or not al then
 		return false
 	end
 
-const c = ad.XFlame
-	const d = ad.Scorching
+const b = ad.XFlame
+	const c = ad.Scorching
 
 if
-		not c or c < 18
-		or not ad.ScorchingActive and (not d or d < af.xflame_tokens)
+		not b or b < 18
+		or not ad.ScorchingActive and (not c or c < af.xflame_tokens)
 	then
 		return true
 	end
 
-const e = if c >= 22 then 30 else 40
-	aj.Range = e
+const d = if b >= 22 then 30 else 40
+	aj.Range = d
 
-aj.Origin = b
+aj.Origin = al
 	aj.XFlame = true
 
 if not ab.EnabledTasks.precise then
@@ -25557,45 +25653,45 @@ if not next(ae) then
 		return false
 	end
 
-const f = ac.Humanoid.WalkSpeed
-	const g = ac.Root.Position
+const e = ac.Humanoid.WalkSpeed
+	const f = ac.Root.Position
 
-local h
-	local i, j
+local g
+	local h, i
 
-for k, l in ae do
-		if l.Field ~= ak then
+for j, k in ae do
+		if k.Field ~= ak then
 			continue
 		end
 
-const m = l.Position
-		const n = m.X - b.X
-		const o = m.Z - b.Z
-		const p = n * n + o * o
+const l = k.Position
+		const m = l.X - al.X
+		const n = l.Z - al.Z
+		const o = m * m + n * n
 
-if l.End - os.clock() - 0.5 < p / (f * f) then
+if k.End - os.clock() - 0.5 < o / (e * e) then
 			continue
 		end
 
 if
-			j and p >= j
-			or p > e * e
-			or aj.Avoid and ag(aj.Avoid, g, m)
+			i and o >= i
+			or o > d * d
+			or aj.Avoid and ag(aj.Avoid, f, l)
 		then
 			continue
 		end
 
-h = k
-		i = m
-		j = p
+g = j
+		h = l
+		i = o
 	end
 
-if not i or not ah(i, 6, ae, h, nil, true) then
+if not h or not ah(h, 6, ae, g, nil, true) then
 		return true
 	end
 
 ai(function()
-		return not aj.Cancelled and not aj.Cancelled2 and h ~= nil and ae[h] ~= nil
+		return not aj.Cancelled and not aj.Cancelled2 and g ~= nil and ae[g] ~= nil
 	end, 4)
 
 return true
@@ -25616,12 +25712,12 @@ const ai = af.Precise
 const aj = a.b2()
 const ak = a.bY()
 
-const b = a.a()
-const c = b.LocalPlayer.CoreStats
-const d = c.Capacity
-const e = c.Pollen
+const al = a.a()
+const b = al.LocalPlayer.CoreStats
+const c = b.Capacity
+const d = b.Pollen
 
-ab.Add("preciseavoid", function(f)
+ab.Add("preciseavoid", function(e)
 	if not next(ai) then
 		ab.EnabledTasks.preciseavoid = nil
 		ab.EnabledTasks.precisemaintain = nil
@@ -25629,107 +25725,107 @@ ab.Add("preciseavoid", function(f)
 		return false
 	end
 
-const g = ac.FieldName
-	if not g then return false end
+const f = ac.FieldName
+	if not f then return false end
 
-const h = ad.convert_precise_stand
-		and e.Value / d.Value * 100 >= ad.convert_precise_stand_at
+const g = ad.convert_precise_stand
+		and d.Value / c.Value * 100 >= ad.convert_precise_stand_at
 
-if not ad.precise and not h then
+if not ad.precise and not g then
 		return true
 	end
 
-const i, j = ae"Precision"
+const h, i = ae"Precision"
 
-local k = if ad.scorching then ae"Scorching Star Aura"else nil
+local j = if ad.scorching then ae"Scorching Star Aura"else nil
 
-if k then
-		local l = 0
-		for m in af.PreciseMark do
-			l += 1
+if j then
+		local k = 0
+		for l in af.PreciseMark do
+			k += 1
 		end
 
-if l < 3 then
-			k = false
+if k < 3 then
+			j = false
 		end
 	end
 
-const l = i
-		and not k
+const k = h
+		and not j
 		and ad.precise_mark
-		and j == 10
-		and os.time() - i < 30
+		and i == 10
+		and os.time() - h < 30
 
-const m = ac.Humanoid.WalkSpeed
-	const n = ac.Root.Position
+const l = ac.Humanoid.WalkSpeed
+	const m = ac.Root.Position
 
-local o, p
-	local q, r
+local n, o
+	local p, q
 
-for s, t in ai do
-		if t.Touched or t.Field ~= g or ag[s] then
+for r, s in ai do
+		if s.Touched or s.Field ~= f or ag[r] then
 			continue
 		end
 
-local u = "Collect"
-		if l then
-			u = nil
-			local v = 0
-			const w = ah[s]
+local t = "Collect"
+		if k then
+			t = nil
+			local u = 0
+			const v = ah[r]
 
-for x, y in ah do
-				if w == y then
-					v += 1
-					const z = ai[x]
+for w, x in ah do
+				if v == x then
+					u += 1
+					const y = ai[w]
 
-if z and not z.Mark and z.Touched then
-						u = "Collect"
+if y and not y.Mark and y.Touched then
+						t = "Collect"
 					end
 				end
 			end
 
-if not u then
-				if v == 3 and t.Mark then
-					u = "Purple"
+if not t then
+				if u == 3 and s.Mark then
+					t = "Purple"
 				else
-					const x = f.Avoid or {}
-					f.Avoid = x
+					const w = e.Avoid or {}
+					e.Avoid = w
 
-x[t.Position] = 8
+w[s.Position] = 8
 				end
 			end
 		end
 
-if u then
-			const v = t.Position
-			const w = v.X - n.X
-			const x = v.Z - n.Z
-			const y = w * w + x * x
+if t then
+			const u = s.Position
+			const v = u.X - m.X
+			const w = u.Z - m.Z
+			const x = v * v + w * w
 
-if t.End - os.clock() - 0.5 < y / (m * m) then
+if s.End - os.clock() - 0.5 < x / (l * l) then
 				continue
 			end
 
 if
-				r and y >= r
-				or f.XFlame and not aj(v, f.Origin, f.Range)
-				or f.Avoid and ak(f.Avoid, n, v)
+				q and x >= q
+				or e.XFlame and not aj(u, e.Origin, e.Range)
+				or e.Avoid and ak(e.Avoid, m, u)
 			then
 				continue
 			end
 
-o = s
-			q = v
-			r = y
+n = r
 			p = u
+			q = x
+			o = t
 		end
 	end
 
-if o and p and q then
-		f.Precise = {
-			ID = o,
-			Action = p,
-			Pos = q,
+if n and o and p then
+		e.Precise = {
+			ID = n,
+			Action = o,
+			Pos = p,
 		}
 	end
 
@@ -25770,134 +25866,134 @@ const af = a.b2()
 const ag = a.bY()
 
 const function ah(ai, aj)
-const ak, b = aj.X - ai.X, aj.Z - ai.Z
-	return math.sqrt(ak * ak + b * b)
+const ak, al = aj.X - ai.X, aj.Z - ai.Z
+	return math.sqrt(ak * ak + al * al)
 end
 
-const function ai(aj, ak, b)
-return ak < aj.ArriveTime and (not b or aj.EndTime - ak <= 1)
+const function ai(aj, ak, al)
+return ak < aj.ArriveTime and (not al or aj.EndTime - ak <= 1)
 end
 
-const function aj(ak, b, c, d)
-return ak > c or (ak == c and b < d)
+const function aj(ak, al, b, c)
+return ak > b or (ak == b and al < c)
 end
 
 return function(
 	ak,
+	al,
 	b,
 	c,
 	d,
 	e,
 	f,
-	g,
-	h
+	g
 )
-const i = math.sqrt(e)
+const h = math.sqrt(d)
 
 while not ak.Cancelled and not ak.Cancelled2 do
-		const j = ac.Root.Position
-		const k = ac.Humanoid.WalkSpeed
+		const i = ac.Root.Position
+		const j = ac.Humanoid.WalkSpeed
 
-const l = os.clock()
-		const m = ak.Avoid
-		const n= {}
+const k = os.clock()
+		const l = ak.Avoid
+		const m= {}
 
-for o, p in b do
-			const q = math.min(p.Start + d, p.End)
-			if q <= l or (f and not af(o, ak.Origin, ak.Range)) then
+for n, o in al do
+			const p = math.min(o.Start + c, o.End)
+			if p <= k or (e and not af(n, ak.Origin, ak.Range)) then
 				continue
 			end
 
-if ae(o, p, b, o) == c then
-				n[#n + 1] = { Pos = o, ArriveTime = q, EndTime = p.End }
+if ae(n, o, al, n) == b then
+				m[#m + 1] = { Pos = n, ArriveTime = p, EndTime = o.End }
 			end
 		end
 
-table.sort(n, function(o, p)
-			return o.EndTime < p.EndTime
+table.sort(m, function(n, o)
+			return n.EndTime < o.EndTime
 		end)
 
-const o = #n
-		local p, q, r = 0, math.huge, math.huge
+const n = #m
+		local o, p, q = 0, math.huge, math.huge
 
-const s = table.create(o, 1)
-		const t = table.create(o, 0)
-		local u
+const r = table.create(n, 1)
+		const s = table.create(n, 0)
+		local t
 
-for v = o, 1, -1 do
-			const w = n[v]
-			const x = w.Pos
+for u = n, 1, -1 do
+			const v = m[u]
+			const w = v.Pos
 
-local y = w.EndTime
-			local z = 1
+local x = v.EndTime
+			local y = 1
 
-if k > 0 then
-				for A = v + 1, o do
-					const B = n[A]
-					if B.ArriveTime <= w.EndTime then
+if j > 0 then
+				for z = u + 1, n do
+					const A = m[z]
+					if A.ArriveTime <= v.EndTime then
 						continue
 					end
 
-const C = 1 + s[A]
-					const D = t[A]
+const B = 1 + r[z]
+					const C = s[z]
 
-if not aj(C, D, z, y) then
+if not aj(B, C, y, x) then
 						continue
 					end
 
-const E = ah(x, B.Pos)
-					const F = w.EndTime + E / k
+const D = ah(w, A.Pos)
+					const E = v.EndTime + D / j
 
 if
-						not ai(B, F, g)
-						or m and ag(m, x, B.Pos)
+						not ai(A, E, f)
+						or l and ag(l, w, A.Pos)
 					then
 						continue
 					end
 
-z = C
-					y = D
+y = B
+					x = C
 				end
 			end
 
-s[v] = z
-			t[v] = y
+r[u] = y
+			s[u] = x
 
-if aj(p, q, z, y) then
+if aj(o, p, y, x) then
 				continue
 			end
 
-const A = p == z and q == y
-			const B = ah(j, x)
+const z = o == y and p == x
+			const A = ah(i, w)
 
-const C = if B < i
-				then l
-				elseif k > 0 then l + (B - i + 0.1) / k
+const B = if A < h
+				then k
+				elseif j > 0 then k + (A - h + 0.1) / j
 				else math.huge
 
 if
-				not ai(w, C, g)
-				or (A and C >= r)
-				or m and ag(m, j, x)
+				not ai(v, B, f)
+				or (z and B >= q)
+				or l and ag(l, i, w)
 			then
 				continue
 			end
 
-u = x
-			p = z
-			q = y
-			r = C
+t = w
+			o = y
+			p = x
+			q = B
 		end
 
-if not u then
+if not t then
 			return true
 		end
 
-if h then
-			ak.Priority = h
+if g then
+			ak.Priority = g
 		end
 
-if not ad(ak, b, u, e, g) then
+if not ad(ak, al, t, d, f) then
 			return false
 		end
 	end
@@ -25937,19 +26033,19 @@ end
 const function ag(ah, ai)
 const aj = if ai > ac then ai - ac else ai
 	const ak = math.floor(aj / ac)
-	const b = ah - (ak * ac) * 0.5
-	return b, ak + 1
+	const al = ah - (ak * ac) * 0.5
+	return al, ak + 1
 end
 
 const function ah(ai, aj)
-const ak, b, c = aj.X, aj.Y, aj.Z
+const ak, al, b = aj.X, aj.Y, aj.Z
 
-for d, e in ai do
-		const f = e.X - ak
-		const g = e.Y - b
-		const h = e.Z - c
+for c, d in ai do
+		const e = d.X - ak
+		const f = d.Y - al
+		const g = d.Z - b
 
-if f * f + g * g + h * h < e.RadiusSquared then
+if e * e + f * f + g * g < d.RadiusSquared then
 			return true
 		end
 	end
@@ -25958,134 +26054,134 @@ return false
 end
 
 return function(ai, aj, ak)
-	const b, c = ag(ai.X, aj.X)
-	const d, e = ag(ai.Z, aj.Z)
-	const f = math.floor(ai.Y - aj.Y * 0.5 + ae)
+	const al, b = ag(ai.X, aj.X)
+	const c, d = ag(ai.Z, aj.Z)
+	const e = math.floor(ai.Y - aj.Y * 0.5 + ae)
 
-const g= {}
-	const h= {}
+const f= {}
+	const g= {}
 
-const i= {}
-	const j= {}
+const h= {}
+	const i= {}
 
 if ak then
-		for k, l in ak do
-			const m = if typeof(k) == "Vector3" then k else k.Position
+		for j, k in ak do
+			const l = if typeof(j) == "Vector3" then j else j.Position
 
-table.insert(j, {
-				X = m.X,
-				Y = m.Y,
-				Z = m.Z,
-				RadiusSquared = l * l,
+table.insert(i, {
+				X = l.X,
+				Y = l.Y,
+				Z = l.Z,
+				RadiusSquared = k * k,
 			})
 		end
 	end
 
-const k = #j > 0
-	local l = 1
+const j = #i > 0
+	local k = 1
 
-for m = 1, c do
-		const n = math.floor(b + ac * (m - 1))
-		const o= {}
+for l = 1, b do
+		const m = math.floor(al + ac * (l - 1))
+		const n= {}
 
-for p = 1, e do
-			const q = math.floor(d + ac * (p - 1))
-			const r = Vector3.new(n, f, q)
+for o = 1, d do
+			const p = math.floor(c + ac * (o - 1))
+			const q = Vector3.new(m, e, p)
 
-if not k or not ah(j, r) then
-				const s = l
-				l += 1
+if not j or not ah(i, q) then
+				const r = k
+				k += 1
 
-g[s] = r
-				h[s] = {}
-				o[p] = s
+f[r] = q
+				g[r] = {}
+				n[o] = r
 			end
 		end
 
-i[m] = o
+h[l] = n
 	end
 
-for m = 1, c do
-		const n = i[m - 1]
-		const o = i[m]
-		const p = i[m + 1]
+for l = 1, b do
+		const m = h[l - 1]
+		const n = h[l]
+		const o = h[l + 1]
 
-for q = 1, e do
+for p = 1, d do
+
+const q = n[p]
+			if not q then continue end
+
+const r = n[p + 1]
+			if r then
+				af(g, q, r)
+			end
+
+if o then
+				const s = o[p]
+				if s then
+					af(g, q, s)
+				end
+
+const t = o[p + 1]
+				if t then
+					af(g, q, t)
+				end
+			end
+
+if m then
+				const s = m[p + 1]
+				if s then
+					af(g, q, s)
+				end
+			end
+		end
+	end
+
+const l= {}
+	local m = 0
+
+for n = 1, b do
+		const o = h[n]
+		const p = n == 1 or n == b
+
+for q = 1, d do
 
 const r = o[q]
 			if not r then continue end
 
-const s = o[q + 1]
-			if s then
-				af(h, r, s)
+if not next(g[r]) then
+				f[r] = nil
+				g[r] = nil
+			elseif p or q == 1 or q == d then
+				m += 1
+				l[m] = r
 			end
+		end
+	end
 
-if p then
-				const t = p[q]
-				if t then
-					af(h, r, t)
-				end
+for n = 1, m - 1 do
+		const o = l[n]
+		const p = g[o]
+		const q = f[o]
+		const r, s, t = q.X, q.Y, q.Z
 
-const u = p[q + 1]
-				if u then
-					af(h, r, u)
-				end
-			end
+for u = n + 1, m do
+			const v = l[u]
 
-if n then
-				const t = n[q + 1]
-				if t then
-					af(h, r, t)
+if not p[v] then
+				const w = f[v]
+				const x = w.X - r
+				const y = w.Y - s
+				const z = w.Z - t
+
+if x * x + y * y + z * z < ad then
+					af(g, o, v)
 				end
 			end
 		end
 	end
 
-const m= {}
-	local n = 0
-
-for o = 1, c do
-		const p = i[o]
-		const q = o == 1 or o == c
-
-for r = 1, e do
-
-const s = p[r]
-			if not s then continue end
-
-if not next(h[s]) then
-				g[s] = nil
-				h[s] = nil
-			elseif q or r == 1 or r == e then
-				n += 1
-				m[n] = s
-			end
-		end
-	end
-
-for o = 1, n - 1 do
-		const p = m[o]
-		const q = h[p]
-		const r = g[p]
-		const s, t, u = r.X, r.Y, r.Z
-
-for v = o + 1, n do
-			const w = m[v]
-
-if not q[w] then
-				const x = g[w]
-				const y = x.X - s
-				const z = x.Y - t
-				const A = x.Z - u
-
-if y * y + z * z + A * A < ad then
-					af(h, p, w)
-				end
-			end
-		end
-	end
-
-return g, h
+return f, g
 end
 end a.b9=function()local ab=a.cache.b9 if not ab then ab={c=aa()}a.cache.b9=ab end return ab.c end end do local function aa()a.b()
 
@@ -26101,11 +26197,11 @@ if af.FieldPosition ~= ag or af.FieldSize ~= ah then
 local aj = 0
 
 if ai then
-		for ak, b in ai do
+		for ak, al in ai do
 			aj += 1
 
 if
-				af.Avoid[ak] ~= b
+				af.Avoid[ak] ~= al
 				or typeof(ak) ~= "Vector3" and af.Positions[ak] ~= ak.Position
 			then
 				return false
@@ -26126,34 +26222,34 @@ const aj= {}
 	local ak = 0
 
 if ah then
-		for b in ah do
+		for al in ah do
 			ak += 1
-			if typeof(b) ~= "Vector3" then
-				aj[b] = b.Position
+			if typeof(al) ~= "Vector3" then
+				aj[al] = al.Position
 			end
 		end
 	end
 
-const b, c = ac(af, ag, ah)
-	const d = {}
+const al, b = ac(af, ag, ah)
+	const c = {}
 
-for e in b do
-		table.insert(d, e)
+for d in al do
+		table.insert(c, d)
 	end
 
-const e= {
+const d= {
 		FieldPosition = af,
 		FieldSize = ag,
 		Avoid = if ah then table.clone(ah) else {},
 		Positions = aj,
 		AvoidCount = ak,
-		Waypoints = b,
-		Connections = c,
-		PointIds = d,
+		Waypoints = al,
+		Connections = b,
+		PointIds = c,
 	}
 
-ad = e
-	return e
+ad = d
+	return d
 end
 end a.ca=function()local ab=a.cache.ca if not ab then ab={c=aa()}a.cache.ca=ab end return ab.c end end do local function aa()
 const ab = a.g()
@@ -26169,127 +26265,127 @@ const ai = ag.PreciseCollected
 
 const aj = a.ca()
 const ak = a.bp().GetPath
-const b = a.d()
+const al = a.d()
 .GetBuffInfo
 
-const c = a.a()
-const d = c.RunService
-const e = c.WaitWhile
+const b = a.a()
+const c = b.RunService
+const d = b.WaitWhile
 
-const f = c.LocalPlayer.CoreStats
-const g = f.Capacity
-const h = f.Pollen
+const e = b.LocalPlayer.CoreStats
+const f = e.Capacity
+const g = e.Pollen
 
-ab.Add("precise", function(i)
-	const j = i.Precise
-	if not j then
+ab.Add("precise", function(h)
+	const i = h.Precise
+	if not i then
 		return true
 	end
 
-local k = ad.convert_precise_stand
-		and h.Value / g.Value * 100 >= ad.convert_precise_stand_at
+local j = ad.convert_precise_stand
+		and g.Value / f.Value * 100 >= ad.convert_precise_stand_at
 
-local l = j.ID
-	local m = j.Pos
+local k = i.ID
+	local l = i.Pos
 
-if j.Action == "Purple" then
-		const n = ac.FieldPosition
-		const o = ac.FieldSize
+if i.Action == "Purple" then
+		const m = ac.FieldPosition
+		const n = ac.FieldSize
 
-if not n or not o then
+if not m or not n then
 			return true
 		end
 
-const p = aj(n, o, i.Avoid)
-		const q = ak(ac.Root.Position, m, nil, p.Waypoints, p.Connections)
+const o = aj(m, n, h.Avoid)
+		const p = ak(ac.Root.Position, l, nil, o.Waypoints, o.Connections)
 
-if i.Cancelled or i.Cancelled2 then
+if h.Cancelled or h.Cancelled2 then
 			return false
-		elseif not q then
-			const r = ac.Console			r.Warn"No path to precise found"
+		elseif not p then
+			const q = ac.Console			q.Warn"No path to precise found"
 
-ai[l] = true
+ai[k] = true
 			return false
 		else
-			for r, s in ipairs(q) do
-				if not ae(s.Position, 4, ah, l) then
+			for q, r in ipairs(p) do
+				if not ae(r.Position, 4, ah, k) then
 					return false
 				end
 			end
 
-k = ad.convert_precise_stand
-				and h.Value / g.Value * 100 >= ad.convert_precise_stand_at
+j = ad.convert_precise_stand
+				and g.Value / f.Value * 100 >= ad.convert_precise_stand_at
 
-ai[l] = true
+ai[k] = true
 
-if k or ad.convert_precise_stand and not b"Scorching Star Aura"then
-				i.Priority = ab.Priorities.preciseavoid
-				const r = os.clock() + 4
+if j or ad.convert_precise_stand and not al"Scorching Star Aura"then
+				h.Priority = ab.Priorities.preciseavoid
+				const q = os.clock() + 4
 
-while not i.Cancelled and not i.Cancelled2 and ah[l] and os.clock() < r do
-					d.Heartbeat:Wait()
+while not h.Cancelled and not h.Cancelled2 and ah[k] and os.clock() < q do
+					c.Heartbeat:Wait()
 				end
 			end
 
 return true
 		end
-	elseif k then
+	elseif j then
 
-const n = ac.FieldName
-		if not n then return false end
+const m = ac.FieldName
+		if not m then return false end
 
-const o = ac.Root
-		const p = ac.Humanoid.WalkSpeed
-		const q = os.clock() + 4
+const n = ac.Root
+		const o = ac.Humanoid.WalkSpeed
+		const p = os.clock() + 4
 
-while m and os.clock() < q and d.Heartbeat:Wait() do
-			if not ae(m, 6, ah, l, nil, true) then
+while l and os.clock() < p and c.Heartbeat:Wait() do
+			if not ae(l, 6, ah, k, nil, true) then
 				return false
 			end
 
-local r, s = 0, 0
-			local t, u, v
+local q, r = 0, 0
+			local s, t, u
 
-for w, x in ah do
-				s += 1
+for v, w in ah do
+				r += 1
 
 if
-					not x.Touched
-					and x.Field == n
-					and not ai[w]
-					and not (i.Avoid and af(i.Avoid, o.Position, x.Position))
+					not w.Touched
+					and w.Field == m
+					and not ai[v]
+					and not (h.Avoid and af(h.Avoid, n.Position, w.Position))
 				then
-					const y = x.Position.X - o.Position.X
-					const z = x.Position.Z - o.Position.Z
-					const A = y * y + z * z
+					const x = w.Position.X - n.Position.X
+					const y = w.Position.Z - n.Position.Z
+					const z = x * x + y * y
 
-if x.End - os.clock() - 0.5 < A / (p * p) then
+if w.End - os.clock() - 0.5 < z / (o * o) then
 						continue
 					end
 
-r += 1
-					if not v or A < v then
-						u = x.Position
-						v = A
-						t = w
+q += 1
+					if not u or z < u then
+						t = w.Position
+						u = z
+						s = v
 					end
 				end
 			end
 
-if s > 2 and r == 0 then
-				i.Priority = ab.Priorities.preciseavoid
+if r > 2 and q == 0 then
+				h.Priority = ab.Priorities.preciseavoid
 
-e(function()
-					return not i.Cancelled and not i.Cancelled2 and l ~= nil and ah[l] ~= nil
+d(function()
+					return not h.Cancelled and not h.Cancelled2 and k ~= nil and ah[k] ~= nil
 				end, 4)
 
 return true
 			else
-				m = u
 				l = t
+				k = s
 			end
 		end
-	elseif not ae(m, 6, ah, l, nil, true) then
+	elseif not ae(l, 6, ah, k, nil, true) then
 		return true
 	end
 
@@ -26323,161 +26419,161 @@ const ai = a.d()
 
 const aj = a.F()
 const ak = a.b2()
-const b = a.bY()
+const al = a.bY()
 
-const c = a.a()
-const d = c.RunService
+const b = a.a()
+const c = b.RunService
 
-const e = {
+const d = {
 	inspire = "Inspire",
 	focus = "Focus",
 	red = "Red Boost",
 	blue = "Blue Boost",
 }
 
-ab.Add("dupedsmiley", function(f)
+ab.Add("dupedsmiley", function(e)
 	if not next(ae) then
 		ab.EnabledTasks.dupedsmiley = nil
 		return false
 	end
 
-const g = ac.FieldName
-	if not g then return false end
+const f = ac.FieldName
+	if not f then return false end
 
-local h = true
+local g = true
 	if af.State.smiley then
-		for i, j in ag do
-			const k = j.value
+		for h, i in ag do
+			const j = i.value
 
-if k == "morph" then
-				for l in ah do
-					if ai(l) then
-						h = false
+if j == "morph" then
+				for k in ah do
+					if ai(k) then
+						g = false
 						break
 					end
 				end
 
-if not h then
+if not g then
 					break
 				end
-			elseif k == "love" and not ai"Baby Love"then
-				h = false
+			elseif j == "love" and not ai"Baby Love"then
+				g = false
 				break
-			elseif k == "inspire" or k == "focus" or k == "red" or k == "blue" then
-				const l = af.Values[`{k}_min`]
-				if type(l) ~= "number" then
+			elseif j == "inspire" or j == "focus" or j == "red" or j == "blue" then
+				const k = af.Values[`{j}_min`]
+				if type(k) ~= "number" then
 					continue
 				end
-local m, n =ai(e[k])
-				if not n or n < l then
-					h = false
+local l, m =ai(d[j])
+				if not m or m < k then
+					g = false
 					break
 				end
-			elseif k == "duped" then
-				local l = 0
+			elseif j == "duped" then
+				local k = 0
 
-for m, n in { ad.DupedBear, ad.DupedSmiley, ad.DupedTokens } do
-					for o in pairs(n) do
-						l += 1
+for l, m in { ad.DupedBear, ad.DupedSmiley, ad.DupedTokens } do
+					for n in pairs(m) do
+						k += 1
 					end
 				end
 
-if l < af.State.smiley_duped_min then
-					h = false
+if k < af.State.smiley_duped_min then
+					g = false
 					break
 				end
-			elseif k == "marks" then
-				local l = 0
+			elseif j == "marks" then
+				local k = 0
 
-for m, n in { ad.Mark, ad.PreciseMark } do
-					for o in n do
-						l += 1
+for l, m in { ad.Mark, ad.PreciseMark } do
+					for n in m do
+						k += 1
 					end
 				end
 
-if l < af.State.smiley_marks_min then
-					h = false
+if k < af.State.smiley_marks_min then
+					g = false
 					break
 				end
 			end
 		end
 	end
 
-const i, j = ac.Root, ac.Humanoid
-	const k = i.Position
+const h, i = ac.Root, ac.Humanoid
+	const j = h.Position
 
-local l
-	local m, n
+local k
+	local l, m
 
-for o, p in ae do
-		if not h and p.End - os.clock() > 6 then
+for n, o in ae do
+		if not g and o.End - os.clock() > 6 then
 			continue
 		end
 
-const q = p.Position
-		if aj(q, p, ae, o) ~= g then
+const p = o.Position
+		if aj(p, o, ae, n) ~= f then
 			continue
 		end
 
-const r = q.X - k.X
-		const s = q.Z - k.Z
-		const t = r * r + s * s
+const q = p.X - j.X
+		const r = p.Z - j.Z
+		const s = q * q + r * r
 
 if
-			n and t >= n
-			or f.XFlame and not ak(q, f.Origin, f.Range)
-			or f.Avoid and b(f.Avoid, k, q)
+			m and s >= m
+			or e.XFlame and not ak(p, e.Origin, e.Range)
+			or e.Avoid and al(e.Avoid, j, p)
 		then
 			continue
 		end
 
-l = o
-		m = p
-		n = t
+k = n
+		l = o
+		m = s
 	end
 
-if not m then
+if not l then
 		return true
 	end
 
-const o = os.clock()
-	local p = i.Position
-	local q = 0
+const n = os.clock()
+	local o = h.Position
+	local p = 0
 
 while true do
-		if f.Cancelled or f.Cancelled2 or l and not ae[l] then
+		if e.Cancelled or e.Cancelled2 or k and not ae[k] then
 			return true
 		end
 
-const r = m.Position.X - k.X
-		const s = m.Position.Z - k.Z
-		const t = r * r + s * s
+const q = l.Position.X - j.X
+		const r = l.Position.Z - j.Z
+		const s = q * q + r * r
 
-if m.ChargeStart or t < 16 then
+if l.ChargeStart or s < 16 then
 			break
 		end
 
-j:Move(Vector3.new(r, 0, s).Unit, false)
-		local u = d.PreRender:Wait()
+i:Move(Vector3.new(q, 0, r).Unit, false)
+		local t = c.PreRender:Wait()
 
-if os.clock() - o > 0.2 and (i.Position - p).Magnitude < 0.1 then
-			q += u
-			if q > 0.1 then
+if os.clock() - n > 0.2 and (h.Position - o).Magnitude < 0.1 then
+			p += t
+			if p > 0.1 then
 				return true
 			end
 		else
-			p = i.Position
-			q = 0
+			o = h.Position
+			p = 0
 		end
 	end
 
 while
-		not f.Cancelled
-		and not f.Cancelled2
-		and m.ChargeStart
-		and os.clock() - m.ChargeStart < 1
+		not e.Cancelled
+		and not e.Cancelled2
+		and l.ChargeStart
+		and os.clock() - l.ChargeStart < 1
 	do
-		d.Heartbeat:Wait()
+		c.Heartbeat:Wait()
 	end
 
 return true
@@ -26499,93 +26595,93 @@ const ai = a.bY()
 const aj = a.a()
 const ak = aj.RunService
 
-const b = {}
-for c, d in ae do
-	b[d] = c
+const al = {}
+for b, c in ae do
+	al[c] = b
 end
 
-ab.Add("dupedbear", function(c)
+ab.Add("dupedbear", function(b)
 	if not next(ad) then
 		ab.EnabledTasks.dupedbear = nil
 		return false
 	end
 
-const d = ac.FieldName
-	if not d then return false end
+const c = ac.FieldName
+	if not c then return false end
 
-const e, f = ac.Root, ac.Humanoid
-	const g = e.Position
+const d, e = ac.Root, ac.Humanoid
+	const f = d.Position
 
-local h
-	local i, j
+local g
+	local h, i
 
-for k, l in ad do
-		if not l.IconId or l.End - os.clock() > 6 and af(b[l.IconId]) then
+for j, k in ad do
+		if not k.IconId or k.End - os.clock() > 6 and af(al[k.IconId]) then
 			continue
 		end
 
-const m = l.Position
-		if ag(m, l, ad, k) ~= d then
+const l = k.Position
+		if ag(l, k, ad, j) ~= c then
 			continue
 		end
 
-const n = m.X - g.X
-		const o = m.Z - g.Z
-		const p = n * n + o * o
+const m = l.X - f.X
+		const n = l.Z - f.Z
+		const o = m * m + n * n
 
 if
-			j and p >= j
-			or c.XFlame and not ah(m, c.Origin, c.Range)
-			or c.Avoid and ai(c.Avoid, g, m)
+			i and o >= i
+			or b.XFlame and not ah(l, b.Origin, b.Range)
+			or b.Avoid and ai(b.Avoid, f, l)
 		then
 			continue
 		end
 
-h = k
-		i = l
-		j = p
+g = j
+		h = k
+		i = o
 	end
 
-if not i then
+if not h then
 		return true
 	end
 
-const k = os.clock()
-	local l = g
-	local m = 0
+const j = os.clock()
+	local k = f
+	local l = 0
 
 while true do
-		if c.Cancelled or c.Cancelled2 or h and not ad[h] then
+		if b.Cancelled or b.Cancelled2 or g and not ad[g] then
 			return true
 		end
 
-const n = i.Position.X - g.X
-		const o = i.Position.Z - g.Z
-		const p = n * n + o * o
+const m = h.Position.X - f.X
+		const n = h.Position.Z - f.Z
+		const o = m * m + n * n
 
-if i.ChargeStart or p < 16 then
+if h.ChargeStart or o < 16 then
 			break
 		end
 
-f:Move(Vector3.new(n, 0, o).Unit, false)
-		const q = ak.PreRender:Wait()
+e:Move(Vector3.new(m, 0, n).Unit, false)
+		const p = ak.PreRender:Wait()
 
-if os.clock() - k > 0.2 and (e.Position - l).Magnitude < 0.1 then
-			m += q
-			if m > 0.1 then
+if os.clock() - j > 0.2 and (d.Position - k).Magnitude < 0.1 then
+			l += p
+			if l > 0.1 then
 				return true
 			end
 		else
-			l = e.Position
-			m = 0
+			k = d.Position
+			l = 0
 		end
 	end
 
 while
-		not c.Cancelled
-		and not c.Cancelled2
-		and i.ChargeStart
-		and os.clock() - i.ChargeStart < 1
+		not b.Cancelled
+		and not b.Cancelled2
+		and h.ChargeStart
+		and os.clock() - h.ChargeStart < 1
 	do
 		ak.Heartbeat:Wait()
 	end
@@ -26611,31 +26707,31 @@ if not ak then
 		return false
 	end
 
-const b = ac.Root
-	const c = b.Position
+const al = ac.Root
+	const b = al.Position
 
-local d
-	local e, f
+local c
+	local d, e
 
-for g in pairs(ak) do
-		const h = g.X - c.X
-		const i = g.Z - c.Z
-		const j = h * h + i * i
+for f in pairs(ak) do
+		const g = f.X - b.X
+		const h = f.Z - b.Z
+		const i = g * g + h * h
 
 if
-			f and j >= f
-			or not af(g, ah.Origin, ah.Range)
-			or ah.Avoid and ag(ah.Avoid, c, g)
+			e and i >= e
+			or not af(f, ah.Origin, ah.Range)
+			or ah.Avoid and ag(ah.Avoid, b, f)
 		then
 			continue
 		end
 
-d = g
-		e = g
-		f = j
+c = f
+		d = f
+		e = i
 	end
 
-return if e and d then ae(e, 5, ak, d, true) else true
+return if d and c then ae(d, 5, ak, c, true) else true
 end, true, { "Loot" })
 return nil
 end a.cf=function()local ab=a.cache.cf if not ab then ab={c=aa()}a.cache.cf=ab end return ab.c end end do local function aa()
@@ -26658,83 +26754,83 @@ ab.Add("dupedtokens", function(ak)
 		return true
 	end
 
-const b = ac.FieldName
-	if not b then return false end
+const al = ac.FieldName
+	if not al then return false end
 
-const c, d = ac.Root, ac.Humanoid
-	const e = c.Position
+const b, c = ac.Root, ac.Humanoid
+	const d = b.Position
 
-local f
-	local g, h
+local e
+	local f, g
 
-for i, j in ad do
-		if not j.IconId or not ae.duped_tokens_wl[j.IconId] then
-			ad[i] = nil
+for h, i in ad do
+		if not i.IconId or not ae.duped_tokens_wl[i.IconId] then
+			ad[h] = nil
 			continue
 		end
 
-const k = j.Position
-		if af(k, j, ad, i) ~= b then
+const j = i.Position
+		if af(j, i, ad, h) ~= al then
 			continue
 		end
 
-const l = k.X - e.X
-		const m = k.Z - e.Z
-		const n = l * l + m * m
+const k = j.X - d.X
+		const l = j.Z - d.Z
+		const m = k * k + l * l
 
 if
-			h and n >= h
-			or ak.XFlame and not ag(k, ak.Origin, ak.Range)
-			or ak.Avoid and ah(ak.Avoid, e, k)
+			g and m >= g
+			or ak.XFlame and not ag(j, ak.Origin, ak.Range)
+			or ak.Avoid and ah(ak.Avoid, d, j)
 		then
 			continue
 		end
 
-f = i
-		g = j
-		h = n
+e = h
+		f = i
+		g = m
 	end
 
-if not g then
+if not f then
 		return true
 	end
 
-const i = os.clock()
-	local j = e
-	local k = 0
+const h = os.clock()
+	local i = d
+	local j = 0
 
 while true do
-		if ak.Cancelled or ak.Cancelled2 or f and not ad[f] then
+		if ak.Cancelled or ak.Cancelled2 or e and not ad[e] then
 			return true
 		end
 
-const l = g.Position.X - e.X
-		const m = g.Position.Z - e.Z
-		const n = l * l + m * m
+const k = f.Position.X - d.X
+		const l = f.Position.Z - d.Z
+		const m = k * k + l * l
 
-if g.ChargeStart or n < 16 then
+if f.ChargeStart or m < 16 then
 			break
 		end
 
-d:Move(Vector3.new(l, 0, m).Unit, false)
-		const o = aj.PreRender:Wait()
+c:Move(Vector3.new(k, 0, l).Unit, false)
+		const n = aj.PreRender:Wait()
 
-if os.clock() - i > 0.2 and (c.Position - j).Magnitude < 0.1 then
-			k += o
-			if k > 0.1 then
+if os.clock() - h > 0.2 and (b.Position - i).Magnitude < 0.1 then
+			j += n
+			if j > 0.1 then
 				return true
 			end
 		else
-			j = c.Position
-			k = 0
+			i = b.Position
+			j = 0
 		end
 	end
 
 while
 		not ak.Cancelled
 		and not ak.Cancelled2
-		and g.ChargeStart
-		and os.clock() - g.ChargeStart < 1
+		and f.ChargeStart
+		and os.clock() - f.ChargeStart < 1
 	do
 		aj.Heartbeat:Wait()
 	end
@@ -26762,25 +26858,25 @@ ab.Add("coconuts", function(ak)
 		return false
 	end
 
-const b = ac.FieldName
-	if not b then return false end
+const al = ac.FieldName
+	if not al then return false end
 
-const c = ad.convert_coconut_stand
+const b = ad.convert_coconut_stand
 		and aj.Value / ai.Value * 100 >= ad.convert_coconut_stand_at
 
-if not c and not ad.coconuts then
+if not b and not ad.coconuts then
 		return true
 	end
 
 return af(
 		ak,
 		ae,
-		b,
+		al,
 		2.5,
 		64,
 		ak.XFlame == true,
 		nil,
-		if c then ab.Priorities.preciseavoid else nil
+		if b then ab.Priorities.preciseavoid else nil
 	)
 end, true, { "Loot", "NoWait" })
 return nil
@@ -26803,35 +26899,35 @@ if not ak then
 		return false
 	end
 
-const b = ac.Root
-	const c = b.Position
+const al = ac.Root
+	const b = al.Position
 
-local d, e
-	local f
+local c, d
+	local e
 
-for g, h in ak do
-		if not ah.IgnoreHeight and math.abs(h.Y - c.Y) > 6 then
+for f, g in ak do
+		if not ah.IgnoreHeight and math.abs(g.Y - b.Y) > 6 then
 			continue
 		end
 
-const i = h.X - c.X
-		const j = h.Z - c.Z
-		const k = i * i + j * j
+const h = g.X - b.X
+		const i = g.Z - b.Z
+		const j = h * h + i * i
 
 if
-			f and k >= f
-			or ah.XFlame and not af(h, ah.Origin, ah.Range)
-			or ah.Avoid and ag(ah.Avoid, c, h)
+			e and j >= e
+			or ah.XFlame and not af(g, ah.Origin, ah.Range)
+			or ah.Avoid and ag(ah.Avoid, b, g)
 		then
 			continue
 		end
 
-d = g
-		e = h
-		f = k
+c = f
+		d = g
+		e = j
 	end
 
-return if e and d then ae(e, 4, ak, d, true) else true
+return if d and c then ae(d, 4, ak, c, true) else true
 end, true, { "IgnorePrio" })
 
 ab.EnabledTasks.tokenlink = true
@@ -26850,106 +26946,106 @@ const ah = a.d()
 
 ab.Add("prioritytoken", function(ai, aj)
 	const ak = ac.FieldName
-	const b = if ak then ag[ak] else nil
+	const al = if ak then ag[ak] else nil
 
-if not b then
+if not al then
 		return false
 	end
 
-const c = ac.Root
-	const d = c.Position
+const b = ac.Root
+	const c = b.Position
 
-local e
-	local f, g, h
+local d
+	local e, f, g
 
-const i = b.PriorityTokenLoot
-	for j, k in i do
-		if not ai.IgnoreHeight and math.abs(k.Y - d.Y) > 6 then
+const h = al.PriorityTokenLoot
+	for i, j in h do
+		if not ai.IgnoreHeight and math.abs(j.Y - c.Y) > 6 then
 			continue
 		end
 
-const l = k.X - d.X
-		const m = k.Z - d.Z
-		const n = l * l + m * m
+const k = j.X - c.X
+		const l = j.Z - c.Z
+		const m = k * k + l * l
 
 if
-			h and n >= h
-			or ai.XFlame and not ae(k, ai.Origin, ai.Range)
-			or ai.Avoid and af(ai.Avoid, d, k)
+			g and m >= g
+			or ai.XFlame and not ae(j, ai.Origin, ai.Range)
+			or ai.Avoid and af(ai.Avoid, c, j)
 		then
 			continue
 		end
 
-e = i
+d = h
+		e = i
 		f = j
-		g = k
-		h = n
+		g = m
 	end
 
 if not aj then
-		const j = b.PriorityToken
-		for k, l in j do
-			if not ai.IgnoreHeight and math.abs(l.Y - d.Y) > 6 then
+		const i = al.PriorityToken
+		for j, k in i do
+			if not ai.IgnoreHeight and math.abs(k.Y - c.Y) > 6 then
 				continue
 			end
 
-const m = l.X - d.X
-			const n = l.Z - d.Z
-			const o = m * m + n * n
+const l = k.X - c.X
+			const m = k.Z - c.Z
+			const n = l * l + m * m
 
 if
-				h and o >= h
-				or ai.XFlame and not ae(l, ai.Origin, ai.Range)
-				or ai.Avoid and af(ai.Avoid, d, l)
+				g and n >= g
+				or ai.XFlame and not ae(k, ai.Origin, ai.Range)
+				or ai.Avoid and af(ai.Avoid, c, k)
 			then
 				continue
 			end
 
-e = j
+d = i
+			e = j
 			f = k
-			g = l
-			h = o
+			g = n
 		end
 
-const k = b.BuffToken
-		local l
+const j = al.BuffToken
+		local k
 
-for m, n in k do
-			const o = n.Pos
-			if not ai.IgnoreHeight and math.abs(o.Y - d.Y) > 6 then
+for l, m in j do
+			const n = m.Pos
+			if not ai.IgnoreHeight and math.abs(n.Y - c.Y) > 6 then
 				continue
 			end
 
-const p = o.X - d.X
-			const q = o.Z - d.Z
-			const r = p * p + q * q
+const o = n.X - c.X
+			const p = n.Z - c.Z
+			const q = o * o + p * p
 
-if h and r >= h then
+if g and q >= g then
 				continue
 			end
 
-const s = ah(n.Name)
-			local t = if s then (s.TimerDur - (os.time() - s.TimerStart)) else 0
-			local u = if s then (t / s.TimerDur) else 0
+const r = ah(m.Name)
+			local s = if r then (r.TimerDur - (os.time() - r.TimerStart)) else 0
+			local t = if r then (s / r.TimerDur) else 0
 
 if
-				t > 4
-				or l and u >= l
-				or not ae(o, ai.Origin, ai.Range)
-				or ai.Avoid and af(ai.Avoid, d, o)
+				s > 4
+				or k and t >= k
+				or not ae(n, ai.Origin, ai.Range)
+				or ai.Avoid and af(ai.Avoid, c, n)
 			then
 				continue
 			end
 
-l = u
-			e = k
-			f = m
-			g = o
-			h = r
+k = t
+			d = j
+			e = l
+			f = n
+			g = q
 		end
 	end
 
-return if g and f then ad(g, 4, e, f, true) else true
+return if f and e then ad(f, 4, d, e, true) else true
 end, true, { "IgnorePrio" })
 
 ab.EnabledTasks.prioritytoken = true
@@ -26967,14 +27063,14 @@ const ai = a.d()
 .GetBuffInfo
 
 const function aj()	const ak = os.time()
-	const b = ai"Cloud Boost"
+	const al = ai"Cloud Boost"
 
-if b and ak - b < 3 then
+if al and ak - al < 3 then
 		return true
 	end
 
-const c = ai"Cloud Boost+"
-return c ~= nil and ak - c < 3
+const b = ai"Cloud Boost+"
+return b ~= nil and ak - b < 3
 end
 
 ab.Add("clouds", function(ak)
@@ -26983,40 +27079,40 @@ ab.Add("clouds", function(ak)
 		return true
 	end
 
-const b = ac.FieldName
-	if not b or aj() then return true end
+const al = ac.FieldName
+	if not al or aj() then return true end
 
-const c = ac.Root
-	const d = c.Position
+const b = ac.Root
+	const c = b.Position
 
-local e
-	local f, g
+local d
+	local e, f
 
-for h, i in ad do
-		const j = i.Plane.Position
+for g, h in ad do
+		const i = h.Plane.Position
 
-if ae(j, i, ad, h) ~= b then
+if ae(i, h, ad, g) ~= al then
 			continue
 		end
 
-const k = j.X - d.X
-		const l = j.Z - d.Z
-		const m = k * k + l * l
+const j = i.X - c.X
+		const k = i.Z - c.Z
+		const l = j * j + k * k
 
 if
-			g and m >= g
-			or not af(j, ak.Origin, ak.Range)
-			or ak.Avoid and ag(ak.Avoid, d, j)
+			f and l >= f
+			or not af(i, ak.Origin, ak.Range)
+			or ak.Avoid and ag(ak.Avoid, c, i)
 		then
 			continue
 		end
 
-e = h
-		f = i.Plane
-		g = m
+d = g
+		e = h.Plane
+		f = l
 	end
 
-return if f and e then ah(f, 8, ad, e, nil, nil, true, true) else true
+return if e and d then ah(e, 8, ad, d, nil, nil, true, true) else true
 end, true, { "Loot" })
 return nil
 end a.ck=function()local ab=a.cache.ck if not ab then ab={c=aa()}a.cache.ck=ab end return ab.c end end do local function aa()
@@ -27048,30 +27144,30 @@ then
 	end
 
 const ak = ac.Root
-	const b = ak.Position
-	local c, d
+	const al = ak.Position
+	local b, c
 
-for e, f in ad do
-		const g = f.Position
+for d, e in ad do
+		const f = e.Position
 
-if ag(g, f, ad, e) ~= aj then
+if ag(f, e, ad, d) ~= aj then
 			continue
 		end
 
-const h = g.X - b.X
-		const i = g.Z - b.Z
-		const j = h * h + i * i
+const g = f.X - al.X
+		const h = f.Z - al.Z
+		const i = g * g + h * h
 
-if d and j >= d or ai.Avoid and ah(ai.Avoid, b, g) then
+if c and i >= c or ai.Avoid and ah(ai.Avoid, al, f) then
 			continue
 		end
 
-c = g
-		d = j
+b = f
+		c = i
 	end
 
-if c then
-		ai.Origin = c
+if b then
+		ai.Origin = b
 		ai.Range = 25
 	end
 
@@ -27098,37 +27194,37 @@ ab.Add("fuzzbombs", function(ai)
 const aj = ac.Root
 	const ak = aj.Position
 
-const b = ac.FieldName
-	if not b then return false end
+const al = ac.FieldName
+	if not al then return false end
 
-local c
-	local d, e
+local b
+	local c, d
 
-for f, g in ag do
-		const h = g.Plane.Position
+for e, f in ag do
+		const g = f.Plane.Position
 
-if ad(h, g, ag, f) ~= b then
+if ad(g, f, ag, e) ~= al then
 			continue
 		end
 
-const i = h.X - ak.X
-		const j = h.Z - ak.Z
-		const k = i * i + j * j
+const h = g.X - ak.X
+		const i = g.Z - ak.Z
+		const j = h * h + i * i
 
 if
-			e and k >= e
-			or not ae(h, ai.Origin, ai.Range)
-			or ai.Avoid and af(ai.Avoid, ak, h)
+			d and j >= d
+			or not ae(g, ai.Origin, ai.Range)
+			or ai.Avoid and af(ai.Avoid, ak, g)
 		then
 			continue
 		end
 
-c = f
-		d = g.Plane
-		e = k
+b = e
+		c = f.Plane
+		d = j
 	end
 
-return if d and c then ah(d, 2, ag, c, true, nil, true) else true
+return if c and b then ah(c, 2, ag, b, true, nil, true) else true
 end, true, { "Loot" })
 return nil
 end a.cm=function()local ab=a.cache.cm if not ab then ab={c=aa()}a.cache.cm=ab end return ab.c end end do local function aa()
@@ -27152,8 +27248,8 @@ ab.Add("bubbles", function(ak)
 		return true
 	end
 
-const b = ac.FieldName
-	if not b then return false end
+const al = ac.FieldName
+	if not al then return false end
 
 if
 		not ae.bubbles
@@ -27162,37 +27258,37 @@ if
 		return true
 	end
 
-const c = ac.Root
-	const d = c.Position
+const b = ac.Root
+	const c = b.Position
 
-local e
-	local f, g
+local d
+	local e, f
 
-for h, i in ad do
-		const j = i.Position
+for g, h in ad do
+		const i = h.Position
 
-if ah(j, i, ad, h) ~= b then
+if ah(i, h, ad, g) ~= al then
 			continue
 		end
 
-const k = j.X - d.X
-		const l = j.Z - d.Z
-		const m = k * k + l * l
+const j = i.X - c.X
+		const k = i.Z - c.Z
+		const l = j * j + k * k
 
 if
-			g and m >= g
-			or not ai(j, ak.Origin, ak.Range)
-			or ak.Avoid and aj(ak.Avoid, d, j)
+			f and l >= f
+			or not ai(i, ak.Origin, ak.Range)
+			or ak.Avoid and aj(ak.Avoid, c, i)
 		then
 			continue
 		end
 
-e = h
-		f = j
-		g = m
+d = g
+		e = i
+		f = l
 	end
 
-return if f and e then af(f, 8.5, ad, e, true) else true
+return if e and d then af(e, 8.5, ad, d, true) else true
 end, true, { "Loot" })
 return nil
 end a.cn=function()local ab=a.cache.cn if not ab then ab={c=aa()}a.cache.cn=ab end return ab.c end end do local function aa()const ab = a.g()
@@ -27210,91 +27306,91 @@ const ai = a.d()
 const aj = a.bq().FarmParticle
 
 const ak = 15
-const b = ak * ak
+const al = ak * ak
 
-ab.Add("flames", function(c)
+ab.Add("flames", function(b)
 	if not next(ad) then
 		ab.EnabledTasks.flames = nil
 		return true
 	end
 
-const d = ac.FieldName
-	const e = ac.FieldPosition
-	const f = ac.FieldSize
+const c = ac.FieldName
+	const d = ac.FieldPosition
+	const e = ac.FieldSize
 
-if not d or not e or not f then
+if not c or not d or not e then
 		return false
 	end
 
-const g = if ae.flames then ai"Flame Heat"else nil
-	local h, i
+const f = if ae.flames then ai"Flame Heat"else nil
+	local g, h
 
 if ae.scorching then
-		h, i = ai"Scorching Star Aura"	end
+		g, h = ai"Scorching Star Aura"	end
 
 if
-		(not g or os.time() - g <= 4)
-		and (not i or ae.scorching_score ~= 0 and i >= ae.scorching_score)
+		(not f or os.time() - f <= 4)
+		and (not h or ae.scorching_score ~= 0 and h >= ae.scorching_score)
 	then
 		return true
 	end
 
-const j = {}
+const i = {}
 
-for k, l in ad do
+for j, k in ad do
 
-if af(k, l, ad, k) ~= d
-			or not ag(k, c.Origin, c.Range)
+if af(j, k, ad, j) ~= c
+			or not ag(j, b.Origin, b.Range)
 		then
 			continue
 		end
 
-j[k] = true
+i[j] = true
 	end
 
-const k = ac.Root.Position
-	const l = k.Y
+const j = ac.Root.Position
+	const k = j.Y
 
-const m = f.X * 0.5
-	const n = f.Z * 0.5
+const l = e.X * 0.5
+	const m = e.Z * 0.5
 
-local o = 0
-	local p, q
+local n = 0
+	local o, p
 
-for r = e.X - m, e.X + m, 3 do
-		for s = e.Z - n, e.Z + n, 3 do
+for q = d.X - l, d.X + l, 3 do
+		for r = d.Z - m, d.Z + m, 3 do
+			local s = 0
 			local t = 0
-			local u = 0
 
-for v in j do
-				const w = v.X - r
-				const x = v.Z - s
-				const y = w * w + x * x
+for u in i do
+				const v = u.X - q
+				const w = u.Z - r
+				const x = v * v + w * w
 
-if y <= b then
-					t += 1
-					u += y
+if x <= al then
+					s += 1
+					t += x
 				end
 			end
 
-if t > o or q and t == o and t > 0 and u < q then
-				q = u
-				o = t
-				p = Vector3.new(r, 0, s)
+if s > n or p and s == n and s > 0 and t < p then
+				p = t
+				n = s
+				o = Vector3.new(q, 0, r)
 			end
 
 if
-				(t > o or q and t == o and t > 0 and u < q)
-				and not (c.Avoid and ah(c.Avoid, k, Vector3.new(r, l, s)))
+				(s > n or p and s == n and s > 0 and t < p)
+				and not (b.Avoid and ah(b.Avoid, j, Vector3.new(q, k, r)))
 			then
-				q = u
-				o = t
-				p = Vector3.new(r, 0, s)
+				p = t
+				n = s
+				o = Vector3.new(q, 0, r)
 			end
 		end
 	end
 
-return if p then aj(p, 5) else true
+return if o then aj(o, 5) else true
 end, true, { "Loot" })
 return nil
 end a.co=function()local ab=a.cache.co if not ab then ab={c=aa()}a.cache.co=ab end return ab.c end end do local function aa()
@@ -27312,37 +27408,37 @@ const ai = 10
 const aj = 0.25
 
 local ak
-local b = 0
+local al = 0
 
-const function c(d, e)
-local f = math.huge
-	const g = d.X
-	const h = d.Z
+const function b(c, d)
+local e = math.huge
+	const f = c.X
+	const g = c.Z
 
-for i, j in e do
-		const k = j.x - g
-		const l = j.z - h
-		const m = k * k + l * l
+for h, i in d do
+		const j = i.x - f
+		const k = i.z - g
+		const l = j * j + k * k
 
-if m < f then
-			f = m
+if l < e then
+			e = l
 		end
 	end
 
-return f
+return e
 end
 
-const function d(e, f, g)
-	const h = e.count + 1
-	e.count = h
-	e.x[h] = f.X
-	e.z[h] = f.Z
-	e.r[h] = g
-	e.counts[h] = 1
+const function c(d, e, f)
+	const g = d.count + 1
+	d.count = g
+	d.x[g] = e.X
+	d.z[g] = e.Z
+	d.r[g] = f
+	d.counts[g] = 1
 end
 
-const function e(f)
-const g = {
+const function d(e)
+const f = {
 		x = {},
 		z = {},
 		r = {},
@@ -27351,149 +27447,149 @@ const g = {
 	}
 
 if ad.balloons then
-		for h, i in ag do
-			const j = i.Body.Position
-			if ae(j, i, ag, h) == f then
-				d(g, j, ai)
+		for g, h in ag do
+			const i = h.Body.Position
+			if ae(i, h, ag, g) == e then
+				c(f, i, ai)
 			end
 		end
 	end
 
 if ad.marks then
-		for h, i in ah do
-			const j = i.Position
-			if ae(j, i, ah, h) == f then
-				d(g, j, i.Radius)
+		for g, h in ah do
+			const i = h.Position
+			if ae(i, h, ah, g) == e then
+				c(f, i, h.Radius)
 			end
 		end
 	end
 
-return g
+return f
 end
 
-const function f(g, h, i)
-const j, k, l = g.x, g.z, g.r
-	const m = j[h]
-	const n = k[h]
-	const o = l[h]
+const function e(f, g, h)
+const i, j, k = f.x, f.z, f.r
+	const l = i[g]
+	const m = j[g]
+	const n = k[g]
 
-const p = {
-		{ x = m, z = n, radius_sq = o * o },
+const o = {
+		{ x = l, z = m, radius_sq = n * n },
 	}
 
-if i <= 1 then
-		return p
+if h <= 1 then
+		return o
 	end
 
-local q = 1
-	for r = 1, g.count do
-		if r == h then
+local p = 1
+	for q = 1, f.count do
+		if q == g then
 			continue
 		end
 
-const s = m - j[r]
-		const t = n - k[r]
-		const u = s * s + t * t
+const r = l - i[q]
+		const s = m - j[q]
+		const t = r * r + s * s
 
-const v = l[r]
-		const w = o + v
+const u = k[q]
+		const v = n + u
 
-if u < w * w then
-			q += 1
-			p[q] = { x = j[r], z = k[r], radius_sq = v * v }
+if t < v * v then
+			p += 1
+			o[p] = { x = i[q], z = j[q], radius_sq = u * u }
 		end
 	end
 
-return p
+return o
 end
 
-const function g(h)
-const i = h.count
-	if i == 0 then
+const function f(g)
+const h = g.count
+	if h == 0 then
 		return nil
 	end
 
-const j = h.x
-	const k = h.z
-	const l = h.r
-	const m = h.counts
+const i = g.x
+	const j = g.z
+	const k = g.r
+	const l = g.counts
 
-if i == 1 then
-		const n = l[1]
-		return { { x = j[1], z = k[1], radius_sq = n * n } }
+if h == 1 then
+		const m = k[1]
+		return { { x = i[1], z = j[1], radius_sq = m * m } }
 	end
 
-local n = 0
-	local o = 1
-	local p = 0
+local m = 0
+	local n = 1
+	local o = 0
 
-for q = 1, i do
-		const r = j[q]
-		const s = k[q]
-		const t = l[q]
-		local u = m[q]
+for p = 1, h do
+		const q = i[p]
+		const r = j[p]
+		const s = k[p]
+		local t = l[p]
 
-for v = q + 1, i do
-			const w = r - j[v]
-			const x = s - k[v]
-			const y = w * w + x * x
-			const z = t + l[v]
+for u = p + 1, h do
+			const v = q - i[u]
+			const w = r - j[u]
+			const x = v * v + w * w
+			const y = s + k[u]
 
-if y < z * z then
-				u += 1
-				m[v] += 1
+if x < y * y then
+				t += 1
+				l[u] += 1
 			end
 		end
 
-m[q] = u
+l[p] = t
 
-if u > n then
-			n = u
-			o = q
-			p = 1
-		elseif u == n then
-			p += 1
+if t > m then
+			m = t
+			n = p
+			o = 1
+		elseif t == m then
+			o += 1
 		end
 	end
 
-if p == 1 then
-		return f(h, o, n)
+if o == 1 then
+		return e(g, n, m)
 	end
 
-const q = ac.Root.Position
-	local r = math.huge
-	local s
+const p = ac.Root.Position
+	local q = math.huge
+	local r
 
-for t = 1, i do
-		if m[t] ~= n then
+for s = 1, h do
+		if l[s] ~= m then
 			continue
 		end
 
-const u = f(h, t, n)
-		const v = c(q, u)
+const t = e(g, s, m)
+		const u = b(p, t)
 
-if not s or v < r then
-			r = v
-			s = u
+if not r or u < q then
+			q = u
+			r = t
 		end
 	end
 
-return s
+return r
 end
 
-const function h(i)
+const function g(h)
 if not ak then
 		return true
 	end
 
-const j = i.X
-	const k = i.Z
+const i = h.X
+	const j = h.Z
 
-for l, m in ak do
-		const n = j - m.x
-		const o = k - m.z
+for k, l in ak do
+		const m = i - l.x
+		const n = j - l.z
 
-if n * n + o * o < m.radius_sq then
+if m * m + n * n < l.radius_sq then
 			return true
 		end
 	end
@@ -27502,23 +27598,23 @@ return false
 end
 
 ab.Add("overlap", function()
-const i = os.clock()
-	if i < b then
+const h = os.clock()
+	if h < al then
 		return true
 	end
 
-b = i + aj
-	const j = ac.FieldName
+al = h + aj
+	const i = ac.FieldName
 
-if not j then
+if not i then
 		return false
 	end
 
-ak = g(e(j))
+ak = f(d(i))
 	return true
 end, true, { "Loot" })
 
-return h
+return g
 end a.cp=function()local ab=a.cache.cp if not ab then ab={c=aa()}a.cache.cp=ab end return ab.c end end do local function aa()a.b()
 
 const ac = a.g()
@@ -27534,157 +27630,157 @@ const ai = a.bq().FarmParticle
 const aj = a.bY()
 
 const function ak(
+	al,
 	b,
 	c,
-	d,
-	e
+	d
 )
-local f
-local g, h
+local e
+local f, g
 
-if b.Loot2 or not b.Loot and af.honey_tokens then
-		const i = c.TreatToken
-		for j, k in i do
-			if not b.IgnoreHeight and math.abs(k.Y - e.Y) > 6 then
+if al.Loot2 or not al.Loot and af.honey_tokens then
+		const h = b.TreatToken
+		for i, j in h do
+			if not al.IgnoreHeight and math.abs(j.Y - d.Y) > 6 then
 				continue
 			end
 
-const l = k.X - e.X
-			const m = k.Z - e.Z
-			const n = l * l + m * m
+const k = j.X - d.X
+			const l = j.Z - d.Z
+			const m = k * k + l * l
 
 if
-				d and n >= d
-				or not ah(k, b.Origin, b.Range)
-				or b.Avoid and aj(b.Avoid, e, k)
+				c and m >= c
+				or not ah(j, al.Origin, al.Range)
+				or al.Avoid and aj(al.Avoid, d, j)
 			then
 				continue
 			end
 
 if
-				b.Loot
-				or b.Avoid
+				al.Loot
+				or al.Avoid
 				or not af.balloons and not af.marks
-				or ag(k)
+				or ag(j)
 			then
+				e = h
 				f = i
 				g = j
-				h = k
-				d = n
+				c = m
 			end
 		end
 	end
 
-const i = c.BuffToken
-	for j, k in i do
-		const l = k.Pos
-		if not b.IgnoreHeight and math.abs(l.Y - e.Y) > 6 then
+const h = b.BuffToken
+	for i, j in h do
+		const k = j.Pos
+		if not al.IgnoreHeight and math.abs(k.Y - d.Y) > 6 then
 			continue
 		end
 
-const m = l.X - e.X
-		const n = l.Z - e.Z
-		const o = m * m + n * n
+const l = k.X - d.X
+		const m = k.Z - d.Z
+		const n = l * l + m * m
 
 if
-			d and o >= d
-			or not ah(l, b.Origin, b.Range)
-			or b.Avoid and aj(b.Avoid, e, l)
+			c and n >= c
+			or not ah(k, al.Origin, al.Range)
+			or al.Avoid and aj(al.Avoid, d, k)
 		then
 			continue
 		end
 
-if b.Loot or b.Avoid or not af.balloons and not af.marks or ag(l) then
+if al.Loot or al.Avoid or not af.balloons and not af.marks or ag(k) then
+			e = h
 			f = i
-			g = j
-			h = l
-			d = o
+			g = k
+			c = n
 		end
 	end
 
-const j = c.Token
-	for k, l in j do
-		if not b.IgnoreHeight and math.abs(l.Y - e.Y) > 6 then
+const i = b.Token
+	for j, k in i do
+		if not al.IgnoreHeight and math.abs(k.Y - d.Y) > 6 then
 			continue
 		end
 
-const m = l.X - e.X
-		const n = l.Z - e.Z
-		const o = m * m + n * n
+const l = k.X - d.X
+		const m = k.Z - d.Z
+		const n = l * l + m * m
 
 if
-			d and o >= d
-			or not ah(l, b.Origin, b.Range)
-			or b.Avoid and aj(b.Avoid, e, l)
+			c and n >= c
+			or not ah(k, al.Origin, al.Range)
+			or al.Avoid and aj(al.Avoid, d, k)
 		then
 			continue
 		end
 
-if b.Loot or b.Avoid or not af.balloons and not af.marks or ag(l) then
+if al.Loot or al.Avoid or not af.balloons and not af.marks or ag(k) then
+			e = i
 			f = j
 			g = k
-			h = l
-			d = o
+			c = n
 		end
 	end
 
-if b.IgnorePrio then
-		for k, l in { c.PriorityToken, c.PriorityTokenLoot, c.TokenLink } do
-			for m, n in l do
-				if not b.IgnoreHeight and math.abs(n.Y - e.Y) > 6 then
+if al.IgnorePrio then
+		for j, k in { b.PriorityToken, b.PriorityTokenLoot, b.TokenLink } do
+			for l, m in k do
+				if not al.IgnoreHeight and math.abs(m.Y - d.Y) > 6 then
 					continue
 				end
 
-const o = n.X - e.X
-				const p = n.Z - e.Z
-				const q = o * o + p * p
+const n = m.X - d.X
+				const o = m.Z - d.Z
+				const p = n * n + o * o
 
 if
-					d and q >= d
-					or not ah(n, b.Origin, b.Range)
-					or b.Avoid and aj(b.Avoid, e, n)
+					c and p >= c
+					or not ah(m, al.Origin, al.Range)
+					or al.Avoid and aj(al.Avoid, d, m)
 				then
 					continue
 				end
 
-f = l
+e = k
+				f = l
 				g = m
-				h = n
-				d = q
+				c = p
 			end
 		end
 	end
 
-return f, g, h, d
+return e, f, g, c
 end
 
-ac.Add("token", function(b)
-	const c = ad.Root
-	const d = c.Position
+ac.Add("token", function(al)
+	const b = ad.Root
+	const c = b.Position
 
-local e
-	local f, g, h
+local d
+	local e, f, g
 
-if b.IgnoreField then
-		for i, j in ae do
-			const k, l, m, n = ak(b, j, h, d)
+if al.IgnoreField then
+		for h, i in ae do
+			const j, k, l, m = ak(al, i, g, c)
 
-if m then
-				e, f, g, h = k, l, m, n
+if l then
+				d, e, f, g = j, k, l, m
 			end
 		end
 	else
-		const i = ad.FieldName
-		const j = if i then ae[i] else nil
+		const h = ad.FieldName
+		const i = if h then ae[h] else nil
 
-if not j then
+if not i then
 			return false
 		end
 
-e, f, g, h = ak(b, j, h, d)
+d, e, f, g = ak(al, i, g, c)
 	end
 
-return if g and f then ai(g, 4, e, f, true) else true
+return if f and e then ai(f, 4, d, e, true) else true
 end, true)
 
 ac.EnabledTasks.token = true
@@ -27706,56 +27802,56 @@ const ai = a.b2()
 const aj = a.F()
 const ak = a.bY()
 
-ab.Add("leaves", function(b)
+ab.Add("leaves", function(al)
 	if not next(ad) then
 		ab.EnabledTasks.leaves = nil
 		return true
 	end
 
-const c = ac.FieldName
-	if not c then return false end
+const b = ac.FieldName
+	if not b then return false end
 
-const d = ac.Root
-	const e = d.Position
+const c = ac.Root
+	const d = c.Position
 
-local f
-	local g, h
+local e
+	local f, g
 
-for i, j in ad do
-		const k = i.Position
+for h, i in ad do
+		const j = h.Position
 
-if aj(k, j, ad, i) ~= c then
+if aj(j, i, ad, h) ~= b then
 			continue
 		end
 
-const l = k.X - e.X
-		const m = k.Z - e.Z
-		const n = l * l + m * m
+const k = j.X - d.X
+		const l = j.Z - d.Z
+		const m = k * k + l * l
 
 if
-			h and n >= h
-			or not ai(k, b.Origin, b.Range)
-			or b.Avoid and ak(b.Avoid, e, k)
+			g and m >= g
+			or not ai(j, al.Origin, al.Range)
+			or al.Avoid and ak(al.Avoid, d, j)
 		then
 			continue
 		end
 
-if b.Loot or b.Avoid or not ae.balloons and not ae.marks or ah(k) then
-			f = i
-			g = k
-			h = n
+if al.Loot or al.Avoid or not ae.balloons and not ae.marks or ah(j) then
+			e = h
+			f = j
+			g = m
 		end
 	end
 
-if not g then
+if not f then
 		return true
 	end
 
-if not af(g, 4, ad, f) then
+if not af(f, 4, ad, e) then
 		return false
 	end
 
-while not b.Cancelled and not b.Cancelled2 and f and ad[f] do
+while not al.Cancelled and not al.Cancelled2 and e and ad[e] do
 		ag.Heartbeat:Wait()
 	end
 
@@ -27777,46 +27873,46 @@ const ai = a.bq().FarmParticle
 const aj = a.h().State
 const ak = 100
 
-ab.Add("flower", function(b)
-	const c = ac.FieldName
-	const d = ac.FieldPosition
-	const e = ac.FieldSize
+ab.Add("flower", function(al)
+	const b = ac.FieldName
+	const c = ac.FieldPosition
+	const d = ac.FieldSize
 
-if not c or not d or not e then
+if not b or not c or not d then
 		return false
 	end
 
-const f = ac.Root.Position
-	const g, h = e.X, e.Z
+const e = ac.Root.Position
+	const f, g = d.X, d.Z
 
-if b.Avoid then
-		const i = ag(d, e, b.Avoid)
-		const j = i.PointIds
-		const k = #j
+if al.Avoid then
+		const h = ag(c, d, al.Avoid)
+		const i = h.PointIds
+		const j = #i
 
-if k > 0 then
-			for l = 1, ak do
-				const m = i.Waypoints[j[math.random(1, k)] ]
-				const n = m.X - f.X
-				const o = m.Z - f.Z
-				const p = n * n + o * o
+if j > 0 then
+			for k = 1, ak do
+				const l = h.Waypoints[i[math.random(1, j)] ]
+				const m = l.X - e.X
+				const n = l.Z - e.Z
+				const o = m * m + n * n
 
-if p < 36 or not ae(m, b.Origin, b.Range) then
+if o < 36 or not ae(l, al.Origin, al.Range) then
 					continue
 				end
 
-const q = ah(f, m, nil, i.Waypoints, i.Connections)
+const p = ah(e, l, nil, h.Waypoints, h.Connections)
 
-if b.Cancelled or b.Cancelled2 then
+if al.Cancelled or al.Cancelled2 then
 					return false
 				end
 
-if not q then
+if not p then
 					continue
 				end
 
-for r, s in q do
-					if not ai(s.Position, 4) then
+for q, r in p do
+					if not ai(r.Position, 4) then
 						return false
 					end
 				end
@@ -27825,33 +27921,33 @@ return true
 			end
 		end
 	else
-		const i = if b.Origin then b.Range else nil
-		const j = if i then i * i else math.huge
+		const h = if al.Origin then al.Range else nil
+		const i = if h then h * h else math.huge
 
-const k = if i then b.Origin or f else f
-		const l = not b.Loot and (aj.balloons or aj.marks)
-		const m, n = g / 2, h / 2
+const j = if h then al.Origin or e else e
+		const k = not al.Loot and (aj.balloons or aj.marks)
+		const l, m = f / 2, g / 2
 
-for o = 1, ak do
-			const p = d.X + math.random(-m, m)
-			const q = d.Z + math.random(-n, n)
+for n = 1, ak do
+			const o = c.X + math.random(-l, l)
+			const p = c.Z + math.random(-m, m)
 
-const r = p - k.X
-			const s = q - k.Z
-			const t = r * r + s * s
+const q = o - j.X
+			const r = p - j.Z
+			const s = q * q + r * r
 
-if t > 36 and t < j then
-				const u = Vector3.new(p, 0, q)
-				if not l or ad(u) then
-					return ai(u, 4)
+if s > 36 and s < i then
+				const t = Vector3.new(o, 0, p)
+				if not k or ad(t) then
+					return ai(t, 4)
 				end
 			end
 		end
 	end
 
-b.Priority = ab.Priorities.preciseavoid
+al.Priority = ab.Priorities.preciseavoid
 	af(function()
-		return not b.Cancelled and not b.Cancelled2
+		return not al.Cancelled and not al.Cancelled2
 	end, 0.25)
 
 return true
@@ -27870,93 +27966,93 @@ const ah = (require(af.ReplicatedStorage.LobPath) )
 const ai = a.bx()
 const aj = a.i().Find
 
-const function ak(b, c)
-const d = tonumber(ad.lobs_bounces) or 0
-	const e = workspace:GetServerTimeNow()
-	local f, g, h
+const function ak(al, b)
+const c = tonumber(ad.lobs_bounces) or 0
+	const d = workspace:GetServerTimeNow()
+	local e, f, g
 
-for i, j in ae do
-		ai.Advance(j, e)
-		if ai.Expired(j, e) then
-			ae[i] = nil
+for h, i in ae do
+		ai.Advance(i, d)
+		if ai.Expired(i, d) then
+			ae[h] = nil
 			continue
 		end
 
-const k = j.Flight
-		const l = e - j.Start
+const j = i.Flight
+		const k = d - i.Start
 
-const m = math.min(d, j.Total + (if j.MayBounce then 1 else 0))
+const l = math.min(c, i.Total + (if i.MayBounce then 1 else 0))
 
-if j.Bounces < m or l >= k.TimeFloor then
+if i.Bounces < l or k >= j.TimeFloor then
 			continue
 		end
 
-const n = math.max(ah.LandAge(k, ah.CATCH_HEIGHT), l)
-		const o = ah.CatchSpotAt(k, n)
-		if aj(o) ~= ac.FieldName then
+const m = math.max(ah.LandAge(j, ah.CATCH_HEIGHT), k)
+		const n = ah.CatchSpotAt(j, m)
+		if aj(n) ~= ac.FieldName then
 			continue
 		end
 
-const p = n - l
-		const q, r = o.X - b.X, o.Z - b.Z
-		if math.sqrt(q * q + r * r) - ah.Reach(j.Radius * 2) > c * math.max(p, 0.1) then
+const o = m - k
+		const p, q = n.X - al.X, n.Z - al.Z
+		if math.sqrt(p * p + q * q) - ah.Reach(i.Radius * 2) > b * math.max(o, 0.1) then
 			continue
 		end
 
-if not h or p < h then
-			f, g, h = i, j, p
+if not g or o < g then
+			e, f, g = h, i, o
 		end
 	end
 
-return f, g
+return e, f
 end
 
-ab.Add("lobs", function(b)
+ab.Add("lobs", function(al)
 	if not ad.lobs or not next(ae) then
 		ab.EnabledTasks.lobs = nil
 		return true
 	end
 
-const c, d = ac.Root, ac.Humanoid
-	const e, f = ak(c.Position, d.WalkSpeed)
-	if not f then
+const b, c = ac.Root, ac.Humanoid
+	const d, e = ak(b.Position, c.WalkSpeed)
+	if not e then
 		return true
 	end
 
-const g = os.clock()
-	while ae[e] == f and os.clock() - g < 8 do
-		if b.Cancelled or b.Cancelled2 or not ad.lobs then
-			d:Move(Vector3.zero, false)
+const f = os.clock()
+	while ae[d] == e and os.clock() - f < 8 do
+		if al.Cancelled or al.Cancelled2 or not ad.lobs then
+			c:Move(Vector3.zero, false)
 			return false
 		end
 
-const h = workspace:GetServerTimeNow()
-		ai.Advance(f, h)
+const g = workspace:GetServerTimeNow()
+		ai.Advance(e, g)
 
-const i = f.Flight
-		const j = h - f.Start
-		if j >= i.TimeFloor then
-			ae[e] = nil
+const h = e.Flight
+		const i = g - e.Start
+		if i >= h.TimeFloor then
+			ae[d] = nil
 			break
 		end
 
-const k = ah.LandAge(i, ah.CATCH_HEIGHT)
+const j = ah.LandAge(h, ah.CATCH_HEIGHT)
 
-const l = if j >= k and ah.CanCatchAt(i, j)
-			then ah.PositionAt(i, j)
-			else ah.CatchSpotAt(i, k)
+const k = if i >= j and ah.CanCatchAt(h, i)
+			then ah.PositionAt(h, i)
+			else ah.CatchSpotAt(h, j)
 
-if aj(Vector3.new(l.X, i.CatchY, l.Z)) ~= ac.FieldName then
+if aj(Vector3.new(k.X, h.CatchY, k.Z)) ~= ac.FieldName then
 			break
 		end
 
-const m = c.Position
-		const n, o = l.X - m.X, l.Z - m.Z
-		d:Move(if n * n + o * o > 1 then Vector3.new(n, 0, o).Unit else Vector3.zero, false)
+const l = b.Position
+		const m, n = k.X - l.X, k.Z - l.Z
+		c:Move(if m * m + n * n > 1 then Vector3.new(m, 0, n).Unit else Vector3.zero, false)
 		ag.PreRender:Wait()
 	end
 
-d:Move(Vector3.zero, false)
+c:Move(Vector3.zero, false)
 	return false
 end, true, { "NoWait" }, (ab.Priorities.coconuts or 40) - 1)
 
